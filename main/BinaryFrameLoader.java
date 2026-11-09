@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import funkycomponents.FunkyError;
+import main.pagepanelright.DontKnow;
 
 public class BinaryFrameLoader {
 
@@ -61,7 +62,7 @@ public class BinaryFrameLoader {
   // Constructor
   public BinaryFrameLoader() {
     try {
-        frames = load(WindowFrame.file);
+        frames = load(DontKnow.file);
     } catch (IOException e) {
         frames = new boolean[0][HEIGHT][WIDTH];
         new FunkyError("Could not load file");

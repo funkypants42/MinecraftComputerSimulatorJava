@@ -10,18 +10,40 @@ import javax.swing.JTextArea;
 
 import config.UIConstants;
 import funkycomponents.FunkyButton;
+import main.BinaryFrameLoader;
+import main.cpu.modules.PixelDisplay;
+import main.pagepanelleft.ScreenPanel;
 
 public class DontKnow extends JPanel implements ActionListener{
 
+  public static String file = "frames7.bin";
+  private int currentFrame = 0;
+  private boolean[][][] frames = new BinaryFrameLoader().frames;
+
 
   // !Replace with FunkyClock
-  Timer t = new Timer(10000, e -> { 
-
-      crediText.setVisible(false);
-      ((Timer) e.getSource()).stop();
-
+  Timer t1 = new Timer(10000, e -> { 
+    crediText.setVisible(false);
+    ((Timer) e.getSource()).stop();
   });
 
+  private FunkyButton hmmmm = new FunkyButton("???");
+  Timer t2 = new Timer(33, e -> {
+      if (frames.length == 0) {
+        return;
+      }
+
+      // Copy frame into pixelDisplay
+      boolean[][] pixelDisplay = PixelDisplay.getPixelDisplay();
+      for (int y = 0; y < 128; y++) {
+        for (int x = 0; x < 128; x++) {
+          pixelDisplay[127 - y][x] = frames[currentFrame][y][x];
+        }
+      }
+
+      currentFrame = (currentFrame + 1) % frames.length;
+      ScreenPanel.update();
+    }); 
   private static FunkyButton crediButton = new FunkyButton("Credits");
   private static JTextArea crediText = new JTextArea("--UI Design--\nFunkyPants42\n\n--Coding--\nFunkyPants42\n\n--MineFunk--\nFunkyPants42\n\n--Minecraft computer--\nFunkyPants42\n\n\t\t\n--Special Thanks--\nMattBattWings\nRick Astly\nHatsune Miku\nWalter White\n67");
   private static JLabel clockSpeed = new JLabel("Miku");
@@ -63,18 +85,25 @@ public class DontKnow extends JPanel implements ActionListener{
       crediText.setForeground(Color.WHITE);
       crediText.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
       
-
-
+      
+      hmmmm.setBounds(100, 100, 100, 100);
+      hmmmm.addActionListener(this);
+      this.add(hmmmm);
+    
       this.add(crediButton);
       this.add(crediText);
-      this.add(clockSpeed);
-
-      
+      this.add(clockSpeed);     
   }
 
   @Override
   public void actionPerformed(ActionEvent e) {
-    crediText.setVisible(true);
-    t.start();
+    if (e.getSource() == crediButton) {
+      crediText.setVisible(true);
+      t1.start();
+    }
+    else if (e.getSource() == hmmmm) {
+      System.out.println("what");
+      t2.start();
+    }
   }
 }
