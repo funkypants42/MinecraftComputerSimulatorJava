@@ -5,6 +5,7 @@ import javax.swing.JComponent;
 import config.UIConstants;
 import funkycomponents.FunkyHeader;
 import funkycomponents.FunkyPagePanel;
+import main.cpu.ActAddressTable;
 import main.cpu.Runner;
 import main.pagepanelleft.InfoModulPanel;
 import main.pagepanelleft.InfoPanel;
@@ -17,9 +18,10 @@ import main.pagepanelright.FilePanel;
 
 public class WindowFrame extends JFrame {
 
-  private final Runner runner = new Runner();
+  private final Runner runner;
 
-  public WindowFrame() {
+  public WindowFrame(ActAddressTable addressTable) {
+    this.runner = new Runner(addressTable);
 
     final int WINDOW_WIDTH = UIConstants.OFFSET_EDGE * 2 + UIConstants.OFFSET_SPACE + 2 * UIConstants.PAGE_PANEL_WIDTH;
     final int WINDOW_HEIGHT = UIConstants.OFFSET_EDGE * 2 + UIConstants.PAGE_PANEL_HEIGHT + UIConstants.HEADER_HEIGHT + UIConstants.BUTTON_PANEL_HEIGHT + UIConstants.OFFSET_SPACE;

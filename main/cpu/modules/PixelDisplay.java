@@ -11,16 +11,6 @@ public class PixelDisplay {
   private static boolean[][] pixelDisplay = new boolean[128][128];
   private static boolean[][] pixelDisplayBuffer = new boolean[128][128];
 
-  public static void init() {
-    // Sets all values in the pixel display as false
-      for (int i = 0; i < PIXELS; i++) {
-        for (int j = 0; j < PIXELS; j++) {
-          pixelDisplay[i][j] = false;
-          pixelDisplayBuffer[i][j] = false;
-        } 
-      }
-  }
-
   public static boolean[][] getPixelDisplay() {
     return pixelDisplay;
   }
@@ -100,5 +90,4 @@ public class PixelDisplay {
   public static int getYValue() {
     return y_cord;
   }
-
 }

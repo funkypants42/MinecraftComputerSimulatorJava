@@ -1,6 +1,10 @@
 package main;
 
 import java.util.ArrayList;
+import java.io.IOException;
+import java.nio.file.Path;
+import javax.swing.JOptionPane;
+import main.cpu.ActAddressTable;
 
 public class ComputerMain {
 
@@ -42,8 +46,20 @@ public class ComputerMain {
     public static ArrayList<Integer> highLigter = new ArrayList<>();  //! Not implemented
 
   public static void main(String[] args) {
-    // Calls for the windowframe
-    new WindowFrame();   
+    Path addressFile = Path.of(
+      System.getProperty("funky.actAddresses", "config/ReadWriteAdresses.txt")
+    );
+    try {
+      ActAddressTable addressTable = ActAddressTable.load(addressFile);
+      new WindowFrame(addressTable);
+    } catch (IOException e) {
+      JOptionPane.showMessageDialog(
+        null,
+        "Could not load ACT address configuration:\n" + e.getMessage(),
+        "Startup error",
+        JOptionPane.ERROR_MESSAGE
+      );
+    }
   }  
 }
 

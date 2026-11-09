@@ -33,7 +33,7 @@ public class ScreenPanel extends JPanel {
     TextDisplay.reset();
   
     // ===== Pixel Display =====
-    PixelDisplay.init();
+    PixelDisplay.reset();
   }
 
   

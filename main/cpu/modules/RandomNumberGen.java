@@ -1,12 +1,8 @@
 package main.cpu.modules;
 
-import main.pagepanelleft.InfoModulPanel;
-
 public class RandomNumberGen {
 
   private static int number = 67; 
-
-  // tap positions
 
   public static void reset() {
     number = 67;
@@ -34,10 +30,8 @@ public class RandomNumberGen {
 
   private static void next() {
     number = ((number << 2) + number + 1) & 0xFF;
-    InfoModulPanel.update();
   }
 
-  // Only to be accced by InfoModulPanel
   public static int getCurrentNumber() {
     return number;
   }

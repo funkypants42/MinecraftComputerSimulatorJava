@@ -22,6 +22,11 @@ public class Runner {
   private int stop = 0;
 
   private int[][] parts;
+  private final ActRegisters actRegisters;
+
+  public Runner(ActAddressTable addressTable) {
+    this.actRegisters = new ActRegisters(addressTable);
+  }
 
 
   // Steps one clock cycle forward
@@ -89,11 +94,11 @@ public class Runner {
         address = ((block2 & 0x7) << 4) | block3;
         // Write
         if ((block2 & 0x8) != 0) {
-            ActRegisters.write(address, getValueOfReg(block1));
+            actRegisters.write(address, getValueOfReg(block1));
         }
         // Read
         else {
-            value = ActRegisters.read(address);
+            value = actRegisters.read(address);
             registers[block1] = value;
         }
         break;
