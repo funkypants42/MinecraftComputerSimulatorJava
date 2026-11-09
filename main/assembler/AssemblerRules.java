@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import main.cpu.TextCharacterSet;
+import main.isa.TextCharacterSet;
 
 public final class AssemblerRules {
 

@@ -3,7 +3,7 @@
 # Read and write addresses are separate spaces, so the same number may appear once in each.
 # The names of the addresses can be moved around to diffrent addresses but their names cannot be changed
 
-  
+
 
 # Read Addresses
 

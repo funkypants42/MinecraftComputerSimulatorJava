@@ -68,11 +68,14 @@ public class FilePanel extends JPanel implements ActionListener {
       openDialog.setVisible(true);
     } 
     else if (e.getSource() == buttons.get(1)) {
-      FileSaveDialog saveDialog = new FileSaveDialog((JFrame) SwingUtilities.getWindowAncestor(this));
+      FileSaveDialog saveDialog = new FileSaveDialog(
+        (JFrame) SwingUtilities.getWindowAncestor(this),
+        runner.getActAddressTable()
+      );
       saveDialog.setVisible(true);
     } else if (e.getSource() == buttons.get(2)) {
       ComputerMain.textInTextArea = scrollPane.getText();
-      Assembler as = new Assembler(ComputerMain.textInTextArea);
+      Assembler as = new Assembler(ComputerMain.textInTextArea, runner.getActAddressTable());
       if (as.errorHappend()) {
         new FunkyError((String) as.getErrorList());
       }

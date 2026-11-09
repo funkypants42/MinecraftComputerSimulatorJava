@@ -12,8 +12,12 @@ import config.UIConstants;
 
 public class FunkyError extends JDialog implements ActionListener {
 
-  private static final int ERROR_WINDOW_HEIGHT = 150;
+  private static final int ERROR_WINDOW_HEIGHT = 220;
   private static final int ERROR_WINDOW_WIDTH = 500;
+
+  private static final int BOX_PADDING = 12;
+
+  private static final int ERROR_DESCRIPTION_HEIGHT = 100;
 
   public FunkyError(String messege) {
 
@@ -28,9 +32,14 @@ public class FunkyError extends JDialog implements ActionListener {
     // ===== Error Description =====
       JTextArea errorDescription = new JTextArea();
       errorDescription.setText(messege);
-      errorDescription.setBounds(12,50,450, 60);
+      errorDescription.setBounds(
+        BOX_PADDING,
+        40,
+        ERROR_WINDOW_WIDTH - 2*BOX_PADDING,
+        ERROR_DESCRIPTION_HEIGHT
+      );
       errorDescription.setForeground(Color.WHITE);
-      errorDescription.setFont(UIConstants.PLAIN_12);
+      errorDescription.setFont(UIConstants.PLAIN_10);
       errorDescription.setBackground(UIConstants.MAIN_BLUE);
       errorDescription.setFocusable(false);
       errorDescription.setCursor((Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR)));
@@ -39,14 +48,19 @@ public class FunkyError extends JDialog implements ActionListener {
 
      // ===== Scroll area =====
       FunkyScrollPane scroll_area = new FunkyScrollPane(errorDescription);
-      scroll_area.setBounds(12,40,450,60);
+      scroll_area.setBounds(
+        BOX_PADDING,
+        40,
+        ERROR_WINDOW_WIDTH - 2*BOX_PADDING,
+        ERROR_DESCRIPTION_HEIGHT
+      );
       scroll_area.setBorder(UIConstants.MAIN_BORDER);
       this.add(scroll_area);
     
     // ===== Close Button =====
       FunkyButton closeButton = new FunkyButton("Close");
       closeButton.setFont(UIConstants.PLAIN_12);
-      closeButton.setBounds(12,105,closeButton.getText().length() * 11,30);
+      closeButton.setBounds(12,ERROR_WINDOW_HEIGHT - 30 - 5,closeButton.getText().length() * 11,30);
       closeButton.addActionListener(this);
       this.add(closeButton);
 

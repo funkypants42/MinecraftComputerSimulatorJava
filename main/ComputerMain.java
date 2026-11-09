@@ -3,8 +3,9 @@ package main;
 import java.util.ArrayList;
 import java.io.IOException;
 import java.nio.file.Path;
-import javax.swing.JOptionPane;
-import main.cpu.ActAddressTable;
+
+import funkycomponents.FunkyError;
+import main.isa.ActAddressTable;
 
 public class ComputerMain {
 
@@ -46,19 +47,12 @@ public class ComputerMain {
     public static ArrayList<Integer> highLigter = new ArrayList<>();  //! Not implemented
 
   public static void main(String[] args) {
-    Path addressFile = Path.of(
-      System.getProperty("funky.actAddresses", "config/ReadWriteAdresses.txt")
-    );
+    Path addressFile = Path.of(System.getProperty("funky.actAddresses", "config/ReadWriteAdresses.txt"));
     try {
       ActAddressTable addressTable = ActAddressTable.load(addressFile);
       new WindowFrame(addressTable);
     } catch (IOException e) {
-      JOptionPane.showMessageDialog(
-        null,
-        "Could not load ACT address configuration:\n" + e.getMessage(),
-        "Startup error",
-        JOptionPane.ERROR_MESSAGE
-      );
+      new FunkyError("Startup error." + e.getMessage());
     }
   }  
 }

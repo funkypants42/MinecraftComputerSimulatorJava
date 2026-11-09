@@ -1,4 +1,4 @@
-package main.cpu;
+package main.isa;
 
 public final class TextCharacterSet {
   

@@ -1,6 +1,6 @@
 package main.cpu.modules;
 
-import main.cpu.TextCharacterSet;
+import main.isa.TextCharacterSet;
 
 //import java.util.ArrayList;
 

@@ -1,9 +1,12 @@
-package main.cpu;
+package main.isa;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public final class ActAddressTable {
@@ -27,17 +30,23 @@ public final class ActAddressTable {
     Map<ActAddress, Integer> addresses = new EnumMap<>(ActAddress.class);
     ActAddress[] readAddresses = new ActAddress[ADDRESS_COUNT];
     ActAddress[] writeAddresses = new ActAddress[ADDRESS_COUNT];
+    List<String> errors = new ArrayList<>();
     int lineNumber = 0;
 
     for (String line : Files.readAllLines(path)) {
       lineNumber++;
 
-      if (line.startsWith("#") || line.trim().isEmpty()) continue;
+      int commentIndex = line.indexOf("#");
+      if (commentIndex >= 0) line = line.substring(0, commentIndex);
+      if (line.trim().isEmpty()) continue;
 
-      String[] fields = line.replace(" ", "").split("\\|");
+      String[] fields = line.split("\\|", -1);
       if (fields.length != 3) {
-        throw invalidEntry(path, lineNumber, "expected: R/W | address | NAME");
+        errors.add(formatError(path, lineNumber, "expected: R/W | address | NAME"));
+        continue;
       }
+
+      for (int i = 0; i < fields.length; i++) fields[i] = fields[i].trim();
 
       ActAddress.Direction direction;
       if (fields[0].equalsIgnoreCase("R")) {
@@ -45,50 +54,67 @@ public final class ActAddressTable {
       } else if (fields[0].equalsIgnoreCase("W")) {
         direction = ActAddress.Direction.WRITE;
       } else {
-        throw invalidEntry(path, lineNumber, "direction must be R or W");
+        errors.add(formatError(path, lineNumber, "direction must be R or W"));
+        continue;
       }
 
-      int address;
+      Integer address;
       try {
         address = Integer.parseInt(fields[1]);
       } catch (NumberFormatException e) {
-        throw invalidEntry(path, lineNumber, "address must be an integer");
+        errors.add(formatError(path, lineNumber, "address must be an integer"));
+        continue;
       }
       if (address < 0 || address >= ADDRESS_COUNT) {
-        throw invalidEntry(path, lineNumber, "address must be between 0 and 63");
+        errors.add(formatError(path, lineNumber, "address must be between 0 and 63"));
+        continue;
+      }
+
+      if (fields[2].isEmpty()) {
+        errors.add(formatError(path, lineNumber, "operation name is required"));
+        continue;
       }
 
       ActAddress operation;
       if (fields[2].equals("NOT_IMPLEMENTED")) continue;
       try {
-        operation = ActAddress.valueOf(fields[2]);
+        operation = ActAddress.valueOf(fields[2].toUpperCase(Locale.ROOT));
       } catch (IllegalArgumentException e) {
-        throw invalidEntry(path, lineNumber, "unknown operation " + fields[2]);
+        errors.add(formatError(path, lineNumber, "unknown operation " + fields[2]));
+        continue;
       }
+
+      boolean validEntry = true;
       if (operation.getDirection() != direction) {
-        throw invalidEntry(path, lineNumber, operation + " is not a " + direction + " operation");
+        errors.add(formatError(path, lineNumber, operation + " is not a " + direction + " operation"));
+        validEntry = false;
       }
       if (addresses.containsKey(operation)) {
-        throw invalidEntry(path, lineNumber, "duplicate operation " + operation);
+        errors.add(formatError(path, lineNumber, "duplicate operation " + operation));
+        validEntry = false;
       }
 
       ActAddress[] addressMap = direction == ActAddress.Direction.READ
           ? readAddresses
           : writeAddresses;
       if (addressMap[address] != null) {
-        throw invalidEntry(path, lineNumber, "address " + address + " is already assigned to " + addressMap[address]);
+        errors.add(formatError(path, lineNumber, "address " + address + " is already assigned to " + addressMap[address]));
+        validEntry = false;
       }
 
+      if (!validEntry) continue;
       addresses.put(operation, address);
       addressMap[address] = operation;
-
-
     }
 
     for (ActAddress operation : ActAddress.values()) {
       if (!addresses.containsKey(operation)) {
-        throw new IOException(path + ": missing address for " + operation);
+        errors.add(path + ": missing address for " + operation);
       }
+    }
+
+    if (!errors.isEmpty()) {
+      throw new IOException("Invalid ACT address configuration:\n- " + String.join("\n- ", errors));
     }
 
     return new ActAddressTable(addresses, readAddresses, writeAddresses);
@@ -102,6 +128,14 @@ public final class ActAddressTable {
     return address;
   }
 
+  public ActAddress operation(String name) {
+    try {
+      return ActAddress.valueOf(name.toUpperCase(Locale.ROOT));
+    } catch (IllegalArgumentException e) {
+      return null;
+    }
+  }
+
   public ActAddress readOperation(int address) {
     return address >= 0 && address < ADDRESS_COUNT ? readAddresses[address] : null;
   }
@@ -110,7 +144,7 @@ public final class ActAddressTable {
     return address >= 0 && address < ADDRESS_COUNT ? writeAddresses[address] : null;
   }
 
-  private static IOException invalidEntry(Path path, int lineNumber, String message) {
-    return new IOException(path + ":" + lineNumber + ": " + message);
+  private static String formatError(Path path, int lineNumber, String message) {
+    return path + ":" + lineNumber + ": " + message;
   }
 }

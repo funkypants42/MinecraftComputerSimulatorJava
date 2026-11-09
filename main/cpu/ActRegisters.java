@@ -3,6 +3,8 @@ package main.cpu;
 import main.cpu.modules.PixelDisplay;
 import main.cpu.modules.RandomNumberGen;
 import main.cpu.modules.TextDisplay;
+import main.isa.ActAddress;
+import main.isa.ActAddressTable;
 import main.pagepanelright.ControllerPanel;
 
 public final class ActRegisters {

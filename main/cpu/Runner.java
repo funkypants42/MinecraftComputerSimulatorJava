@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.EmptyStackException;
 import java.util.Stack;
 
+import main.isa.ActAddressTable;
+
 public class Runner {
 
   private final int[] registers = new int[16];
@@ -22,10 +24,16 @@ public class Runner {
   private int stop = 0;
 
   private int[][] parts;
+  private final ActAddressTable actAddressTable;
   private final ActRegisters actRegisters;
 
   public Runner(ActAddressTable addressTable) {
+    this.actAddressTable = addressTable;
     this.actRegisters = new ActRegisters(addressTable);
+  }
+
+  public ActAddressTable getActAddressTable() {
+    return actAddressTable;
   }
 
 

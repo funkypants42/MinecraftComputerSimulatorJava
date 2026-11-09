@@ -2,6 +2,10 @@ package main.assembler;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Locale;
+
+import main.isa.ActAddress;
+import main.isa.ActAddressTable;
 
 public class Assembler {
 
@@ -13,8 +17,10 @@ public class Assembler {
 
   private String instr;
   private String[] ops;
+  private final ActAddressTable actAddressTable;
 
-  public Assembler(String textToBeAssembled) {
+  public Assembler(String textToBeAssembled, ActAddressTable actAddressTable) {
+    this.actAddressTable = actAddressTable;
 
     // Loads the code from code area
     lineList = new ArrayList<>(textToBeAssembled.lines().toList());
@@ -22,6 +28,7 @@ public class Assembler {
     // Make two hashmaps to hold labels and defintions
     HashMap<String, Integer> labelsMap = new HashMap<>();
     HashMap<String, String> definitionsMap = new HashMap<>();
+    HashMap<String, ActAddress> actAddressDefinitions = new HashMap<>();
 
     // ===== PASS 0: Remove comments and add to highlighter =====
       for (int i = 0; i < lineList.size(); i++) {
@@ -67,14 +74,24 @@ public class Assembler {
             error("Invalid definition name: " + defName);
           } else if (definitionsMap.containsKey(defName)) {
             error("Duplicate definition: " + defName);
-          } else if (!defValue.matches("-?\\d+")) {
-            error("The value of definition " + defName + " must be an integer");
           } else {
-            try {
-              Integer.parseInt(defValue);
-              definitionsMap.put(defName, defValue);
-            } catch (NumberFormatException e) {
-              error("The value of definition " + defName + " is outside the supported integer range");
+            ActAddress addressDefinition = actAddressTable.operation(defValue);
+            if (addressDefinition != null) {
+              try {
+                definitionsMap.put(defName, Integer.toString(actAddressTable.get(addressDefinition)));
+                actAddressDefinitions.put(defName, addressDefinition);
+              } catch (IllegalArgumentException e) {
+                error("No configured ACT address for " + addressDefinition);
+              }
+            } else if (!defValue.matches("-?\\d+")) {
+              error("The value of definition " + defName + " must be an integer or ACT address name");
+            } else {
+              try {
+                Integer.parseInt(defValue);
+                definitionsMap.put(defName, defValue);
+              } catch (NumberFormatException e) {
+                error("The value of definition " + defName + " is outside the supported integer range");
+              }
             }
           }
 
@@ -117,6 +134,7 @@ public class Assembler {
         String[] parts = lineList.get(i).split("\\s+", 2);
         instr = parts[0].toUpperCase();
         ops = parts.length > 1 ? parseOperands(parts[1]) : new String[0];
+        String[] sourceOps = ops.clone();
 
         // ---- Resolve definitions and lables ----
         for (int j = 0; j < ops.length; j++) {
@@ -237,14 +255,60 @@ public class Assembler {
 
         // === 1 REG, 1 MODE, 1 NUMBER ===
           case "ACT":
-            if (!(requireCount(ops, 3))) {  
+            if (ops.length == 2) {
+              ActAddress operation = resolveActAddress(sourceOps[1], actAddressDefinitions);
+              if (operation != null) {
+                ops = new String[] {
+                  ops[0],
+                  operation.getDirection() == ActAddress.Direction.READ ? "R" : "W",
+                  Integer.toString(actAddressTable.get(operation))
+                };
+                sourceOps = new String[] {
+                  sourceOps[0],
+                  ops[1],
+                  sourceOps[1]
+                };
+              } else {
+                ActAddress inferredOperation = inferActAddress(ops[1]);
+                if (inferredOperation == null) {
+                  error("ACT without an R/W mode needs a named ACT address or an unambiguous numeric address");
+                  break;
+                }
+                ops = new String[] {
+                  ops[0],
+                  inferredOperation.getDirection() == ActAddress.Direction.READ ? "R" : "W",
+                  ops[1]
+                };
+                sourceOps = new String[] {
+                  sourceOps[0],
+                  ops[1],
+                  sourceOps[1]
+                };
+              }
+            } else if (ops.length != 3) {
+              error("ACT needs 2 or 3 operands");
               break;
             }
             requireRegister(ops[0]);
+            ops[1] = ops[1].toUpperCase(Locale.ROOT);
             if (!ops[1].matches("[RW]")) {
               error("Invalid ACT mode, " + ops[1] + ", at instruction: " + instr + " " + String.join(" ", ops));
             }
-            requireNumber(ops[2], 0, 127);
+            ActAddress operation = resolveActAddress(sourceOps[2], actAddressDefinitions);
+            if (operation != null) {
+              ActAddress.Direction expectedDirection = ops[1].equals("R")
+                  ? ActAddress.Direction.READ
+                  : ActAddress.Direction.WRITE;
+              if (operation.getDirection() != expectedDirection) {
+                error("ACT address " + operation + " cannot be used with mode " + ops[1]);
+              } else {
+                ops[2] = Integer.toString(actAddressTable.get(operation));
+              }
+            } else if (ops[2].matches("-?\\d+")) {
+              requireNumber(ops[2], 0, 127);
+            } else {
+              error("Unknown ACT address name: " + ops[2]);
+            }
             break;
 
         // === REG + NUMBER ===
@@ -401,6 +465,28 @@ public class Assembler {
 
   private String toBinary(String value, int width) {
     return String.format("%" + width + "s",Integer.toBinaryString(Integer.parseInt(value))).replace(' ', '0');
+  }
+
+  private ActAddress resolveActAddress(
+      String token,
+      HashMap<String, ActAddress> actAddressDefinitions) {
+    ActAddress definition = actAddressDefinitions.get(token);
+    return definition != null ? definition : actAddressTable.operation(token);
+  }
+
+  private ActAddress inferActAddress(String addressToken) {
+    int address;
+    try {
+      address = Integer.parseInt(addressToken);
+    } catch (NumberFormatException e) {
+      return null;
+    }
+
+    ActAddress readOperation = actAddressTable.readOperation(address);
+    ActAddress writeOperation = actAddressTable.writeOperation(address);
+    if (readOperation == null) return writeOperation;
+    if (writeOperation == null) return readOperation;
+    return null;
   }
 
   private String toBinarySigned(int value, int width) {
