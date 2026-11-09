@@ -45,7 +45,7 @@ def video_to_boolean_frames(video_path, size=(128, 128), threshold=127):
 
 
 if __name__ == "__main__":
-    video_path = "nyan-cat-rainbow.gif"
+    video_path = "C:\\Users\\melvi\\OneDrive\\Dokument\\mineFunkComputer\\Minecraft-Computer-Java\\assets\\Bad_Apple.mp4"
     frames = video_to_boolean_frames(video_path)
 
     print(f"Total frames processed: {len(frames)}")

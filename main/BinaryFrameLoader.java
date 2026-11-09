@@ -3,6 +3,7 @@ package main;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.BufferedInputStream;
+import java.io.EOFException;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -24,10 +25,7 @@ public class BinaryFrameLoader {
       
       byte[] buffer = new byte[BYTES_PER_FRAME];
 
-      while (true) {
-        int read = in.read(buffer);
-        if (read < BYTES_PER_FRAME) break;
-
+      while (readFrame(in, buffer)) {
         boolean[][] frame = new boolean[HEIGHT][WIDTH];
 
         int pixelIndex = 0;
@@ -47,42 +45,27 @@ public class BinaryFrameLoader {
     return frames.toArray(new boolean[0][HEIGHT][WIDTH]);
   }
 
+  private static boolean readFrame(InputStream in, byte[] buffer) throws IOException {
+    int offset = 0;
+    while (offset < buffer.length) {
+      int read = in.read(buffer, offset, buffer.length - offset);
+      if (read < 0) {
+        if (offset == 0) return false;
+        throw new EOFException("Frame file ends with an incomplete frame");
+      }
+      offset += read;
+    }
+    return true;
+  }
+
   // Constructor
   public BinaryFrameLoader() {
     try {
         frames = load(WindowFrame.file);
     } catch (IOException e) {
+        frames = new boolean[0][HEIGHT][WIDTH];
         new FunkyError("Could not load file");
     }
   }
 }
-
-
-
-
-
-
-/* 
-    Timer t = new Timer(33, e -> {
-        //((Timer) e.getSource()).stop();
-        if (currentFrame >= frames.length) {
-            currentFrame = 0;
-            //((Timer) e.getSource()).stop(); // stop at end
-            return;
-        }
-
-        // Copy frame into pixelDisplay
-        for (int y = 0; y < 128; y++) {
-            for (int x = 0; x < 128; x++) {
-                ComputerMain.pixelDisplay[127 - y][x] = frames[currentFrame][y][x];
-            }
-        }
-
-        currentFrame++;
-        repaint();
-    });
-
-//t.start();
-/*/
-
   

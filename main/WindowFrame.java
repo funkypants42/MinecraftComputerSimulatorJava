@@ -2,10 +2,12 @@ package main;
 
 import javax.swing.JFrame;
 import javax.swing.JComponent;
+import javax.swing.Timer;
 
 import config.UIConstants;
 import funkycomponents.FunkyHeader;
 import funkycomponents.FunkyPagePanel;
+import main.cpu.modules.PixelDisplay;
 import main.pagepanelleft.InfoModulPanel;
 import main.pagepanelleft.InfoPanel;
 import main.pagepanelleft.ScreenPanel;
@@ -15,11 +17,11 @@ import main.pagepanelright.FilePanel;
 
 public class WindowFrame extends JFrame{
   
-  public static String file = "files/frames.bin";
+  public static String file = "frames7.bin";
+  private int currentFrame = 0;
 
   public WindowFrame() {
 
-    int currentFrame = 0;
     boolean[][][] frames = new BinaryFrameLoader().frames;
 
     final int WINDOW_WIDTH = UIConstants.OFFSET_EDGE * 2 + UIConstants.OFFSET_SPACE + 2 * UIConstants.PAGE_PANEL_WIDTH;
@@ -69,6 +71,23 @@ public class WindowFrame extends JFrame{
     // --- Header ---
       this.add(new FunkyHeader(this, WINDOW_WIDTH, "Funky's Minecraft Computer Simulator"));
 
-    this.setVisible(true);    
+    this.setVisible(true);
+    Timer t = new Timer(33, e -> {
+        if (frames.length == 0) {
+            return;
+        }
+
+        // Copy frame into pixelDisplay
+        boolean[][] pixelDisplay = PixelDisplay.getPixelDisplay();
+        for (int y = 0; y < 128; y++) {
+            for (int x = 0; x < 128; x++) {
+                pixelDisplay[127 - y][x] = frames[currentFrame][y][x];
+            }
+        }
+
+        currentFrame = (currentFrame + 1) % frames.length;
+        ScreenPanel.update();
+    });
+    t.start();
   }
 }
