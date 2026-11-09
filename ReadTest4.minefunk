@@ -1,0 +1,16 @@
+  LDI r1 240
+  LDI r2 0
+  AGIAN2:ACT r1 W 62
+    ACT r2 W 63
+    ACT r3 R 0
+    CMP r0 r3
+    BRH Z ItsZero
+    ACT r0 W 61
+    JMP Skip
+    ItsZero:ACT r0 W 61
+    JMP Skip2
+    Skip:ACT r0 W 60
+    Skip2:ACT r0 W 58
+    INC r2
+    BRH !Z AGIAN2 
+HLT

@@ -1,0 +1,40 @@
+
+
+# === Clears the memory ===
+LDI r1 0
+
+again:
+STR r1 r0 0
+INC r1
+BRH !Z again
+
+
+# === Clears the registers ===
+LDI r1 0
+LDI r2 0
+LDI r3 0
+LDI r4 0
+LDI r5 0
+LDI r6 0
+LDI r7 0
+LDI r8 0
+LDI r9 0
+LDI r10 0
+LDI r11 0
+LDI r12 0
+LDI r13 0
+LDI r14 0
+LDI r15 0
+
+
+# === Clears the X and Y coord, char pos and value ===
+ACT r0 W 62
+ACT r0 W 63
+ACT r0 W 53
+ACT r0 W 52
+
+# No full clear of the display exist YET
+# The display clearing has to be done manually
+
+
+HLT

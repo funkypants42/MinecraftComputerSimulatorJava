@@ -1,0 +1,27 @@
+LDI r1 0 #x
+LDI r2 0 #y
+
+LDI r3 128
+
+AGAIN:
+ACT r1 W 62
+INC r1
+CMP r1 r3
+BRH !Z SKIP
+LDI r1 0
+
+CMP r2 r3
+BRH Z END
+INC r2
+
+SKIP:
+ACT r2 W 63
+
+ACT r0 W 61
+ACT r0 W 58
+
+JMP AGAIN
+
+
+END:
+HLT

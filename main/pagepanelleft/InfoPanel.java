@@ -1,0 +1,222 @@
+package main.pagepanelleft;
+
+import java.util.ArrayList;
+import java.awt.Color;
+import java.awt.Cursor;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
+
+import config.UIConstants;
+import main.ComputerMain;
+import main.cpu.Runner;
+
+public class InfoPanel extends JPanel{
+
+  private static JTextArea registers = new JTextArea();
+  private static JTextArea memory = new JTextArea();
+  private static JTextArea stack = new JTextArea("This is the stack (its not done)");
+  private static JLabel labelPC = new JLabel("", SwingConstants.CENTER);
+  private static JLabel labelCFlag = new JLabel("", SwingConstants.CENTER);
+  private static JLabel labelZFlag = new JLabel("", SwingConstants.CENTER);
+  private static JLabel clockSpeed = new JLabel("", SwingConstants.CENTER);
+  private static JLabel overFlowHappend = new JLabel("", SwingConstants.CENTER);
+  private static JLabel underFlowHappend = new JLabel("", SwingConstants.CENTER);
+
+  // UI heights and widths
+  private static final int INFO_PANEL_WIDTH = UIConstants.PAGE_PANEL_WIDTH;
+
+  private static final int OFFSET_EDGE = 8;
+  private static final int OFFSET_SPACE = 5;
+
+  private static final int LABEL_HEIGHT = 30;
+
+  private static final int REGISTER_AREA_WIDTH = 160;
+  private static final int REGISTER_AREA_HEIGHT = 140;
+
+  private static final int MEMORY_AREA_WIDTH = 450;
+  private static final int MEMORY_AREA_HEIGHT = 345;
+
+  private static final int STACK_AREA_WIDTH = INFO_PANEL_WIDTH - REGISTER_AREA_WIDTH - 2 * OFFSET_EDGE - OFFSET_SPACE;
+  private static final int STACK_AREA_HEIGHT = REGISTER_AREA_HEIGHT - 3 * LABEL_HEIGHT - 2 * OFFSET_SPACE + UIConstants.BUTTON_BORDER_THICKNESS;
+
+  private static final int LABEL_SMALL_WIDTH = (INFO_PANEL_WIDTH - REGISTER_AREA_WIDTH) / 3; 
+  private static final int LABEL_LARGE_WIDTH = INFO_PANEL_WIDTH - REGISTER_AREA_WIDTH - LABEL_SMALL_WIDTH - 2* OFFSET_EDGE - 2 * OFFSET_SPACE;
+  
+
+  public InfoPanel() {
+
+    this.setLayout(null);
+    this.setBorder(UIConstants.MAIN_BORDER);
+    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+
+    // --- Text area for registers ---
+      registers.setForeground(Color.WHITE);
+      registers.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      registers.setBorder(UIConstants.BUTTON_BORDER);
+      registers.setFont(UIConstants.PLAIN_11);
+      registers.setFocusable(false);
+      registers.setCursor((Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR)));
+      registers.setBounds(
+        OFFSET_EDGE,
+        OFFSET_EDGE,
+        REGISTER_AREA_WIDTH,
+        REGISTER_AREA_HEIGHT
+      );
+      this.add(registers);
+
+    // --- Text area for the memory ---
+      memory.setForeground(Color.WHITE);
+      memory.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      memory.setBorder(UIConstants.BUTTON_BORDER);
+      memory.setFont(UIConstants.PLAIN_9);
+      memory.setFocusable(false);
+      memory.setCursor((Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR)));
+      memory.setBounds(
+        OFFSET_EDGE,
+        REGISTER_AREA_HEIGHT + OFFSET_EDGE + OFFSET_SPACE, 
+        MEMORY_AREA_WIDTH,
+        MEMORY_AREA_HEIGHT
+      );
+      this.add(memory);
+
+    // --- Text area for the stack ---
+      stack.setForeground(Color.WHITE);
+      stack.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      stack.setBorder(UIConstants.BUTTON_BORDER);
+      stack.setFont(UIConstants.PLAIN_10);
+      stack.setFocusable(false);
+      stack.setCursor((Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR)));
+      stack.setBounds(
+        REGISTER_AREA_WIDTH + OFFSET_EDGE + OFFSET_SPACE,
+        LABEL_HEIGHT * 3 + OFFSET_EDGE + OFFSET_SPACE * 2 - UIConstants.BUTTON_BORDER_THICKNESS, 
+        STACK_AREA_WIDTH,
+        STACK_AREA_HEIGHT
+      );
+      this.add(stack);
+    
+    // --- Label for the program counter ---
+      labelPC.setForeground(Color.WHITE);
+      labelPC.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      labelPC.setBorder(UIConstants.BUTTON_BORDER);
+      labelPC.setFont(UIConstants.PLAIN_12);
+      labelPC.setBounds(
+        REGISTER_AREA_WIDTH + OFFSET_EDGE + OFFSET_SPACE, 
+        OFFSET_EDGE, 
+        LABEL_SMALL_WIDTH,
+        LABEL_HEIGHT
+      );
+      this.add(labelPC);
+
+    // --- Label for the C flag ---
+      labelCFlag.setForeground(Color.WHITE);
+      labelCFlag.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      labelCFlag.setBorder(UIConstants.BUTTON_BORDER);
+      labelCFlag.setFont(UIConstants.PLAIN_10);
+      labelCFlag.setBounds(
+        REGISTER_AREA_WIDTH + OFFSET_EDGE + OFFSET_SPACE,
+        LABEL_HEIGHT + OFFSET_EDGE + OFFSET_SPACE,
+        LABEL_SMALL_WIDTH,
+        LABEL_HEIGHT
+      );
+      this.add(labelCFlag);
+
+      // --- Label for the Z flag ---
+      labelZFlag.setForeground(Color.WHITE);
+      labelZFlag.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      labelZFlag.setBorder(UIConstants.BUTTON_BORDER);
+      labelZFlag.setFont(UIConstants.PLAIN_10);
+      labelZFlag.setBounds(
+        REGISTER_AREA_WIDTH + OFFSET_EDGE + OFFSET_SPACE,
+        LABEL_HEIGHT + OFFSET_EDGE + OFFSET_SPACE + LABEL_HEIGHT - UIConstants.BUTTON_BORDER_THICKNESS,
+        LABEL_SMALL_WIDTH,
+        LABEL_HEIGHT
+      );
+      this.add(labelZFlag);
+
+    // --- Label for the clock speed ---
+      clockSpeed.setForeground(Color.WHITE);
+      clockSpeed.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      clockSpeed.setBorder(UIConstants.BUTTON_BORDER);
+      clockSpeed.setFont(UIConstants.PLAIN_10);
+      clockSpeed.setBounds(
+        REGISTER_AREA_WIDTH + OFFSET_EDGE + 2* OFFSET_SPACE + LABEL_SMALL_WIDTH,
+        OFFSET_EDGE,
+        LABEL_LARGE_WIDTH,
+        LABEL_HEIGHT
+      );
+      this.add(clockSpeed);
+    
+    // --- Label for if overflow happend on call stack ---
+      overFlowHappend.setForeground(Color.WHITE);
+      overFlowHappend.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      overFlowHappend.setBorder(UIConstants.BUTTON_BORDER);
+      overFlowHappend.setFont(UIConstants.PLAIN_10);
+      overFlowHappend.setBounds(
+        REGISTER_AREA_WIDTH + OFFSET_EDGE + 2* OFFSET_SPACE + LABEL_SMALL_WIDTH,
+        LABEL_HEIGHT + OFFSET_EDGE + OFFSET_SPACE,
+        LABEL_LARGE_WIDTH,
+        LABEL_HEIGHT
+      );
+      this.add(overFlowHappend);
+
+    // --- Label for if underflow happend on call stack r---
+      underFlowHappend.setForeground(Color.WHITE);
+      underFlowHappend.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      underFlowHappend.setBorder(UIConstants.BUTTON_BORDER);
+      underFlowHappend.setFont(UIConstants.PLAIN_10);
+      underFlowHappend.setBounds(
+        REGISTER_AREA_WIDTH + OFFSET_EDGE + 2* OFFSET_SPACE + LABEL_SMALL_WIDTH,
+        LABEL_HEIGHT * 2 + OFFSET_EDGE + OFFSET_SPACE - UIConstants.BUTTON_BORDER_THICKNESS,
+        LABEL_LARGE_WIDTH,
+        LABEL_HEIGHT
+      );
+      this.add(underFlowHappend);
+
+    // !!!!!!! is this even needed and if it is call resetUtil
+    Runner.reset(); 
+    update();
+}
+
+  private static String intoHex(int value) {
+    return String.format("%02X", value);
+}
+
+  public static void update() {
+  
+    ArrayList<String> tempString = new ArrayList<>();
+    
+    // -- Update Registers --
+      String space = " ";
+      for (int i = 0; i < 16; i++) {
+        if (i % 2 == 0) tempString.add("\n  ");
+        if (i > 9) space = "";
+        tempString.add("r" + i + ": " + space + intoHex(Runner.getRegister("r" + i)) + "  ");
+      }
+      registers.setText(tempString.toString().replace(",", "").replace("[", "").replace("]", ""));
+
+    // -- Update Memory --
+      tempString.clear();
+      for (int i = 0; i < 256; i++) {
+        if (i % 8 == 0) tempString.add("\n  ");
+        tempString.add(intoHex(i) + ": " + intoHex(Runner.getMemory(i)) + "  ");
+      }
+      memory.setText(tempString.toString().replace(",", "").replace("[", "").replace("]", ""));
+
+    // -- Update PC --
+      if (Runner.getPC() <= ComputerMain.machineCode.length()) labelPC.setText("PC: " + Runner.getPC());
+      else labelPC.setText("PC: " + (Runner.getPC() - ComputerMain.machineCode.length() - 1));
+
+    // -- Update Flags --
+      labelCFlag.setText("C-Flag: " + Runner.getFlagC());
+      labelZFlag.setText("Z-Flag: " + Runner.getFlagC());
+
+    // -- Update ClockSpeed --
+      //clockSpeed.setText("Delay: " + ButtonPanel.clockTimer.getDelay() / 1000.0 + " seconds");
+
+    // -- Update Over/Under-Flow --
+      overFlowHappend.setText("Overflow happend: " + Runner.getOverFlow());
+      underFlowHappend.setText("Underflow happend: " + Runner.getUnderFlow());
+  }
+}

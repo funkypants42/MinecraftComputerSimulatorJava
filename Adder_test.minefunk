@@ -1,0 +1,1023 @@
+LDI r1 5
+LDI r2 0
+LDI r15 5
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 1
+LDI r15 6
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 2
+LDI r15 7
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 3
+LDI r15 8
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 4
+LDI r15 9
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 5
+LDI r15 10
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 6
+LDI r15 11
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 7
+LDI r15 12
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 8
+LDI r15 13
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 9
+LDI r15 14
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 10
+LDI r15 15
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 11
+LDI r15 16
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 12
+LDI r15 17
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 13
+LDI r15 18
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 14
+LDI r15 19
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 15
+LDI r15 20
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 16
+LDI r15 21
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 17
+LDI r15 22
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 18
+LDI r15 23
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 19
+LDI r15 24
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 20
+LDI r15 25
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 21
+LDI r15 26
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 22
+LDI r15 27
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 23
+LDI r15 28
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 24
+LDI r15 29
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 25
+LDI r15 30
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 26
+LDI r15 31
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 27
+LDI r15 32
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 28
+LDI r15 33
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 29
+LDI r15 34
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 30
+LDI r15 35
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 31
+LDI r15 36
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 32
+LDI r15 37
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 33
+LDI r15 38
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 34
+LDI r15 39
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 35
+LDI r15 40
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 36
+LDI r15 41
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 37
+LDI r15 42
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 38
+LDI r15 43
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 39
+LDI r15 44
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 40
+LDI r15 45
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 41
+LDI r15 46
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 42
+LDI r15 47
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 43
+LDI r15 48
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 44
+LDI r15 49
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 45
+LDI r15 50
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 46
+LDI r15 51
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 47
+LDI r15 52
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 48
+LDI r15 53
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 49
+LDI r15 54
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 50
+LDI r15 55
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 51
+LDI r15 56
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 52
+LDI r15 57
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 53
+LDI r15 58
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 54
+LDI r15 59
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 55
+LDI r15 60
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 56
+LDI r15 61
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 57
+LDI r15 62
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 58
+LDI r15 63
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 59
+LDI r15 64
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 60
+LDI r15 65
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 61
+LDI r15 66
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 62
+LDI r15 67
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 63
+LDI r15 68
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 64
+LDI r15 69
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 65
+LDI r15 70
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 66
+LDI r15 71
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 67
+LDI r15 72
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 68
+LDI r15 73
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 69
+LDI r15 74
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 70
+LDI r15 75
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 71
+LDI r15 76
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 72
+LDI r15 77
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 73
+LDI r15 78
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 74
+LDI r15 79
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 75
+LDI r15 80
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 76
+LDI r15 81
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 77
+LDI r15 82
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 78
+LDI r15 83
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 79
+LDI r15 84
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 80
+LDI r15 85
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 81
+LDI r15 86
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 82
+LDI r15 87
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 83
+LDI r15 88
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 84
+LDI r15 89
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 85
+LDI r15 90
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 86
+LDI r15 91
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 87
+LDI r15 92
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 88
+LDI r15 93
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 89
+LDI r15 94
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 90
+LDI r15 95
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 91
+LDI r15 96
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 92
+LDI r15 97
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 93
+LDI r15 98
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 94
+LDI r15 99
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 95
+LDI r15 100
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 96
+LDI r15 101
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 97
+LDI r15 102
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 98
+LDI r15 103
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 99
+LDI r15 104
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 100
+LDI r15 105
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 101
+LDI r15 106
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 102
+LDI r15 107
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 103
+LDI r15 108
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 104
+LDI r15 109
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 105
+LDI r15 110
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 106
+LDI r15 111
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 107
+LDI r15 112
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 108
+LDI r15 113
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 109
+LDI r15 114
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 110
+LDI r15 115
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 111
+LDI r15 116
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 112
+LDI r15 117
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 113
+LDI r15 118
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 114
+LDI r15 119
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 115
+LDI r15 120
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 116
+LDI r15 121
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 117
+LDI r15 122
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 118
+LDI r15 123
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 119
+LDI r15 124
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 120
+LDI r15 125
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 121
+LDI r15 126
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 122
+LDI r15 127
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 123
+LDI r15 128
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 124
+LDI r15 129
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 125
+LDI r15 130
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 126
+LDI r15 131
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 127
+LDI r15 132
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 128
+LDI r15 133
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 129
+LDI r15 134
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 130
+LDI r15 135
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 131
+LDI r15 136
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 132
+LDI r15 137
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 133
+LDI r15 138
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 134
+LDI r15 139
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 135
+LDI r15 140
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 136
+LDI r15 141
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 137
+LDI r15 142
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 138
+LDI r15 143
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 139
+LDI r15 144
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 140
+LDI r15 145
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 141
+LDI r15 146
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 142
+LDI r15 147
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 143
+LDI r15 148
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 144
+LDI r15 149
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 145
+LDI r15 150
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 146
+LDI r15 151
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 147
+LDI r15 152
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 148
+LDI r15 153
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 149
+LDI r15 154
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 150
+LDI r15 155
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 151
+LDI r15 156
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 152
+LDI r15 157
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 153
+LDI r15 158
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 154
+LDI r15 159
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 155
+LDI r15 160
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 156
+LDI r15 161
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 157
+LDI r15 162
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 158
+LDI r15 163
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 159
+LDI r15 164
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 160
+LDI r15 165
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 161
+LDI r15 166
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 162
+LDI r15 167
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 163
+LDI r15 168
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 164
+LDI r15 169
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 165
+LDI r15 170
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 166
+LDI r15 171
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 167
+LDI r15 172
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 168
+LDI r15 173
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 169
+LDI r15 174
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 170
+LDI r15 175
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 171
+LDI r15 176
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 172
+LDI r15 177
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 173
+LDI r15 178
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 174
+LDI r15 179
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 175
+LDI r15 180
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 176
+LDI r15 181
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 177
+LDI r15 182
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 178
+LDI r15 183
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 179
+LDI r15 184
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 180
+LDI r15 185
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 181
+LDI r15 186
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 182
+LDI r15 187
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 183
+LDI r15 188
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 184
+LDI r15 189
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 185
+LDI r15 190
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 186
+LDI r15 191
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 187
+LDI r15 192
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 188
+LDI r15 193
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 189
+LDI r15 194
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 190
+LDI r15 195
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 191
+LDI r15 196
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 192
+LDI r15 197
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 193
+LDI r15 198
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 194
+LDI r15 199
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 195
+LDI r15 200
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 196
+LDI r15 201
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 197
+LDI r15 202
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 198
+LDI r15 203
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 199
+LDI r15 204
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 200
+LDI r15 205
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 201
+LDI r15 206
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 202
+LDI r15 207
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+LDI r2 203
+LDI r15 208
+ADD r1 r2 r3
+CMP r3 r15
+BRH !Z halt
+halt:
+HLT

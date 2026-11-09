@@ -1,0 +1,28 @@
+
+LDI r1 0 #x
+LDI r2 2 #y
+
+LDI r3 129
+ACT r2 W 63
+AGAIN:
+
+ACT r1 W 62	# load x
+INC r1
+
+CMP r1 r3
+BRH Z END	# if x == 128
+
+
+
+
+
+
+ACT r0 W 61
+NOP
+ACT r0 W 58
+
+JMP AGAIN
+
+END:
+
+HLT

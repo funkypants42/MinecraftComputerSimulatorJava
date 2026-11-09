@@ -1,0 +1,590 @@
+# Tetris
+
+  define FallingCordsTEMP -> 240   # 240, 241, 242, 243, 244, 245, 246, 247
+  define FallingCords -> 248   # 248, 249, 250, 251, 252, 253, 254, 255
+
+  define -> PEICE_StartCoords_X 56
+  define -> PEICE_StartCoords_Y 67
+
+  define -> BOX_StartCoords_X 50
+  define -> BOX_StartCoords_Y 50
+
+  define -> BOX_Length_X 12
+  define -> BOX_Length_Y 22
+
+  define -> ReadPixel 0
+
+  define -> GetRandomNumber 3
+
+  define -> x_value 62
+  define -> y_value 63
+  define -> SetPixel 61
+  define -> ClearPixel 60
+  define -> SwitchPixel 59
+  define -> PushBuffer 58 
+
+  LDI r1 1 # constant value
+
+
+  InitMain:
+    CAL InitBox
+    CAL InitPieceRand
+    JMP MainTemp
+
+
+  InitPieceRand:
+    # Not done
+    #ACT r2 R GetRandomNumber
+    ##DEC r2
+    #CMP r2 r1
+    #BRH Z test
+    #JMP skipTest
+    #test:
+    #CAL InitPieceLine
+    #JMP end
+    #skipTest:
+    ##DEC r2
+    #CMP r2 r1
+    #BRH Z test2
+    #JMP skipTest2
+    #test2:
+    #CAL InitPieceS
+    #JMP end
+    #skipTest2:
+    CAL InitPieceL
+    #end:
+    RET
+
+  InitPieceT:
+    LDI r2 FallingCords   # Load addres of org coords
+
+    LDI r3 PEICE_StartCoords_X
+    LDI r4 PEICE_StartCoords_Y
+
+    # ! 0 0
+    #   0 
+    STR r2 r3 0
+    STR r2 r4 1
+
+    # 0 X 0
+    #   0 
+    INC r3
+    STR r2 r3 2
+    STR r2 r4 3
+
+    # 0 0 0
+    #   X
+    DEC r4
+    STR r2 r3 4
+    STR r2 r4 5
+
+    # 0 0 X
+    #   0
+    INC r3
+    INC r4
+    STR r2 r3 6
+    STR r2 r4 7
+    RET
+
+  InitPieceCube:
+    LDI r2 FallingCords   # Load addres of org coords
+
+    LDI r3 PEICE_StartCoords_X
+    LDI r4 PEICE_StartCoords_Y
+
+    # ! 0
+    # 0 0
+    STR r2 r3 0
+    STR r2 r4 1
+
+    # 0 X
+    # 0 0
+    INC r3
+    STR r2 r3 2
+    STR r2 r4 3
+
+    # 0 0
+    # 0 X
+    INC r4
+    STR r2 r3 4
+    STR r2 r4 5
+
+    # 0 0
+    # X 0
+    DEC r3
+    STR r2 r3 6
+    STR r2 r4 7
+    RET
+
+  InitPieceLine:
+    LDI r2 FallingCords   # Load addres of org coords
+
+    LDI r3 PEICE_StartCoords_X
+    LDI r4 PEICE_StartCoords_Y
+
+    # ! 0 0 0
+    STR r2 r3 0
+    STR r2 r4 1
+
+    # 0 X 0 0
+    DEC r4
+    STR r2 r3 2
+    STR r2 r4 3
+
+    # 0 0 X 0
+    DEC r4
+    STR r2 r3 4
+    STR r2 r4 5
+
+    # 0 0 0 X
+    DEC r4
+    STR r2 r3 6
+    STR r2 r4 7
+    RET
+
+  InitPieceL:
+    LDI r2 FallingCords   # Load addres of org coords
+
+    LDI r3 PEICE_StartCoords_X
+    LDI r4 PEICE_StartCoords_Y
+
+    # ! 0 0
+    # 0
+    STR r2 r3 0
+    STR r2 r4 1
+
+    # 0 0 0
+    # X
+    DEC r4
+    STR r2 r3 2
+    STR r2 r4 3
+
+    # 0 X 0
+    # 0
+    INC r3
+    INC r4
+    STR r2 r3 4
+    STR r2 r4 5
+
+    # 0 0 X
+    # 0
+    INC r3
+    STR r2 r3 6
+    STR r2 r4 7
+    RET
+
+  InitPieceReverseL:
+    LDI r2 FallingCords   # Load addres of org coords
+
+    LDI r3 PEICE_StartCoords_X
+    LDI r4 PEICE_StartCoords_Y
+
+    # ! 0 0
+    #     0
+    STR r2 r3 0
+    STR r2 r4 1
+
+    # 0 X 0
+    #     0
+    INC r3
+    STR r2 r3 2
+    STR r2 r4 3
+
+    # 0 0 X
+    #     0
+    INC r3
+    STR r2 r3 4
+    STR r2 r4 5
+
+    # 0 0 0
+    #     X
+    DEC r4
+    STR r2 r3 6
+    STR r2 r4 7
+    RET
+
+  InitPieceS:
+    LDI r2 FallingCords   # Load addres of org coords
+
+    LDI r3 PEICE_StartCoords_X
+    LDI r4 PEICE_StartCoords_Y
+
+    # ! 0
+    #   0 0
+    STR r2 r3 0
+    STR r2 r4 1
+
+    # 0 X
+    #   0 0
+    INC r3
+    STR r2 r3 2
+    STR r2 r4 3
+
+    # 0 0
+    #   X 0
+    DEC r4
+    STR r2 r3 4
+    STR r2 r4 5
+
+    # 0 0
+    #   0 X
+    INC r3
+    STR r2 r3 6
+    STR r2 r4 7
+    RET
+
+  InitPieceReverseS:
+    LDI r2 FallingCords   # Load addres of org coords
+
+    LDI r3 PEICE_StartCoords_X
+    LDI r4 PEICE_StartCoords_Y
+
+    #   0 0
+    # ! 0 
+    DEC r4
+    STR r2 r3 0
+    STR r2 r4 1
+
+    #   0 0
+    # 0 X 
+    INC r3
+    STR r2 r3 2
+    STR r2 r4 3
+
+    #   X 0
+    # 0 0 
+    INC r4
+    STR r2 r3 4
+    STR r2 r4 5
+
+    #   0 X
+    # 0 0 
+    INC r3
+    STR r2 r3 6
+    STR r2 r4 7
+    RET
+
+
+
+  MainTemp: 
+    LDI r7 90
+    ACT r3 W x_value 
+    ACT r7 W y_value
+    ACT r1 W SetPixel
+    
+    Loop:
+
+      CAL Rotate
+      CAL GoLeft
+      CAL GoRight
+
+      CAL FallDownOne
+      CAL WillColide
+      CMP r10 r1
+      BRH Z NewPiece
+      CAL ClearOrgWriteTemp
+
+      JMP Loop
+      
+      HLT
+    
+
+
+  Rotate:
+    LDI r13 FallingCords
+
+    LOD r13 r2 2   # pivot x
+    LOD r13 r3 3   # pivot y
+
+    RotateNext:
+      LOD r13 r4 0   # first x
+      LOD r13 r5 1   # first y
+
+      SUB r4 r2 r4   # x - px -> xP
+      SUB r5 r3 r5   # y - py -> y
+
+      ADD r4 r0 r6	 # x -> temp
+      SUB r0 r5 r4   # -y -> x
+      ADD r4 r2 r4	 # x + px -> x
+      ADD r6 r3 r5   # temp + py -> y
+
+      STR r13 r4 -8	  # x -> FallingCordsTemp[0]
+      STR r13 r5 -7   # y -> FallingCordsTemp[1]
+
+      ADI r13 2	 # Point to next set of coords
+      BRH !Z RotateNext # Rotate until overflow of addres 
+
+      CAL WillColide    # Call the function to check if a collision will happen
+      CMP r1 r10        # Compare to see if a collition would happen
+      
+      BRH Z DontRotate
+
+      CAL ClearOrgWriteTemp
+      
+      DontRotate:
+      
+        RET
+
+
+
+  ClearOrgWriteTemp:
+
+    LDI r13 FallingCords
+
+    ClearAgain:
+      LOD r13 r2 0    # load org x
+      LOD r13 r3 1    # load org y
+
+      ACT r2 W x_value   	    # org x -> xs
+      ACT r3 W y_value   	    # org y -> ys
+      ACT r1 W ClearPixel   	# clear pixel
+
+      ADI r13 2
+
+      BRH !Z ClearAgain
+
+      LDI r13 FallingCords
+
+    WriteAgain:
+
+      LOD r13 r2 -8    # load temp x
+      LOD r13 r3 -7    # load temp y
+
+      STR r13 r2 0	# temp x -> org x
+      STR r13 r3 1	# temp y -> org y
+
+      ACT r2 W x_value 	  # temp x -> xs
+      ACT r3 W y_value	  # temp y -> ys
+      ACT r0 W SetPixel
+      
+      ADI r13 2	# Point to next set of coords in org
+      BRH !Z WriteAgain
+
+      ACT r0 W PushBuffer	  # push buffer
+
+      RET                                              
+
+
+
+  FallDownOne:
+
+    LDI r13 FallingCords # Load addres of fallingCords
+
+    FallDownOneAgain:
+      
+      LOD r13 r2 0	 # Loads x from Cord
+      LOD r13 r3 1	 # Loads y from Cord
+      
+      DEC r3       # Decreses the y value by one
+
+      STR r13 r2 -8  # Stores original x in temp
+      STR r13 r3 -7  # Stores original y - 1 in temp 
+
+      ADI r13 2      # Adds 2 to addres to get the next cordinates pair
+      BRH !Z FallDownOneAgain  #If zero then the addres has wraped around to zero
+
+      RET
+
+
+  GoRight:
+
+      LDI r13 FallingCords # Load addres of fallingCords
+
+      GoRightAgain:
+        
+        LOD r13 r2 0	 # Loads x from Cord
+        LOD r13 r3 1	 # Loads y from Cord
+        
+        INC r2       # Increses the x value by one
+
+        STR r13 r2 -8  # Stores original x + 1 in temp
+        STR r13 r3 -7  # Stores original y in temp 
+
+        ADI r13 2      # Adds 2 to addres to get the next cordinates pair
+        BRH !Z GoRightAgain  #If zero then the addres has wraped around to zero
+
+        CAL WillColide    # Call the function to check if a collision will happen
+        CMP r1 r10        # Compare to see if a collition would happen
+              
+        BRH Z DontGoRight
+
+        CAL ClearOrgWriteTemp
+              
+        DontGoRight:
+
+
+        RET
+
+
+  GoLeft:
+
+      LDI r13 FallingCords # Load addres of fallingCords
+
+      GoLeftAgain:
+        
+        LOD r13 r2 0	 # Loads x from Cord
+        LOD r13 r3 1	 # Loads y from Cord
+        
+        DEC r2       # Decreses the x value by one
+
+        STR r13 r2 -8  # Stores original x - 1 in temp
+        STR r13 r3 -7  # Stores original y in temp 
+
+        ADI r13 2      # Adds 2 to addres to get the next cordinates pair
+        BRH !Z GoLeftAgain  #If zero then the addres has wraped around to zero
+        
+        CAL WillColide    # Call the function to check if a collision will happen
+        CMP r1 r10        # Compare to see if a collition would happen
+              
+        BRH Z DontGoLeft
+
+        CAL ClearOrgWriteTemp
+              
+        DontGoLeft:
+
+        RET
+
+
+  WillColide:
+
+
+    LDI r13 FallingCords # Load addres of fallingCords
+    LDI r10 0            # Sets collision has false
+
+    CheackNext:
+      LOD r13 r2 -8          # Load temp x
+      LOD r13 r3 -7          # Load temp y
+
+      ACT r2 W x_value             # x -> xs 
+      ACT r3 W y_value             # y -> ys
+
+      ACT r0 W 46
+      ACT r4 R ReadPixel             # Read that pixel
+
+      CMP r4 r0              # If zero then no pixel under
+      BRH !Z LargerCheack    # Goes to larger check if 1
+
+      ADI r13 2              # Cheack next coordinate
+      BRH !Z CheackNext      # Branch if no done 
+      JMP CheackDone
+
+
+    LargerCheack:
+    # Check if the pixel below is in org or on playingfield
+
+      LDI r14 FallingCords # Load addres of fallingCords
+      LDI r10 1            # Assume collision is true
+
+    CompareNext:
+
+      LOD r14 r4 0      # Load org x
+      LOD r14 r5 1      # Load org y
+
+      CMP r2 r4         # Compare temp x and org x
+      BRH !Z NotAMatch  
+
+      CMP r3 r5           # Compare temp y and org y
+      BRH !Z NotAMatch
+
+      # If reach here, then its a match and the tetrimo has not collided
+
+      LDI r10 0              # Set collision to false
+      ADI r13 2              # Cheack next coordinate
+      BRH !Z CheackNext      # Branch if no done 
+      JMP CheackDone
+
+
+    NotAMatch:
+    # if here than the tetramino might have collided but more checks might be needed
+
+      ADI r14 2
+      BRH !Z CompareNext
+
+    CheackDone:
+      RET
+
+
+  NewPiece:
+    # Not done
+    # Check if lines are all cleared
+      # if then clear line and move down
+
+    CAL InitPieceRand
+    JMP MainTemp
+
+
+  InitBox:
+
+    LDI r2 BOX_StartCoords_X
+    LDI r3 BOX_StartCoords_Y
+    LDI r4 0  # x coord
+    LDI r5 0  # y coord
+    LDI r6 BOX_Length_X
+    LDI r7 BOX_Length_Y
+
+    ACT r3 W y_value
+
+    CAL DrawX
+    CAL DrawY
+    LDI r2 BOX_StartCoords_X
+    LDI r3 BOX_StartCoords_Y
+    LDI r4 0  # x
+    LDI r5 0  # y
+    ACT r2 W x_value
+    ACT r3 W y_value
+    CAL DrawY
+    CAL DrawX
+    RET
+
+    DrawX:
+      DrawX_loop:
+        ACT r2 W x_value
+        ACT r0 W SetPixel
+        INC r2
+        INC r4
+        CMP r4 r6
+        BRH !Z DrawX_loop
+      RET
+  
+    DrawY:
+      DrawY_loop:
+        ACT r3 W y_value
+        ACT r0 W SetPixel
+        INC r3
+        INC r5
+        CMP r5 r7
+        BRH !Z DrawY_loop
+      RET
+
+
+
+
+
+
+# LDI r13 FallingCords
+# get y values
+
+# get y value and store
+# cheack row 
+
+# get y value and store
+# cheack if not same y
+# cheack row 
+
+# get y value and store
+# cheack if not same y
+# cheack row 
+
+# get y value and store
+# cheack if not same y
+# cheack row 
+
+#0000000000
+#0000000000
+#0000000000
+#0000000XX0
+#00000000X0
+#00000000X0
+
+# save y values of peice
+# check all the y rows for all y values

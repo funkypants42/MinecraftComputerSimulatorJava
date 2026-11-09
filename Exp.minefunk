@@ -1,0 +1,74 @@
+define -> x_value 62
+define -> y_value 63
+define -> SetPixel 61
+define -> ClearPixel 60
+define -> SwitchPixel 59
+define -> PushBuffer 58 
+
+LDI r1 0 # x
+LDI r2 0 # y
+
+
+Draw:
+  ACT r1 W x_value 
+  ACT r2 W y_value 
+  ACT r0 W SetPixel
+  ACT r0 W PushBuffer
+
+INC r1
+
+MOV r1 r3 # limit
+MOV r1 r5 # the add
+LDI r4 0  # times
+
+Loop:
+ADD r1 r2 r2
+
+INC r4
+CMP r3 r4
+BRH !Z Loop
+
+JMP Draw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+hlt

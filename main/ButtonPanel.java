@@ -1,0 +1,156 @@
+package main;
+
+import java.util.ArrayList;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JSlider;
+import javax.swing.SwingUtilities;
+import javax.swing.SwingConstants;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import javax.swing.plaf.basic.BasicSliderUI;
+
+import config.UIConstants;
+import funkycomponents.FunkyButton;
+import funkycomponents.FunkyClock;
+import funkycomponents.FunkyError;
+import main.cpu.Runner;
+import main.cpu.modules.PixelDisplay;
+import main.cpu.modules.TextDisplay;
+import main.pagepanelleft.InfoPanel;
+import main.pagepanelleft.ScreenPanel;
+import util.ButtonLayoutUtil;
+
+public class ButtonPanel extends JPanel implements ActionListener, ChangeListener {
+
+  private final int SLIDER_WIDTH = 300;
+  private final int BUTTON_HEIGHT = 40;
+  private final int PADDING = 10;
+
+  private final int BUTTON_AREA_WIDTH = UIConstants.BUTTON_PANEL_WIDTH - SLIDER_WIDTH - PADDING * 2;
+
+  private ArrayList<FunkyButton> bListRunning = new ArrayList<>();
+  private JSlider slider = new JSlider(1, 10000, 500); // 0.1-1000 Hz, starting at 50 Hz
+  private JLabel sliderLabel;
+
+  public static FunkyClock clock; //!! maybbe should not be public
+  
+  public ButtonPanel() {
+    
+    this.setLayout(null);
+    this.setBorder(UIConstants.MAIN_BORDER);
+    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+
+    // ===== Buttons =====
+      bListRunning.add(new FunkyButton("Run"));
+      bListRunning.add(new FunkyButton("Step"));
+      bListRunning.add(new FunkyButton("Halt"));
+      bListRunning.add(new FunkyButton("Reset"));
+
+      ButtonLayoutUtil.layoutRow(this, bListRunning, PADDING, 0, BUTTON_HEIGHT, BUTTON_AREA_WIDTH, PADDING);
+
+      for (FunkyButton b : bListRunning) {
+        b.addActionListener(this);
+        this.add(b);
+      }
+
+    // ===== Slider to control frequency (Hz) =====
+      slider.setBounds(BUTTON_AREA_WIDTH, 25, SLIDER_WIDTH, 30);
+      slider.setBackground(UIConstants.MAIN_BLUE);
+      slider.setForeground(Color.WHITE);
+      slider.setFocusable(false);
+      slider.addChangeListener(this);
+      slider.setUI(new BasicSliderUI(slider) {
+        @Override
+        public void paintThumb(Graphics g) {
+          g.setColor(UIConstants.HIGHLIGHT_BUTTON_BLUE);
+          g.fillOval(thumbRect.x, thumbRect.y, thumbRect.width, thumbRect.height);
+        }
+        @Override
+        public void paintTrack(Graphics g) {
+          g.setColor(UIConstants.LIGHTER_MAIN_BLUE);
+          g.fillRect(trackRect.x, trackRect.y + trackRect.height / 2 - 3, trackRect.width, 6);
+        }
+      });
+      this.add(slider);
+
+    // ===== Label for the slider to show frequency =====
+      sliderLabel = new JLabel("Speed " + slider.getValue() / 10.0 + " Hz", SwingConstants.CENTER);
+      sliderLabel.setBounds(BUTTON_AREA_WIDTH, 5, SLIDER_WIDTH, 20);
+      sliderLabel.setForeground(Color.WHITE);
+      this.add(sliderLabel);
+
+    // ===== Initialize Clock =====
+      clock = new FunkyClock(this::tick, this::updateUi, () -> slider.getValue() / 10.0);
+  }
+
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    if (e.getSource() == bListRunning.get(0)) {
+      // RUN
+      if (ComputerMain.machineCode.length() == 0) {
+          new FunkyError("You need to assemble some code before you can execute it");
+          return;
+      }
+      clock.start();
+      
+    } else if (e.getSource() == bListRunning.get(1)) {
+      // STEP
+      if (ComputerMain.machineCode.length() == 0) {
+          new FunkyError("You need to assemble some code before you can execute it");
+          return;
+      }
+      if (clock.isRunning()) return;
+    
+      tick();
+      updateUi();
+    
+    } else if (e.getSource() == bListRunning.get(2)) {
+        // HALT
+        clock.stop();
+    } else if (e.getSource() == bListRunning.get(3)) {
+      // RESET
+      clock.stop();
+      Runner.reset();
+      InfoPanel.update();
+      PixelDisplay.reset();
+      TextDisplay.reset();
+      ScreenPanel.update();
+    }
+  }
+
+  @Override
+  public void stateChanged(ChangeEvent e) {
+    sliderLabel.setText("Speed " + String.format("%.1f", slider.getValue() / 10.0) + " Hz");
+    InfoPanel.update();
+  }
+
+  private void tick() {
+    Runner.step();
+    int stop = Runner.getStop();
+    if (stop != 0) {
+      clock.stop();
+      SwingUtilities.invokeLater(() -> {
+        if (stop == 1) {
+          Runner.reset();
+          PixelDisplay.reset();
+          TextDisplay.reset();
+          new FunkyError("Invalid mashine code instruction was found\nThe program has been reset");
+        } else {
+          new done("Done halting");
+        }
+        updateUi();
+      });
+    }
+  }
+
+  private void updateUi() {
+    InfoPanel.update();
+    ScreenPanel.update();
+    repaint();
+  }
+}
