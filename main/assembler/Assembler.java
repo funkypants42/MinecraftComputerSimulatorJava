@@ -6,7 +6,6 @@ import java.util.HashMap;
 public class Assembler {
 
   private ArrayList<String> lineList;
-
   private ArrayList<String> lineListMashine;
 
   private boolean errorHappend = false;
@@ -110,11 +109,11 @@ public class Assembler {
         }
       }
       
-  // ===== PASS 2: Validation + Symbol Resolution =====
+    // ===== PASS 2: Validation + Symbol Resolution =====
       containsHLT();
       isCorrectAmount();
       for (int i = 0; i < lineList.size(); i++) {
-        
+
         String[] parts = lineList.get(i).split("\\s+", 2);
         instr = parts[0].toUpperCase();
         ops = parts.length > 1 ? parseOperands(parts[1]) : new String[0];
@@ -150,20 +149,14 @@ public class Assembler {
             break;
 
         // === 2 REG ===
+          case ">>":
+            instr = "RSH";
           case "RSH":
             if (!(requireCount(ops, 2))) {  
               break;
             }
             requireRegisters(ops);
             break;
-          case ">>":
-            if (!(requireCount(ops, 2))) {  
-              break;
-            }
-            requireRegisters(ops);
-            instr = "RSH";
-            break;
-
           case "LSH":
           case "<<":
             if (!(requireCount(ops, 2))) {  
@@ -173,7 +166,6 @@ public class Assembler {
             instr = "ADD";
             ops = new String[]{ops[0], ops[0], ops[1]};
             break;
-
           case "CMP":
             if (!(requireCount(ops, 2))) {  
               break;
@@ -182,7 +174,6 @@ public class Assembler {
             instr = "SUB";
             ops = new String[]{ops[0], ops[1], "R0"};
             break;
-            
           case "MOV":
             if (!(requireCount(ops, 2))) {  
               break;
@@ -201,7 +192,6 @@ public class Assembler {
             instr = "ADI";
             ops = new String[]{ops[0], "1"};
             break;
-
           case "DEC":
             if (!(requireCount(ops, 1))) {  
               break;
@@ -216,7 +206,6 @@ public class Assembler {
           case "RET":
             requireCount(ops, 0);
             break;
-
           case "NOP":
             requireCount(ops, 0);
             instr = "ADD";
@@ -253,10 +242,9 @@ public class Assembler {
             }
             requireRegister(ops[0]);
             if (!ops[1].matches("[RW]")) {
-                error("Invalid ACT mode, " + ops[1] + ", at instruction: " + instr + " " + String.join(" ", ops));
+              error("Invalid ACT mode, " + ops[1] + ", at instruction: " + instr + " " + String.join(" ", ops));
             }
             requireNumber(ops[2], 0, 127);
-            
             break;
 
         // === REG + NUMBER ===
@@ -297,21 +285,19 @@ public class Assembler {
         }
       }
 
-    // if error(s) has happend then there is no need to conntinue
+    // If error(s) has happend then there is no need to continue
     if (errorHappend) {
       return;
     }
     
     // ===== PASS 3: Symbols To Numbers =====
-    lineListMashine = new ArrayList<>();
+      lineListMashine = new ArrayList<>();
       for (int i = 0; i < lineList.size(); i++) {
         String[] parts = lineList.get(i).split("\\s+", 2);
         instr = parts[0].toUpperCase();
         ops = parts.length > 1 ? parts[1].split("\\s+") : new String[0];
 
-
         switch (instr) {
-
           case "ADD":
             lineListMashine.add("0000" + toBinary("" + ops[0].substring(1), 4) + toBinary("" + ops[1].substring(1), 4) + toBinary("" + ops[2].substring(1), 4));
             break;
@@ -379,11 +365,10 @@ public class Assembler {
       }
 
     // ===== PASS 5: Add NOP's to make code length 1024 =====
-      int times = 1024 - lineListMashine.size();
-      for (int i = 0; i < times; i++) {
+      for (int i = 0; i < 1024 - lineListMashine.size(); i++) {
         lineListMashine.add("0000 0000 0000 0000");
       }
-}
+  }
 
   // ===== Helpers =====
   private String[] parseOperands(String operandString) {
@@ -487,4 +472,5 @@ public class Assembler {
   public ArrayList<String> getMachineCode() {
     return this.lineListMashine;
   }
+
 }

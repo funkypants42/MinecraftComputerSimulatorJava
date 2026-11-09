@@ -176,14 +176,12 @@ public class InfoPanel extends JPanel{
         LABEL_HEIGHT
       );
       this.add(underFlowHappend);
-
-    // !!!!!!! is this even needed and if it is call resetUtil
     update();
 }
 
   private String intoHex(int value) {
     return String.format("%02X", value);
-}
+  }
 
   public void update() {
   
@@ -221,4 +219,5 @@ public class InfoPanel extends JPanel{
       overFlowHappend.setText("Overflow happend: " + runner.getOverFlow());
       underFlowHappend.setText("Underflow happend: " + runner.getUnderFlow());
   }
+
 }
