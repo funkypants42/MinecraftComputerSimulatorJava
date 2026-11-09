@@ -20,6 +20,7 @@ public class Assembler {
   private final ActAddressTable actAddressTable;
 
   public Assembler(String textToBeAssembled, ActAddressTable actAddressTable) {
+    
     this.actAddressTable = actAddressTable;
 
     // Loads the code from code area

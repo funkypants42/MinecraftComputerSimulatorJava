@@ -2,6 +2,7 @@ package main.isa;
 
 public final class TextCharacterSet {
   
+  // Must be 64 characters long 
   private static final char[] CHARACTERS = {
     ' ', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I',
     'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S',
@@ -11,11 +12,7 @@ public final class TextCharacterSet {
     '+', '-', '=', '[', ']', '{', '}', '<', '>', '(',
     ')', '/', '\\', '^', '*', '%', '⏹'
   };
-
-  public static int size() {
-    return CHARACTERS.length;
-  }
-
+  
   public static char characterAt(int code) {
     return CHARACTERS[code];
   }
