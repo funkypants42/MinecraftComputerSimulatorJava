@@ -1,9 +1,9 @@
-define -> x_value 62
-define -> y_value 63
-define -> SetPixel 61
-define -> ClearPixel 60
-define -> SwitchPixel 59
-define -> PushBuffer 58 
+define x_value -> 62
+define y_value -> 63
+define SetPixel -> 61
+define ClearPixel -> 60
+define SwitchPixel -> 59
+define PushBuffer -> 58
 
 LDI r1 0 # x
 LDI r2 0 # y

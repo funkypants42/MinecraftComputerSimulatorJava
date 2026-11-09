@@ -3,7 +3,6 @@ package main.pagepanelright;
 import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -24,7 +23,11 @@ public class FilePanel extends JPanel implements ActionListener {
   private ArrayList<FunkyButton> buttons = new ArrayList<>();
   public static FunkyTextEditor scrollPane;
 
-  public FilePanel() {
+  private final Runner runner;
+
+  public FilePanel(Runner runner) {
+
+    this.runner = runner;
 
     final int BUTTON_AREA_HEIGHT = 70;
     final int BUTTON_HEIGHT = 40;
@@ -76,7 +79,7 @@ public class FilePanel extends JPanel implements ActionListener {
       else {
         // Save the compiled code
         ComputerMain.machineCode = String.join("\n", as.getMachineCode());
-        Runner.setCode(ComputerMain.machineCode);
+        runner.setCode(ComputerMain.machineCode);
       }
     }
   } 

@@ -14,15 +14,15 @@ import main.cpu.Runner;
 
 public class InfoPanel extends JPanel{
 
-  private static JTextArea registers = new JTextArea();
-  private static JTextArea memory = new JTextArea();
-  private static JTextArea stack = new JTextArea("This is the stack (its not done)");
-  private static JLabel labelPC = new JLabel("", SwingConstants.CENTER);
-  private static JLabel labelCFlag = new JLabel("", SwingConstants.CENTER);
-  private static JLabel labelZFlag = new JLabel("", SwingConstants.CENTER);
-  private static JLabel clockSpeed = new JLabel("", SwingConstants.CENTER);
-  private static JLabel overFlowHappend = new JLabel("", SwingConstants.CENTER);
-  private static JLabel underFlowHappend = new JLabel("", SwingConstants.CENTER);
+  private final JTextArea registers = new JTextArea();
+  private final JTextArea memory = new JTextArea();
+  private final JTextArea stack = new JTextArea("This is the stack (its not done)");
+  private final JLabel labelPC = new JLabel("", SwingConstants.CENTER);
+  private final JLabel labelCFlag = new JLabel("", SwingConstants.CENTER);
+  private final JLabel labelZFlag = new JLabel("", SwingConstants.CENTER);
+  private final JLabel clockSpeed = new JLabel("", SwingConstants.CENTER);
+  private final JLabel overFlowHappend = new JLabel("", SwingConstants.CENTER);
+  private final JLabel underFlowHappend = new JLabel("", SwingConstants.CENTER);
 
   // UI heights and widths
   private static final int INFO_PANEL_WIDTH = UIConstants.PAGE_PANEL_WIDTH;
@@ -44,8 +44,11 @@ public class InfoPanel extends JPanel{
   private static final int LABEL_SMALL_WIDTH = (INFO_PANEL_WIDTH - REGISTER_AREA_WIDTH) / 3; 
   private static final int LABEL_LARGE_WIDTH = INFO_PANEL_WIDTH - REGISTER_AREA_WIDTH - LABEL_SMALL_WIDTH - 2* OFFSET_EDGE - 2 * OFFSET_SPACE;
   
+  private final Runner runner;
 
-  public InfoPanel() {
+  public InfoPanel(Runner runner) {
+
+    this.runner = runner;
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
@@ -175,15 +178,14 @@ public class InfoPanel extends JPanel{
       this.add(underFlowHappend);
 
     // !!!!!!! is this even needed and if it is call resetUtil
-    Runner.reset(); 
     update();
 }
 
-  private static String intoHex(int value) {
+  private String intoHex(int value) {
     return String.format("%02X", value);
 }
 
-  public static void update() {
+  public void update() {
   
     ArrayList<String> tempString = new ArrayList<>();
     
@@ -192,7 +194,7 @@ public class InfoPanel extends JPanel{
       for (int i = 0; i < 16; i++) {
         if (i % 2 == 0) tempString.add("\n  ");
         if (i > 9) space = "";
-        tempString.add("r" + i + ": " + space + intoHex(Runner.getRegister("r" + i)) + "  ");
+        tempString.add("r" + i + ": " + space + intoHex(runner.getRegister("r" + i)) + "  ");
       }
       registers.setText(tempString.toString().replace(",", "").replace("[", "").replace("]", ""));
 
@@ -200,23 +202,23 @@ public class InfoPanel extends JPanel{
       tempString.clear();
       for (int i = 0; i < 256; i++) {
         if (i % 8 == 0) tempString.add("\n  ");
-        tempString.add(intoHex(i) + ": " + intoHex(Runner.getMemory(i)) + "  ");
+        tempString.add(intoHex(i) + ": " + intoHex(runner.getMemory(i)) + "  ");
       }
       memory.setText(tempString.toString().replace(",", "").replace("[", "").replace("]", ""));
 
     // -- Update PC --
-      if (Runner.getPC() <= ComputerMain.machineCode.length()) labelPC.setText("PC: " + Runner.getPC());
-      else labelPC.setText("PC: " + (Runner.getPC() - ComputerMain.machineCode.length() - 1));
+      if (runner.getPC() <= ComputerMain.machineCode.length()) labelPC.setText("PC: " + runner.getPC());
+      else labelPC.setText("PC: " + (runner.getPC() - ComputerMain.machineCode.length() - 1));
 
     // -- Update Flags --
-      labelCFlag.setText("C-Flag: " + Runner.getFlagC());
-      labelZFlag.setText("Z-Flag: " + Runner.getFlagC());
+      labelCFlag.setText("C-Flag: " + runner.getFlagC());
+      labelZFlag.setText("Z-Flag: " + runner.getFlagZ());
 
     // -- Update ClockSpeed --
       //clockSpeed.setText("Delay: " + ButtonPanel.clockTimer.getDelay() / 1000.0 + " seconds");
 
     // -- Update Over/Under-Flow --
-      overFlowHappend.setText("Overflow happend: " + Runner.getOverFlow());
-      underFlowHappend.setText("Underflow happend: " + Runner.getUnderFlow());
+      overFlowHappend.setText("Overflow happend: " + runner.getOverFlow());
+      underFlowHappend.setText("Underflow happend: " + runner.getUnderFlow());
   }
 }

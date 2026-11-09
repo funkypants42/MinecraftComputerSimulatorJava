@@ -3,25 +3,25 @@
   define FallingCordsTEMP -> 240   # 240, 241, 242, 243, 244, 245, 246, 247
   define FallingCords -> 248   # 248, 249, 250, 251, 252, 253, 254, 255
 
-  define -> PEICE_StartCoords_X 56
-  define -> PEICE_StartCoords_Y 67
+  define PEICE_StartCoords_X -> 56
+  define PEICE_StartCoords_Y -> 67
 
-  define -> BOX_StartCoords_X 50
-  define -> BOX_StartCoords_Y 50
+  define BOX_StartCoords_X -> 50
+  define BOX_StartCoords_Y -> 50
 
-  define -> BOX_Length_X 12
-  define -> BOX_Length_Y 22
+  define BOX_Length_X -> 12
+  define BOX_Length_Y -> 22
 
-  define -> ReadPixel 0
+  define ReadPixel -> 0
 
-  define -> GetRandomNumber 3
+  define GetRandomNumber -> 3
 
-  define -> x_value 62
-  define -> y_value 63
-  define -> SetPixel 61
-  define -> ClearPixel 60
-  define -> SwitchPixel 59
-  define -> PushBuffer 58 
+  define x_value -> 62
+  define y_value -> 63
+  define SetPixel -> 61
+  define ClearPixel -> 60
+  define SwitchPixel -> 59
+  define PushBuffer -> 58
 
   LDI r1 1 # constant value
 

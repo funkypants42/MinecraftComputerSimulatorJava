@@ -7,6 +7,7 @@ import javax.swing.Timer;
 import config.UIConstants;
 import funkycomponents.FunkyHeader;
 import funkycomponents.FunkyPagePanel;
+import main.cpu.Runner;
 import main.cpu.modules.PixelDisplay;
 import main.pagepanelleft.InfoModulPanel;
 import main.pagepanelleft.InfoPanel;
@@ -19,6 +20,8 @@ public class WindowFrame extends JFrame{
   
   public static String file = "frames7.bin";
   private int currentFrame = 0;
+
+  private final Runner runner = new Runner();
 
   public WindowFrame() {
 
@@ -36,7 +39,8 @@ public class WindowFrame extends JFrame{
     ((JComponent) getContentPane()).setBorder(UIConstants.MAIN_BORDER);
 
     // ===== Button Panel =====
-      ButtonPanel buttonP = new ButtonPanel();
+      InfoPanel infoPanel = new InfoPanel(runner);
+      ButtonPanel buttonP = new ButtonPanel(runner, infoPanel);
       buttonP.setBounds(
         UIConstants.OFFSET_EDGE,
         WINDOW_HEIGHT - UIConstants.BUTTON_PANEL_HEIGHT - UIConstants.OFFSET_EDGE, 
@@ -47,7 +51,7 @@ public class WindowFrame extends JFrame{
 
 
     // ===== Left Page Panel =====    
-      FunkyPagePanel leftP = new FunkyPagePanel(new String[]{"Screen", "Info com", "Info moduls"}, new JComponent[]{new ScreenPanel(), new InfoPanel(), new InfoModulPanel()});
+      FunkyPagePanel leftP = new FunkyPagePanel(new String[]{"Screen", "Info com", "Info moduls"}, new JComponent[]{new ScreenPanel(), infoPanel, new InfoModulPanel()});
       leftP.setBounds(
         UIConstants.OFFSET_EDGE, 
         UIConstants.OFFSET_EDGE + UIConstants.HEADER_HEIGHT, 
@@ -58,7 +62,7 @@ public class WindowFrame extends JFrame{
 
 
     // --- Right Page Panel ---        
-      FunkyPagePanel rightP = new FunkyPagePanel(new String[]{"File", "Controller", "I dont know"}, new JComponent[]{new FilePanel(),new ControllerPanel(), new DontKnow()});
+      FunkyPagePanel rightP = new FunkyPagePanel(new String[]{"File", "Controller", "I dont know"}, new JComponent[]{new FilePanel(runner), new ControllerPanel(), new DontKnow()});
       rightP.setBounds(
         UIConstants.PAGE_PANEL_WIDTH + UIConstants.OFFSET_EDGE + UIConstants.OFFSET_SPACE, 
         UIConstants.OFFSET_EDGE + UIConstants.HEADER_HEIGHT, 
@@ -88,6 +92,6 @@ public class WindowFrame extends JFrame{
         currentFrame = (currentFrame + 1) % frames.length;
         ScreenPanel.update();
     });
-    t.start();
+    //t.start();
   }
 }

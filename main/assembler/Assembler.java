@@ -24,91 +24,6 @@ public class Assembler {
     HashMap<String, Integer> labelsMap = new HashMap<>();
     HashMap<String, String> definitionsMap = new HashMap<>();
 
-    // Hashmap that holds the diffrent conditions
-    HashMap<String, String> conditionMap = new HashMap<>();
-      conditionMap.put("==", "0");
-      conditionMap.put("Z", "0");
-      conditionMap.put("!=", "1");
-      conditionMap.put("!Z", "1");
-      conditionMap.put("NZ", "1");
-      conditionMap.put(">=", "2");
-      conditionMap.put("C", "2");
-      conditionMap.put("<", "3");
-      conditionMap.put("!C", "3");
-      conditionMap.put("NC", "3");
-
-    
-    HashMap<String, Integer> charMap = new HashMap<>();
-      charMap.put("\" \"", 0);
-      charMap.put("\"A\"", 1);
-      charMap.put("\"B\"", 2);
-      charMap.put("\"C\"", 3);
-      charMap.put("\"D\"", 4);
-      charMap.put("\"E\"", 5);
-      charMap.put("\"F\"", 6);
-      charMap.put("\"G\"", 7);
-      charMap.put("\"H\"", 8);
-      charMap.put("\"I\"", 9);
-      charMap.put("\"J\"", 10);
-      charMap.put("\"K\"", 11);
-      charMap.put("\"L\"", 12);
-      charMap.put("\"M\"", 13);
-      charMap.put("\"N\"", 14);
-      charMap.put("\"O\"", 15);
-      charMap.put("\"P\"", 16);
-      charMap.put("\"Q\"", 17);
-      charMap.put("\"R\"", 18);
-      charMap.put("\"S\"", 19);
-      charMap.put("\"T\"", 20);
-      charMap.put("\"U\"", 21);
-      charMap.put("\"V\"", 22);
-      charMap.put("\"W\"", 23);
-      charMap.put("\"X\"", 24);
-      charMap.put("\"Y\"", 25);
-      charMap.put("\"Z\"", 26);
-
-      charMap.put("\"0\"", 27);
-      charMap.put("\"1\"", 28);
-      charMap.put("\"2\"", 29);
-      charMap.put("\"3\"", 30);
-      charMap.put("\"4\"", 31);
-      charMap.put("\"5\"", 32);
-      charMap.put("\"6\"", 33);
-      charMap.put("\"7\"", 34);
-      charMap.put("\"8\"", 35);
-      charMap.put("9", 36);
-
-      charMap.put("\".\"", 37);
-      charMap.put("\",\"", 38);
-      charMap.put("\"_\"", 39);
-      charMap.put("\":\"", 40);
-      charMap.put("\";\"", 41);
-      charMap.put("\"!\"", 42);
-      charMap.put("\"?\"", 43);
-      charMap.put("\"\"", 44);
-      charMap.put("\"'\"", 45);
-      charMap.put("\"`\"", 46);
-      charMap.put("\"+\"", 47);
-      charMap.put("\"-\"", 48);
-      charMap.put("\"=\"", 49);
-      charMap.put("\"[\"", 50);
-      charMap.put("\"]\"", 51);
-      charMap.put("\"{\"", 52);
-      charMap.put("\"}\"", 53);
-      charMap.put("\"<\"", 54);
-      charMap.put("\">\"", 55);
-      charMap.put("\"(\"", 56);
-      charMap.put("\")\"", 57);
-      charMap.put("\"/\"", 58);
-      charMap.put("\"\\\"", 59);
-      charMap.put("\"^\"", 60);
-      charMap.put("\"*\"", 61);
-      charMap.put("\"%\"", 62);
-      charMap.put("\"⏹\"", 63);
-
-    
-
-
     // ===== PASS 0: Remove comments and add to highlighter =====
       for (int i = 0; i < lineList.size(); i++) {
         String line = lineList.get(i);
@@ -135,32 +50,35 @@ public class Assembler {
           continue;
         }
 
-        // ----- DEFINITIONS -----    //!CHANGE THIS
-        if (line.startsWith("define -> ")) {
+        // ----- DEFINITIONS -----
+        if (line.matches("(?i)^define(?:\\s|$).*")) {
+          String definition = line.substring("define".length()).trim();
+          int arrow = definition.indexOf("->");
+          int secondArrow = arrow == -1 ? -1 : definition.indexOf("->", arrow + 2);
 
-          String defLine = line.substring(10).trim();
-          int sep = defLine.indexOf(" ");
-
-          if (sep == -1) {
-            error("Definition is not defined correctly: " + line);
+          if (arrow == -1 || secondArrow != -1) {
+            error("Definition syntax must be: define name -> value: " + line);
+            lineList.remove(i--);
+            continue;
           }
 
-          String defName = defLine.substring(0, sep);
-          String defValue = defLine.substring(sep + 1);
-
+          String defName = definition.substring(0, arrow).trim();
+          String defValue = definition.substring(arrow + 2).trim();
           if (!defName.matches("[A-Za-z_][A-Za-z0-9_]*")) {
             error("Invalid definition name: " + defName);
-          }
-
-          if (definitionsMap.containsKey(defName)) {
+          } else if (definitionsMap.containsKey(defName)) {
             error("Duplicate definition: " + defName);
+          } else if (!defValue.matches("-?\\d+")) {
+            error("The value of definition " + defName + " must be an integer");
+          } else {
+            try {
+              Integer.parseInt(defValue);
+              definitionsMap.put(defName, defValue);
+            } catch (NumberFormatException e) {
+              error("The value of definition " + defName + " is outside the supported integer range");
+            }
           }
 
-          if (!defValue.matches("-?\\d+")) {
-            error("The value of the definition " + defName +  " must be a number");
-          }
-
-          definitionsMap.put(defName, defValue);
           lineList.remove(i--);
           continue;
         }
@@ -208,8 +126,9 @@ public class Assembler {
           } else if (labelsMap.containsKey(ops[j])) {
             ops[j] = labelsMap.get(ops[j]).toString();
           } else if (ops[j].startsWith("\"") && ops[j].endsWith("\"")) {
-            if (charMap.containsKey(ops[j])) {
-              ops[j] = String.valueOf(charMap.get(ops[j]));
+            Integer characterCode = AssemblerRules.characterCode(ops[j]);
+            if (characterCode != null) {
+              ops[j] = String.valueOf(characterCode);
             } else {
               error("Unknown character: " + ops[j]);
             }
@@ -310,9 +229,7 @@ public class Assembler {
             if (!(requireCount(ops, 1))) {  
               break;
             }
-            if (!requireNumber(ops[0])) {
-              if (Integer.parseInt(ops[0]) > 1023 || Integer.parseInt(ops[0]) < 0) error("Expected a number bewteen 1023 and 0 at instruction: " + instr + " " + String.join(" ", ops));
-            }
+            requireNumber(ops[0], 0, 1023);
             break;
 
         // === 1 CONDITION + 1 NUMBER ===
@@ -320,14 +237,13 @@ public class Assembler {
             if (!(requireCount(ops, 2))) {  
               break;
             }
-            if (conditionMap.containsKey(ops[0].toUpperCase())) {
-              ops[0] = conditionMap.get(ops[0].toUpperCase()).toString();
+            String conditionCode = AssemblerRules.conditionCode(ops[0]);
+            if (conditionCode != null) {
+              ops[0] = conditionCode;
             }
             else error("Invalid BRH condition, " + ops[0] + ", at instruction: " + instr + " " + String.join(" ", ops));
     
-            if (!requireNumber(ops[1])) {
-              if (Integer.parseInt(ops[1]) > 1023 || Integer.parseInt(ops[1]) < 0) error("Expected a number bewteen 1023 and 0 at instruction: " + instr + " " + String.join(" ", ops));
-            }
+            requireNumber(ops[1], 0, 1023);
             break;
 
         // === 1 REG, 1 MODE, 1 NUMBER ===
@@ -339,9 +255,7 @@ public class Assembler {
             if (!ops[1].matches("[RW]")) {
                 error("Invalid ACT mode, " + ops[1] + ", at instruction: " + instr + " " + String.join(" ", ops));
             }
-            if (!requireNumber(ops[2])) {
-              if (Integer.parseInt(ops[2]) > 127 || Integer.parseInt(ops[2]) < 0) error("Expected a number bewteen 127 and 0 at instruction: " + instr + " " + String.join(" ", ops));
-            }
+            requireNumber(ops[2], 0, 127);
             
             break;
 
@@ -352,9 +266,7 @@ public class Assembler {
               break;
             }
             requireRegister(ops[0]);
-            if (!requireNumber(ops[1])) {
-              if (Integer.parseInt(ops[1]) > 255 || Integer.parseInt(ops[1]) < 0) error("Expected a number bewteen 255 and 0 at instruction: " + instr + " " + String.join(" ", ops));
-            }
+            requireNumber(ops[1], 0, 255);
             break;
 
         // === 2 REG + NUMBER ===
@@ -363,13 +275,12 @@ public class Assembler {
             if (ops.length == 2) {
               ops = new String[]{ops[0], ops[1], "0"};
             } else if (ops.length != 3) {
-              error("STR/LOD needs 2 or 3 operands");
+              error(instr + " needs 2 or 3 operands");
+              break;
             }
             requireRegister(ops[0]);
             requireRegister(ops[1]);
-            if (!requireNumber(ops[2])) {
-              if (Integer.parseInt(ops[2]) > 7 || Integer.parseInt(ops[2]) < -8) error("Expected a number bewteen 7 and -8 at instruction: " + instr + " " + String.join(" ", ops));
-            }
+            requireNumber(ops[2], -8, 7);
             break;
 
           default:
@@ -536,12 +447,22 @@ public class Assembler {
       for (String o : ops) requireRegister(o);
   }
 
-  private boolean requireNumber(String op) {
-    if (!op.matches("-?\\d+")) {
+  private void requireNumber(String op, int min, int max) {
+    int value;
+    try {
+      value = Integer.parseInt(op);
+    } catch (NumberFormatException e) {
+      if (op.matches("-?\\d+")) {
+        error("Number is outside the supported integer range, " + op + ", at instruction: " + instr + " " + String.join(" ", ops));
+      } else {
       error("Invalid number, " + op + ", at instruction: " + instr + " " + String.join(" ", ops));
-      return true;
+      }
+      return;
     }
-    return false;
+
+    if (value < min || value > max) {
+      error("Expected a number between " + min + " and " + max + ", got " + op + ", at instruction: " + instr + " " + String.join(" ", ops));
+    }
   }
 
   private void containsHLT() {

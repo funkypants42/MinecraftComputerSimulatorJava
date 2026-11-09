@@ -1,7 +1,7 @@
 # Tetris
 
-  define -> FallingCordsTEMP 240   # 240, 241, 242, 243, 244, 245, 246, 247
-  define -> FallingCords 248   # 248, 249, 250, 251, 252, 253, 254, 255
+  define FallingCordsTEMP -> 240   # 240, 241, 242, 243, 244, 245, 246, 247
+  define FallingCords -> 248   # 248, 249, 250, 251, 252, 253, 254, 255
 
   LDI r1 1 # constant value
 
@@ -260,4 +260,3 @@
 
     CheackDone:
       RET
-

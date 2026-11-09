@@ -16,6 +16,7 @@ public class ComputerMain {
 
   //! TDODODODODODD!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! MUZXES AND STUFF IN MINECRAFT COM AS IT CAN LAG IF NOT. THIS IS BECUSE OF ACTR AND MEM
 
+  // TODO Assemlber should be able to defines char and bool
 
 
   // - FileSaveDialog needs mayor rework and improvemnts as right now its useless

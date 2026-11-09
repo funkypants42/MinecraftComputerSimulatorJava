@@ -33,14 +33,21 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
 
   private final int BUTTON_AREA_WIDTH = UIConstants.BUTTON_PANEL_WIDTH - SLIDER_WIDTH - PADDING * 2;
 
+  private final Runner runner;
+  private final InfoPanel infoPanel;
+
   private ArrayList<FunkyButton> bListRunning = new ArrayList<>();
-  private JSlider slider = new JSlider(1, 10000, 500); // 0.1-1000 Hz, starting at 50 Hz
+  private JSlider slider = new JSlider(1, 100000, 500); // 0.1-10000 Hz, starting at 50 Hz
+  private volatile int clockSpeedTenthsHz = 500;
   private JLabel sliderLabel;
 
   public static FunkyClock clock; //!! maybbe should not be public
   
-  public ButtonPanel() {
+  public ButtonPanel(Runner runner, InfoPanel infoPanel) {
     
+    this.runner = runner;
+    this.infoPanel = infoPanel;
+
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
     this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
@@ -85,7 +92,7 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
       this.add(sliderLabel);
 
     // ===== Initialize Clock =====
-      clock = new FunkyClock(this::tick, this::updateUi, () -> slider.getValue() / 10.0);
+      clock = new FunkyClock(this::tick, this::updateUi, () -> clockSpeedTenthsHz / 10.0);
   }
 
   @Override
@@ -115,8 +122,8 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
     } else if (e.getSource() == bListRunning.get(3)) {
       // RESET
       clock.stop();
-      Runner.reset();
-      InfoPanel.update();
+      runner.reset();
+      infoPanel.update();
       PixelDisplay.reset();
       TextDisplay.reset();
       ScreenPanel.update();
@@ -125,18 +132,19 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
 
   @Override
   public void stateChanged(ChangeEvent e) {
-    sliderLabel.setText("Speed " + String.format("%.1f", slider.getValue() / 10.0) + " Hz");
-    InfoPanel.update();
+    clockSpeedTenthsHz = slider.getValue();
+    sliderLabel.setText("Speed " + String.format("%.1f", clockSpeedTenthsHz / 10.0) + " Hz");
+    infoPanel.update();
   }
 
   private void tick() {
-    Runner.step();
-    int stop = Runner.getStop();
+    runner.step();
+    int stop = runner.getStop();
     if (stop != 0) {
       clock.stop();
       SwingUtilities.invokeLater(() -> {
         if (stop == 1) {
-          Runner.reset();
+          runner.reset();
           PixelDisplay.reset();
           TextDisplay.reset();
           new FunkyError("Invalid mashine code instruction was found\nThe program has been reset");
@@ -149,7 +157,7 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
   }
 
   private void updateUi() {
-    InfoPanel.update();
+    infoPanel.update();
     ScreenPanel.update();
     repaint();
   }
