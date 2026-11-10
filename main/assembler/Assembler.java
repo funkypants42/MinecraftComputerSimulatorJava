@@ -15,7 +15,7 @@ public class Assembler {
   private ArrayList<String> lineListMashine;
 
   private boolean errorHappend = false;
-  private String errorList = "";
+  private String errorList = "Error when assembling file:\n";
 
   private String instr;
   private String[] ops;
@@ -48,10 +48,12 @@ public class Assembler {
             line = line.substring(0, commentIndex);
           }
           lineList.set(i, line.trim());
-          if (!lineList.get(i).isEmpty()) {
-            //  ComputerMain.highLigter.add(i);     // NOT IMPLEMENTED
-          }
         }
+/*
+if (!lineList.get(i).isEmpty()) {
+            ComputerMain.highLigter.add(i);     //! NOT IMPLEMENTED
+          }
+          */
 
       // ===== PASS 1: Removes empty lines and find Definitions and Labels =====
         int instructionIndex = 0;
@@ -73,7 +75,7 @@ public class Assembler {
             int secondArrow = arrow == -1 ? -1 : definition.indexOf("->", arrow + 2);
 
             if (arrow == -1 || secondArrow != -1) {
-              error("Definition syntax must be: define name -> value: " + line);
+              error("Definition syntax must be: define name -> value: " + line, 99);
               lineList.remove(i--);
               continue;
             }
@@ -81,9 +83,9 @@ public class Assembler {
             String defName = definition.substring(0, arrow).trim();
             String defValue = definition.substring(arrow + 2).trim();
             if (!defName.matches("[A-Za-z_][A-Za-z0-9_]*")) {
-              error("Invalid definition name: " + defName);
+              error("Invalid definition name: " + defName, 99);
             } else if (definitionsMap.containsKey(defName)) {
-              error("Duplicate definition: " + defName);
+              error("Duplicate definition: " + defName, 99);
             } else {
               ActAddress addressDefinition = actAddressTable.operation(defValue);
               if (addressDefinition != null) {
@@ -91,16 +93,16 @@ public class Assembler {
                   definitionsMap.put(defName, Integer.toString(actAddressTable.get(addressDefinition)));
                   actAddressDefinitions.put(defName, addressDefinition);
                 } catch (IllegalArgumentException e) {
-                  error("No configured ACT address for " + addressDefinition);
+                  error("No configured ACT address for " + addressDefinition, 99);
                 }
               } else if (!defValue.matches("-?\\d+")) {
-                error("The value of definition " + defName + " must be an integer or ACT address name");
+                error("The value of definition " + defName + " must be an integer or ACT address name", 99);
               } else {
                 try {
                   Integer.parseInt(defValue);
                   definitionsMap.put(defName, defValue);
                 } catch (NumberFormatException e) {
-                  error("The value of definition " + defName + " is outside the supported integer range");
+                  error("The value of definition " + defName + " is outside the supported integer range", 99);
                 }
               }
             }
@@ -116,7 +118,7 @@ public class Assembler {
             String labelName = line.substring(0, labelIndex);
 
             if (labelsMap.containsKey(labelName)) {
-              error("Duplicate label: " + labelName);
+              error("Duplicate label: " + labelName, 99);
             }
 
             labelsMap.put(labelName, instructionIndex);
@@ -157,7 +159,7 @@ public class Assembler {
               if (characterCode != null) {
                 ops[j] = String.valueOf(characterCode);
               } else {
-                error("Unknown character: " + ops[j]);
+                error("Unknown character: " + ops[j], 99);
               }
             }
           }
@@ -258,7 +260,7 @@ public class Assembler {
               if (conditionCode != null) {
                 ops[0] = conditionCode;
               }
-              else error("Invalid BRH condition, " + ops[0] + ", at instruction: " + instr + " " + String.join(" ", ops));
+              else error("Invalid BRH condition, " + ops[0] + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
       
               requireNumber(ops[1], 0, 1023);
               break;
@@ -281,7 +283,7 @@ public class Assembler {
                 } else {
                   ActAddress inferredOperation = inferActAddress(ops[1]);
                   if (inferredOperation == null) {
-                    error("ACT without an R/W mode needs a named ACT address or an unambiguous numeric address");
+                    error("ACT without an R/W mode needs a named ACT address or an unambiguous numeric address", 99);
                     break;
                   }
                   ops = new String[] {
@@ -296,13 +298,13 @@ public class Assembler {
                   };
                 }
               } else if (ops.length != 3) {
-                error("ACT needs 2 or 3 operands");
+                error("ACT needs 2 or 3 operands", 99);
                 break;
               }
               requireRegister(ops[0]);
               ops[1] = ops[1].toUpperCase(Locale.ROOT);
               if (!ops[1].matches("[RW]")) {
-                error("Invalid ACT mode, " + ops[1] + ", at instruction: " + instr + " " + String.join(" ", ops));
+                error("Invalid ACT mode, " + ops[1] + ", at instruction: " + instr + " " + String.join(" ", ops) ,99);
               }
               ActAddress operation = resolveActAddress(sourceOps[2], actAddressDefinitions);
               if (operation != null) {
@@ -310,14 +312,14 @@ public class Assembler {
                     ? ActAddress.Direction.READ
                     : ActAddress.Direction.WRITE;
                 if (operation.getDirection() != expectedDirection) {
-                  error("ACT address " + operation + " cannot be used with mode " + ops[1]);
+                  error("ACT address " + operation + " cannot be used with mode " + ops[1], 99);
                 } else {
                   ops[2] = Integer.toString(actAddressTable.get(operation));
                 }
               } else if (ops[2].matches("-?\\d+")) {
                 requireNumber(ops[2], 0, 127);
               } else {
-                error("Unknown ACT address name: " + ops[2]);
+                error("Unknown ACT address name: " + ops[2], 99);
               }
               break;
 
@@ -337,7 +339,7 @@ public class Assembler {
               if (ops.length == 2) {
                 ops = new String[]{ops[0], ops[1], "0"};
               } else if (ops.length != 3) {
-                error(instr + " needs 2 or 3 operands");
+                error(instr + " needs 2 or 3 operands", 99);
                 break;
               }
               requireRegister(ops[0]);
@@ -346,7 +348,7 @@ public class Assembler {
               break;
 
             default:
-              error("Unknown instruction: " + instr + " " + String.join(" ", ops));
+              error("Unknown instruction: " + instr + " " + String.join(" ", ops), 99);
           }
 
           for (int j = 0; j < ops.length; j++) {
@@ -420,7 +422,7 @@ public class Assembler {
               lineListMashine.add("1111" + toBinary("" + ops[0].substring(1), 4) + toBinary("" + ops[1].substring(1), 4) + toBinarySigned(Integer.parseInt(ops[2]), 4));
               break;
             default:
-              error("This error should never happen");
+              error("This error should never happen", -1);
           }
         }
 
@@ -521,21 +523,22 @@ public class Assembler {
             .replace(' ', '0');
   }
 
-  private void error(String msg) {
+  private void error(String msg, int atLine) {
     errorHappend = true;
-    errorList += msg + "\n";
+    if (atLine != -1) errorList += "- " + (atLine) + ": " + msg + "\n";
+    else errorList += "- " + msg + "\n";
   }
 
   private boolean requireCount(String[] ops, int n) {
     if (ops.length != n)  {
-      error("Expected " + n + " operands at instruction: " + instr + " " + String.join(" ", ops));
+      error("Expected " + n + " operands at instruction: " + instr + " " + String.join(" ", ops), 99);
       return false;
     }
     return true;
   }
 
   private void requireRegister(String op) {
-    if (!op.toUpperCase().matches("R(1[0-5]|[0-9])")) error("Invalid register, " + op + ", at instruction: " + instr + " " + String.join(" ", ops));
+    if (!op.toUpperCase().matches("R(1[0-5]|[0-9])")) error("Invalid register, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
   }
 
   private void requireRegisters(String[] ops) {
@@ -548,15 +551,15 @@ public class Assembler {
       value = Integer.parseInt(op);
     } catch (NumberFormatException e) {
       if (op.matches("-?\\d+")) {
-        error("Number is outside the supported integer range, " + op + ", at instruction: " + instr + " " + String.join(" ", ops));
+        error("Number is outside the supported integer range, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
       } else {
-      error("Invalid number, " + op + ", at instruction: " + instr + " " + String.join(" ", ops));
+      error("Invalid number, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
       }
       return;
     }
 
     if (value < min || value > max) {
-      error("Expected a number between " + min + " and " + max + ", got " + op + ", at instruction: " + instr + " " + String.join(" ", ops));
+      error("Expected a number between " + min + " and " + max + ", got " + op + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
     }
   }
 
@@ -564,11 +567,11 @@ public class Assembler {
     for (String line : lineList) {
       if (line.split("\\s+")[0].equalsIgnoreCase("HLT")) return;
     }
-    error("No HLT instruction was found");
+    error("No HLT instruction was found", -1);
   }
 
   private void isCorrectAmount() {
-    if (lineList.size() > 1024) error("Too many instructions ( " + lineList.size() + " )");
+    if (lineList.size() > 1024) error("Too many instructions ( " + lineList.size() + " )", -1);
   }
 
   public boolean errorHappend() {
@@ -582,5 +585,4 @@ public class Assembler {
   public ArrayList<String> getMachineCode() {
     return this.lineListMashine;
   }
-
 }

@@ -60,7 +60,7 @@ public class ComputerMain {
     } catch (IOException e) {
       new FunkyError("Startup error." + e.getMessage());
     }
-  }  
+  }
 }
 
 //javac -d bin -cp bin (Get-ChildItem -Path funkyComponents, main, config, util -Include *.java -Recurse | % FullName)
