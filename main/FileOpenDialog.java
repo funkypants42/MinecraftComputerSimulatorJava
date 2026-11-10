@@ -1,11 +1,9 @@
 package main;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.filechooser.FileSystemView;
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -13,11 +11,23 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.DefaultListModel;
+import javax.swing.ImageIcon;
+import javax.swing.JComponent;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+
 import config.UIConstants;
-import funkycomponents.FunkyHeader;
 import funkycomponents.FunkyButton;
-import funkycomponents.FunkyScrollPane;
 import funkycomponents.FunkyError;
+import funkycomponents.FunkyHeader;
+import funkycomponents.FunkyScrollPane;
 import main.pagepanelright.FilePanel;
 
 public class FileOpenDialog extends JDialog {

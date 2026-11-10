@@ -7,9 +7,9 @@ import java.io.IOException;
 
 import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JFileChooser;
 import javax.swing.JTextField;
 
 import config.UIConstants;
@@ -17,10 +17,10 @@ import funkycomponents.FunkyButton;
 import funkycomponents.FunkyDropBox;
 import funkycomponents.FunkyError;
 import funkycomponents.FunkyHeader;
-import main.pagepanelright.FilePanel;
 import main.assembler.Assembler;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
+import main.pagepanelright.FilePanel;
 
 public class FileSaveDialog extends JDialog {
 
