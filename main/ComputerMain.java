@@ -10,34 +10,37 @@ import main.isa.TextCharacterSet;
 
 public class ComputerMain {
 
-  // TODO: a icon that shows if the new file is not saved (Assembled) that way one know if the change is made or not
-
   // TODO: Make the infopanel look good
 
   // TODO: Time it took to execute
-
-  // TODO? SHOULD I HAVE A HIGHLIGHTER
-  // yes but when text is changed it should not exist
  
 
   //! TDODODODODODD!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! MUZXES AND STUFF IN MINECRAFT COM AS IT CAN LAG IF NOT. THIS IS BECUSE OF ACTR AND MEM
 
-  // TODO Assemlber should be able to defines char and bool
-
 
   // - FileSaveDialog needs mayor rework and improvemnts as right now its useless
-  // - ResetUtil needs to be implemeneted where all clases that reset something should call that one instaed
-  // - Clock in ButtonPanel should be private
   // - FunkyMenu should need an overhall as buttons looks weird
   // - ControllerPanel needs to look better
-  // - Cheack actual minecraft computer to see how it works so Runner can be fixed (stack)
-  // - Fix so that lables cant be the same as definitions and add more restriction
+
+
+  // TODO --- ASSEMBLER ---
+    // TODO - Assembler should be able to defines char and bool
+    // TODO - Assemblers error handling can be beter (can be done with help from higlighter)
+    // TODO - Assembler could use an icon that shows if the new file is not saved (Assembled) that way one know if the change is made or not
+    // TODO - Assembler should update its labels and definitions so that lables cant be the same as definitions and add more restrictions
+
+  // TODO --- HIGHLIGHTER ---
+    // TODO - Higlighter should be implemented and keep track "where the program is"
+    // TODO - Higlighter will also help cleaner error handling in Assembler
+
+
+  // TODO --- STACK ---
+    // TODO - Stack will detect overflow but not fix it, find out how minecraft computer works when overflow
+    // TODO - Stack will detect underflow but not fix it, find out how minecraft computer works when underflow
+    // TODO - Stack does not look good in InfoPanel
 
 
 
-
-
-// is there a rule or way for sorting imports???????????????????????
 
 
   // ===== Important Values =====

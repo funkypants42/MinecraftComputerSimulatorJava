@@ -43,7 +43,7 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
   private volatile int clockSpeedTenthsHz = 500;
   private JLabel sliderLabel;
 
-  private static FunkyClock clock; //!! maybbe should not be public
+  private static FunkyClock clock;
   
   public ButtonPanel(
       Runner runner,
