@@ -30,8 +30,7 @@ public class ComputerMain {
     // TODO - Assembler should update its labels and definitions so that lables cant be the same as definitions and add more restrictions
 
   // TODO --- HIGHLIGHTER ---
-    // TODO - Higlighter should be implemented and keep track "where the program is"
-    // TODO - Higlighter will also help cleaner error handling in Assembler
+    // TODO - Higlighter does nor reset
 
 
   // TODO --- STACK ---

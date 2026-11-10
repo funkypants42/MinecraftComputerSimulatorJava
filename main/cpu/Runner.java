@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.EmptyStackException;
 import java.util.Stack;
 
-import main.ComputerMain;
 import main.cpu.modules.TextDisplay;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
@@ -37,15 +36,6 @@ public class Runner {
     this.actRegisters = new ActRegisters(addressTable, textDisplay);
   }
 
-  public ActAddressTable getActAddressTable() {
-    return actAddressTable;
-  }
-
-  public TextDisplay getTextDisplay() {
-    return textDisplay;
-  }
-
-
   // Steps one clock cycle forward
   public void step() {
 
@@ -55,8 +45,6 @@ public class Runner {
     }
 
     if (pc > 1023) pc = 0;
-    
-    System.out.println((ComputerMain.highLigter.get(pc)));
     
     int[] instruction = parts[pc];
     int block1 = instruction[2];
@@ -181,7 +169,6 @@ public class Runner {
   // === Helpers ===
   private static int parseSigned(int value, int width) {
     if ((value & (1 << (width - 1))) != 0) value = value - (1 << width);
-    
     return value;
   }
 
@@ -239,6 +226,14 @@ public class Runner {
 
   public Stack<Integer> getStack() {
     return stack;
+  }
+  
+  public ActAddressTable getActAddressTable() {
+    return actAddressTable;
+  }
+
+  public TextDisplay getTextDisplay() {
+    return textDisplay;
   }
 
 

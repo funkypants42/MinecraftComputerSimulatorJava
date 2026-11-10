@@ -19,6 +19,9 @@ import javax.swing.SwingConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.plaf.basic.BasicScrollBarUI;
+import javax.swing.text.DefaultHighlighter;
+import javax.swing.text.Highlighter;
+import javax.swing.text.BadLocationException;
 
 import config.UIConstants;
 
@@ -26,6 +29,8 @@ public class FunkyTextEditor extends JScrollPane {
 
   private JTextArea fileTextArea;
   private JList<String> rowList;
+  private int runningLine = -1;
+  private Object runningLineHighlight;
 
   public FunkyTextEditor() {
 
@@ -73,6 +78,14 @@ public class FunkyTextEditor extends JScrollPane {
 
         // ADD SPACE AFTER THE NUMBER
         label.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 6));
+        label.setOpaque(true);
+        if (index + 1 == runningLine) {
+          label.setBackground(UIConstants.HIGHLIGHT_BUTTON_BLUE);
+          label.setForeground(Color.YELLOW);
+        } else {
+          label.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+          label.setForeground(Color.WHITE);
+        }
 
         return label;
       }
@@ -176,6 +189,34 @@ public class FunkyTextEditor extends JScrollPane {
 
   public void setText(String text) {
     fileTextArea.setText(text);
+    setRunningLine(-1);
+  }
+
+  public void setRunningLine(int line) {
+    Highlighter highlighter = fileTextArea.getHighlighter();
+    if (runningLineHighlight != null) {
+      highlighter.removeHighlight(runningLineHighlight);
+      runningLineHighlight = null;
+    }
+
+    if (line < 1 || line > fileTextArea.getLineCount()) {
+      runningLine = -1;
+      rowList.repaint();
+      return;
+    }
+
+    runningLine = line;
+    rowList.repaint();
+    try {
+      int lineStart = fileTextArea.getLineStartOffset(line - 1);
+      int lineEnd = fileTextArea.getLineEndOffset(line - 1);
+      runningLineHighlight = highlighter.addHighlight(
+          lineStart,
+          lineEnd,
+          new DefaultHighlighter.DefaultHighlightPainter(UIConstants.HIGHLIGHT_BUTTON_BLUE));
+    } catch (BadLocationException e) {
+      throw new IllegalStateException("Could not highlight editor line " + line, e);
+    }
   }
 
   // Dynamically calculate width based on number of digits

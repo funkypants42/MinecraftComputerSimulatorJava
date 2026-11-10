@@ -1,15 +1,16 @@
 package main;
 
-import java.util.ArrayList;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
-import javax.swing.SwingUtilities;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.plaf.basic.BasicSliderUI;
@@ -19,10 +20,11 @@ import funkycomponents.FunkyButton;
 import funkycomponents.FunkyClock;
 import funkycomponents.FunkyError;
 import main.cpu.Runner;
-import main.pagepanelleft.InfoPanel;
-import main.pagepanelleft.InfoModulPanel;
-import main.pagepanelleft.ScreenPanel;
 import main.cpu.modules.PixelDisplay;
+import main.pagepanelleft.InfoModulPanel;
+import main.pagepanelleft.InfoPanel;
+import main.pagepanelleft.ScreenPanel;
+import main.pagepanelright.FilePanel;
 import util.LayoutUtil;
 
 public class ButtonPanel extends JPanel implements ActionListener, ChangeListener {
@@ -147,7 +149,10 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
   }
 
   private void tick() {
+    int executedAddress = runner.getPC(); // PC before step() advances it
     runner.step();
+    int sourceLine = ComputerMain.highLigter.get(executedAddress);
+    FilePanel.scrollPane.setRunningLine(sourceLine);
     int stop = runner.getStop();
     if (stop != 0) {
       clock.stop();
