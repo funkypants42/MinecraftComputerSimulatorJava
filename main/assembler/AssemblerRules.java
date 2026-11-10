@@ -10,6 +10,8 @@ public final class AssemblerRules {
 
   private static final Map<String, String> CONDITION_CODES;
 
+  private static final String binaryTag = "%% bin %%";
+
   static {
     Map<String, String> conditionCodes = new HashMap<>();
     conditionCodes.put("==", "0");
@@ -41,5 +43,9 @@ public final class AssemblerRules {
 
   public static String conditionCode(String condition) {
     return CONDITION_CODES.get(condition.toUpperCase());
+  }
+
+  public static String getBinTag() {
+    return binaryTag;
   }
 }

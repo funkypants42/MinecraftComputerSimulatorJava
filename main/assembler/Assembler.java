@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.Locale;
 
 import funkycomponents.FunkyError;
-import main.assembler.BinaryCheacker;
 import main.isa.ActAddress;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
@@ -23,12 +22,12 @@ public class Assembler {
   private final ActAddressTable actAddressTable;
   private final TextCharacterSet characterSet;
 
-  private final String binaryTag = "% TAG bin";
-
   public Assembler(String textToBeAssembled, ActAddressTable actAddressTable, TextCharacterSet characterSet) {
     
     this.actAddressTable = actAddressTable;
     this.characterSet = characterSet;
+
+    final String binaryTag = AssemblerRules.getBinTag();
 
     // Loads the code from code area
     lineList = new ArrayList<>(textToBeAssembled.lines().toList());
