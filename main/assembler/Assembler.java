@@ -451,9 +451,9 @@ if (!lineList.get(i).isEmpty()) {
       }
 
     // ===== PASS 5: Add NOP's to make code length 1024 =====
-      for (int i = 0; i < 1024 - lineListMashine.size(); i++) {
-        lineListMashine.add("0000 0000 0000 0000");
-      }
+    for (int i = 0; i < 1024 - lineListMashine.size(); i++) {
+      lineListMashine.add("0000 0000 0000 0000");
+    }
   }
 
   // ===== Helpers =====
@@ -511,6 +511,8 @@ if (!lineList.get(i).isEmpty()) {
     return null;
   }
 
+
+  //! NOT USED
   public TextCharacterSet getCharacterSet() {
     return characterSet;
   }
