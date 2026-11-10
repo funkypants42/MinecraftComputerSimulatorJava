@@ -13,12 +13,14 @@ public class Assembler {
 
   private ArrayList<String> lineList;
   private ArrayList<String> lineListMashine;
+  private ArrayList<Integer> sourceLineNumbers;
 
   private boolean errorHappend = false;
   private String errorList = "Error when assembling file:\n";
 
   private String instr;
   private String[] ops;
+  private int currentSourceLine = -1;
   private final ActAddressTable actAddressTable;
   private final TextCharacterSet characterSet;
 
@@ -32,8 +34,12 @@ public class Assembler {
     // Loads the code from code area
     lineList = new ArrayList<>(textToBeAssembled.lines().toList());
     lineListMashine = new ArrayList<>();
+    sourceLineNumbers = new ArrayList<>();
+    for (int i = 0; i < lineList.size(); i++) {
+      sourceLineNumbers.add(i + 1);
+    }
 
-    if (lineList.get(0).trim().indexOf(binaryTag) == -1) {
+    if (lineList.isEmpty() || lineList.get(0).trim().indexOf(binaryTag) == -1) {
 
       // Make two hashmaps to hold labels and defintions
       HashMap<String, Integer> labelsMap = new HashMap<>();
@@ -59,12 +65,15 @@ if (!lineList.get(i).isEmpty()) {
         int instructionIndex = 0;
         for (int i = 0; i < lineList.size(); i++) {
 
+          currentSourceLine = sourceLineNumbers.get(i);
           String line = lineList.get(i);
           boolean countsAsInstruction = true;
 
           // ----- EMPTY -----
           if (line.isEmpty()) {
-            lineList.remove(i--);
+            lineList.remove(i);
+            sourceLineNumbers.remove(i);
+            i--;
             continue;
           }
 
@@ -75,17 +84,19 @@ if (!lineList.get(i).isEmpty()) {
             int secondArrow = arrow == -1 ? -1 : definition.indexOf("->", arrow + 2);
 
             if (arrow == -1 || secondArrow != -1) {
-              error("Definition syntax must be: define name -> value: " + line, 99);
-              lineList.remove(i--);
+              error("Definition syntax must be: define name -> value: " + line, currentSourceLine);
+              lineList.remove(i);
+              sourceLineNumbers.remove(i);
+              i--;
               continue;
             }
 
             String defName = definition.substring(0, arrow).trim();
             String defValue = definition.substring(arrow + 2).trim();
             if (!defName.matches("[A-Za-z_][A-Za-z0-9_]*")) {
-              error("Invalid definition name: " + defName, 99);
+              error("Invalid definition name: " + defName, currentSourceLine);
             } else if (definitionsMap.containsKey(defName)) {
-              error("Duplicate definition: " + defName, 99);
+              error("Duplicate definition: " + defName, currentSourceLine);
             } else {
               ActAddress addressDefinition = actAddressTable.operation(defValue);
               if (addressDefinition != null) {
@@ -93,21 +104,23 @@ if (!lineList.get(i).isEmpty()) {
                   definitionsMap.put(defName, Integer.toString(actAddressTable.get(addressDefinition)));
                   actAddressDefinitions.put(defName, addressDefinition);
                 } catch (IllegalArgumentException e) {
-                  error("No configured ACT address for " + addressDefinition, 99);
+                  error("No configured ACT address for " + addressDefinition, currentSourceLine);
                 }
               } else if (!defValue.matches("-?\\d+")) {
-                error("The value of definition " + defName + " must be an integer or ACT address name", 99);
+                error("The value of definition " + defName + " must be an integer or ACT address name", currentSourceLine);
               } else {
                 try {
                   Integer.parseInt(defValue);
                   definitionsMap.put(defName, defValue);
                 } catch (NumberFormatException e) {
-                  error("The value of definition " + defName + " is outside the supported integer range", 99);
+                  error("The value of definition " + defName + " is outside the supported integer range", currentSourceLine);
                 }
               }
             }
 
-            lineList.remove(i--);
+            lineList.remove(i);
+            sourceLineNumbers.remove(i);
+            i--;
             continue;
           }
 
@@ -118,14 +131,16 @@ if (!lineList.get(i).isEmpty()) {
             String labelName = line.substring(0, labelIndex);
 
             if (labelsMap.containsKey(labelName)) {
-              error("Duplicate label: " + labelName, 99);
+              error("Duplicate label: " + labelName, currentSourceLine);
             }
 
             labelsMap.put(labelName, instructionIndex);
 
             String rest = line.substring(labelIndex + 1).trim();
             if (rest.isEmpty()) {
-              lineList.remove(i--);
+              lineList.remove(i);
+              sourceLineNumbers.remove(i);
+              i--;
               countsAsInstruction = false;
               continue;
             } else {
@@ -143,6 +158,7 @@ if (!lineList.get(i).isEmpty()) {
         isCorrectAmount();
         for (int i = 0; i < lineList.size(); i++) {
 
+          currentSourceLine = sourceLineNumbers.get(i);
           String[] parts = lineList.get(i).split("\\s+", 2);
           instr = parts[0].toUpperCase();
           ops = parts.length > 1 ? parseOperands(parts[1]) : new String[0];
@@ -159,7 +175,7 @@ if (!lineList.get(i).isEmpty()) {
               if (characterCode != null) {
                 ops[j] = String.valueOf(characterCode);
               } else {
-                error("Unknown character: " + ops[j], 99);
+                error("Unknown character: " + ops[j], currentSourceLine);
               }
             }
           }
@@ -260,7 +276,7 @@ if (!lineList.get(i).isEmpty()) {
               if (conditionCode != null) {
                 ops[0] = conditionCode;
               }
-              else error("Invalid BRH condition, " + ops[0] + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
+              else error("Invalid BRH condition, " + ops[0] + ", at instruction: " + instr + " " + String.join(" ", ops), currentSourceLine);
       
               requireNumber(ops[1], 0, 1023);
               break;
@@ -283,7 +299,7 @@ if (!lineList.get(i).isEmpty()) {
                 } else {
                   ActAddress inferredOperation = inferActAddress(ops[1]);
                   if (inferredOperation == null) {
-                    error("ACT without an R/W mode needs a named ACT address or an unambiguous numeric address", 99);
+                    error("ACT without an R/W mode needs a named ACT address or an unambiguous numeric address", currentSourceLine);
                     break;
                   }
                   ops = new String[] {
@@ -298,13 +314,13 @@ if (!lineList.get(i).isEmpty()) {
                   };
                 }
               } else if (ops.length != 3) {
-                error("ACT needs 2 or 3 operands", 99);
+                error("ACT needs 2 or 3 operands", currentSourceLine);
                 break;
               }
               requireRegister(ops[0]);
               ops[1] = ops[1].toUpperCase(Locale.ROOT);
               if (!ops[1].matches("[RW]")) {
-                error("Invalid ACT mode, " + ops[1] + ", at instruction: " + instr + " " + String.join(" ", ops) ,99);
+                error("Invalid ACT mode, " + ops[1] + ", at instruction: " + instr + " " + String.join(" ", ops), currentSourceLine);
               }
               ActAddress operation = resolveActAddress(sourceOps[2], actAddressDefinitions);
               if (operation != null) {
@@ -312,14 +328,14 @@ if (!lineList.get(i).isEmpty()) {
                     ? ActAddress.Direction.READ
                     : ActAddress.Direction.WRITE;
                 if (operation.getDirection() != expectedDirection) {
-                  error("ACT address " + operation + " cannot be used with mode " + ops[1], 99);
+                  error("ACT address " + operation + " cannot be used with mode " + ops[1], currentSourceLine);
                 } else {
                   ops[2] = Integer.toString(actAddressTable.get(operation));
                 }
               } else if (ops[2].matches("-?\\d+")) {
                 requireNumber(ops[2], 0, 127);
               } else {
-                error("Unknown ACT address name: " + ops[2], 99);
+                error("Unknown ACT address name: " + ops[2], currentSourceLine);
               }
               break;
 
@@ -339,7 +355,7 @@ if (!lineList.get(i).isEmpty()) {
               if (ops.length == 2) {
                 ops = new String[]{ops[0], ops[1], "0"};
               } else if (ops.length != 3) {
-                error(instr + " needs 2 or 3 operands", 99);
+                error(instr + " needs 2 or 3 operands", currentSourceLine);
                 break;
               }
               requireRegister(ops[0]);
@@ -348,7 +364,7 @@ if (!lineList.get(i).isEmpty()) {
               break;
 
             default:
-              error("Unknown instruction: " + instr + " " + String.join(" ", ops), 99);
+              error("Unknown instruction: " + instr + " " + String.join(" ", ops), currentSourceLine);
           }
 
           for (int j = 0; j < ops.length; j++) {
@@ -533,14 +549,14 @@ if (!lineList.get(i).isEmpty()) {
 
   private boolean requireCount(String[] ops, int n) {
     if (ops.length != n)  {
-      error("Expected " + n + " operands at instruction: " + instr + " " + String.join(" ", ops), 99);
+      error("Expected " + n + " operands at instruction: " + instr + " " + String.join(" ", ops), currentSourceLine);
       return false;
     }
     return true;
   }
 
   private void requireRegister(String op) {
-    if (!op.toUpperCase().matches("R(1[0-5]|[0-9])")) error("Invalid register, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
+    if (!op.toUpperCase().matches("R(1[0-5]|[0-9])")) error("Invalid register, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), currentSourceLine);
   }
 
   private void requireRegisters(String[] ops) {
@@ -553,15 +569,15 @@ if (!lineList.get(i).isEmpty()) {
       value = Integer.parseInt(op);
     } catch (NumberFormatException e) {
       if (op.matches("-?\\d+")) {
-        error("Number is outside the supported integer range, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
+        error("Number is outside the supported integer range, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), currentSourceLine);
       } else {
-      error("Invalid number, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
+      error("Invalid number, " + op + ", at instruction: " + instr + " " + String.join(" ", ops), currentSourceLine);
       }
       return;
     }
 
     if (value < min || value > max) {
-      error("Expected a number between " + min + " and " + max + ", got " + op + ", at instruction: " + instr + " " + String.join(" ", ops), 99);
+      error("Expected a number between " + min + " and " + max + ", got " + op + ", at instruction: " + instr + " " + String.join(" ", ops), currentSourceLine);
     }
   }
 
