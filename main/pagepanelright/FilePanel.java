@@ -1,22 +1,24 @@
 package main.pagepanelright;
 
-import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import config.UIConstants;
 import funkycomponents.FunkyButton;
-import funkycomponents.FunkyTextEditor;
 import funkycomponents.FunkyError;
-import main.cpu.Runner;
-import main.assembler.Assembler;
+import funkycomponents.FunkyTextEditor;
 import main.ComputerMain;
 import main.FileSaveDialog;
 import main.FileOpenDialog;
-import util.ButtonLayoutUtil;
+import main.assembler.Assembler;
+import main.cpu.Runner;
+import main.isa.ActAddressTable;
+import main.isa.TextCharacterSet;
+import util.LayoutUtil;
 
 public class FilePanel extends JPanel implements ActionListener {
   
@@ -24,10 +26,14 @@ public class FilePanel extends JPanel implements ActionListener {
   public static FunkyTextEditor scrollPane;
 
   private final Runner runner;
+  private final ActAddressTable actAddressTable;
+  private final TextCharacterSet characterSet;
 
-  public FilePanel(Runner runner) {
+  public FilePanel(Runner runner, ActAddressTable actAddressTable, TextCharacterSet characterSet) {
 
     this.runner = runner;
+    this.actAddressTable = actAddressTable;
+    this.characterSet = characterSet;
 
     final int BUTTON_AREA_HEIGHT = 70;
     final int BUTTON_HEIGHT = 40;
@@ -54,7 +60,7 @@ public class FilePanel extends JPanel implements ActionListener {
       buttons.add(new FunkyButton("Save as"));
       buttons.add(new FunkyButton("Assebmble code"));
 
-      ButtonLayoutUtil.layoutRow(this, buttons, CODE_AREA_HEIGHT + (BUTTON_AREA_HEIGHT - BUTTON_HEIGHT) / 2 , 0, BUTTON_HEIGHT,CODE_AREA_WIDTH,BUTTON_PADDING);
+      LayoutUtil.layoutRow(this, buttons, CODE_AREA_HEIGHT + (BUTTON_AREA_HEIGHT - BUTTON_HEIGHT) / 2 , 0, BUTTON_HEIGHT,CODE_AREA_WIDTH,BUTTON_PADDING);
       for (FunkyButton b : buttons) {
         b.addActionListener(this);
         this.add(b);
@@ -70,12 +76,17 @@ public class FilePanel extends JPanel implements ActionListener {
     else if (e.getSource() == buttons.get(1)) {
       FileSaveDialog saveDialog = new FileSaveDialog(
         (JFrame) SwingUtilities.getWindowAncestor(this),
-        runner.getActAddressTable()
+        actAddressTable,
+        characterSet
       );
       saveDialog.setVisible(true);
     } else if (e.getSource() == buttons.get(2)) {
       ComputerMain.textInTextArea = scrollPane.getText();
-      Assembler as = new Assembler(ComputerMain.textInTextArea, runner.getActAddressTable());
+      Assembler as = new Assembler(
+        ComputerMain.textInTextArea,
+        actAddressTable,
+        characterSet
+      );
       if (as.errorHappend()) {
         new FunkyError((String) as.getErrorList());
       }

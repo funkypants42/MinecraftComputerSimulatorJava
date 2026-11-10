@@ -10,9 +10,11 @@ import main.pagepanelright.ControllerPanel;
 public final class ActRegisters {
 
   private final ActAddressTable addressTable;
+  private final TextDisplay textDisplay;
 
-  public ActRegisters(ActAddressTable addressTable) {
+  public ActRegisters(ActAddressTable addressTable, TextDisplay textDisplay) {
     this.addressTable = addressTable;
+    this.textDisplay = textDisplay;
   }
 
   public int read(int address) {
@@ -78,25 +80,25 @@ public final class ActRegisters {
         PixelDisplay.setAllScreen();
         break;
       case SET_CHAR_VALUE:
-        TextDisplay.setCharValue(value);
+        textDisplay.setCharValue(value);
         break;
       case SET_CHAR_POS:
-        TextDisplay.setCharPos(value);
+        textDisplay.setCharPos(value);
         break;
       case DRAW_CHAR:
-        TextDisplay.drawChar();
+        textDisplay.drawChar();
         break;
       case DRAW_CHAR_ON_ALL:
-        TextDisplay.drawCharOnAll();
+        textDisplay.drawCharOnAll();
         break;
       case PUSH_T_BUFFER:
-        TextDisplay.pushTextBuffer();
+        textDisplay.pushTextBuffer();
         break;
       case CLEAR_T_BUFFER:
-        TextDisplay.clearTextBufer();
+        textDisplay.clearTextBuffer();
         break;
       case CLEAR_T_SCREEN:
-        TextDisplay.clearTextScreen();
+        textDisplay.clearTextScreen();
         break;
       case SAVE_PIXEL_VALUE:
         PixelDisplay.savePixelValue();

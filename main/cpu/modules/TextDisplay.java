@@ -1,65 +1,69 @@
 package main.cpu.modules;
 
+import java.util.Arrays;
 import main.isa.TextCharacterSet;
 
-//import java.util.ArrayList;
+public final class TextDisplay {
 
-public class TextDisplay{
+  private static final int CHARACTER_COUNT = 64;
 
-  private static final int CHAR_COUNT = 64;
+  private final TextCharacterSet characterSet;
+  private final char[] textDisplay = new char[CHARACTER_COUNT];
+  private final char[] textDisplayBuffer = new char[CHARACTER_COUNT];
 
-  private static final char[] textDisplay = new char[CHAR_COUNT];
-  private static final char[] textDisplayBuffer = new char[CHAR_COUNT];
+  private int charValue;
+  private int charPos;
 
-  private static char charValue = ' ';
-  private static int charPos = 0;
-
-  public static char[] getTextDisplay() {
-    return textDisplay;
+  public TextDisplay(TextCharacterSet characterSet) {
+    this.characterSet = characterSet;
+    reset();
   }
 
-  public static void reset() {
-    setCharPos(0);
-    setCharValue(0);
-    clearTextScreen();
+  public char[] getTextDisplay() {
+    return textDisplay.clone();
   }
 
-  public static void setCharValue(int value) {
-    charValue = TextCharacterSet.characterAt(value % 64);
+  public void reset() {
+    charPos = 0;
+    charValue = 0;
+    Arrays.fill(textDisplay, ' ');
+    Arrays.fill(textDisplayBuffer, ' ');
   }
 
-  public static void setCharPos(int pos) {
-    charPos = pos % 64;
+  public void setCharValue(int value) {
+    charValue = value % CHARACTER_COUNT;
   }
 
-  public static void drawChar() {
-    textDisplayBuffer[charPos] = charValue;
-  }
-  
-  public static void drawCharOnAll() {
-    for (int i = 0; i < CHAR_COUNT; i++) {
-      textDisplayBuffer[i] = charValue;
-    } 
+  public void setCharPos(int pos) {
+    charPos = pos % CHARACTER_COUNT;
   }
 
-  public static void pushTextBuffer() {
-    System.arraycopy(textDisplayBuffer, 0, textDisplay, 0, CHAR_COUNT);
+  public void drawChar() {
+    textDisplayBuffer[charPos] = characterSet.characterAt(charValue);
   }
 
-  public static void clearTextBufer() {
-    for (int i = 0; i < CHAR_COUNT; i++) textDisplayBuffer[i] = ' ';
+  public void drawCharOnAll() {
+    Arrays.fill(textDisplayBuffer, characterSet.characterAt(charValue));
   }
 
-  public static void clearTextScreen() {
-    clearTextBufer();
+  public void pushTextBuffer() {
+    System.arraycopy(textDisplayBuffer, 0, textDisplay, 0, CHARACTER_COUNT);
+  }
+
+  public void clearTextBuffer() {
+    Arrays.fill(textDisplayBuffer, ' ');
+  }
+
+  public void clearTextScreen() {
+    clearTextBuffer();
     pushTextBuffer();
   }
 
-  public static int getCharPos() {
+  public int getCharPos() {
     return charPos;
   }
 
-  public static int getCharValue() {
+  public int getCharValue() {
     return charValue;
   }
 }

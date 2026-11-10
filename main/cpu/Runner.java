@@ -5,6 +5,8 @@ import java.util.EmptyStackException;
 import java.util.Stack;
 
 import main.isa.ActAddressTable;
+import main.isa.TextCharacterSet;
+import main.cpu.modules.TextDisplay;
 
 public class Runner {
 
@@ -25,15 +27,21 @@ public class Runner {
 
   private int[][] parts;
   private final ActAddressTable actAddressTable;
+  private final TextDisplay textDisplay;
   private final ActRegisters actRegisters;
 
-  public Runner(ActAddressTable addressTable) {
+  public Runner(ActAddressTable addressTable, TextCharacterSet characterSet) {
     this.actAddressTable = addressTable;
-    this.actRegisters = new ActRegisters(addressTable);
+    this.textDisplay = new TextDisplay(characterSet);
+    this.actRegisters = new ActRegisters(addressTable, textDisplay);
   }
 
   public ActAddressTable getActAddressTable() {
     return actAddressTable;
+  }
+
+  public TextDisplay getTextDisplay() {
+    return textDisplay;
   }
 
 

@@ -3,7 +3,7 @@ package util;
 import java.util.ArrayList;
 import javax.swing.JComponent;
 
-public final class ButtonLayoutUtil {
+public final class LayoutUtil {
 
   public static void layoutRow(JComponent parent, ArrayList<? extends JComponent> buttons, int y, int x, int buttonHeight, int Totalwidth, int padding ) {
 

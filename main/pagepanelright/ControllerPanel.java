@@ -13,7 +13,7 @@ import javax.swing.KeyStroke;
 import config.UIConstants;
 import funkycomponents.FunkyButton;
 import main.pagepanelleft.InfoModulPanel;
-import util.ButtonLayoutUtil;
+import util.LayoutUtil;
 
 public class ControllerPanel extends JPanel implements MouseListener{
 
@@ -26,8 +26,10 @@ public class ControllerPanel extends JPanel implements MouseListener{
     private static byte C1 = 0b0;
     private static byte C2 = 0b0; 
     private static byte C3 = 0b0; 
+    private final InfoModulPanel infoModulPanel;
     
-    public ControllerPanel() {
+    public ControllerPanel(InfoModulPanel infoModulPanel) {
+        this.infoModulPanel = infoModulPanel;
 
         this.setLayout(null);
         this.setBorder(UIConstants.MAIN_BORDER);
@@ -41,7 +43,7 @@ public class ControllerPanel extends JPanel implements MouseListener{
         bListControlls.add(new FunkyButton("J"));
         bListControlls.add(new FunkyButton("K"));
 
-        ButtonLayoutUtil.layoutRow(this,bListControlls,0,0,BUTTON_HEIGHT,CONTROLLER_PANEL_WIDTH,BUTTON_PADDING);
+        LayoutUtil.layoutRow(this,bListControlls,0,0,BUTTON_HEIGHT,CONTROLLER_PANEL_WIDTH,BUTTON_PADDING);
 
         for (JButton b : bListControlls) {
             b.addMouseListener(this);
@@ -89,7 +91,7 @@ public class ControllerPanel extends JPanel implements MouseListener{
             case "K": C1 |= 0b00000100; break;
             default: break;
         }
-        InfoModulPanel.update();
+        infoModulPanel.update();
     }
 
     private void controllerReleased(String key) {
@@ -102,7 +104,7 @@ public class ControllerPanel extends JPanel implements MouseListener{
             case "K": C1 &= ~(0b00000100); break;
             default: break;
         }
-        InfoModulPanel.update();
+        infoModulPanel.update();
     }
 
 

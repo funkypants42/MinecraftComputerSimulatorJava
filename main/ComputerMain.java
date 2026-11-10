@@ -6,6 +6,7 @@ import java.nio.file.Path;
 
 import funkycomponents.FunkyError;
 import main.isa.ActAddressTable;
+import main.isa.TextCharacterSet;
 
 public class ComputerMain {
 
@@ -36,7 +37,7 @@ public class ComputerMain {
 
 
 
-
+// is there a rule or way for sorting imports???????????????????????
 
 
   // ===== Important Values =====
@@ -47,10 +48,12 @@ public class ComputerMain {
     public static ArrayList<Integer> highLigter = new ArrayList<>();  //! Not implemented
 
   public static void main(String[] args) {
-    Path addressFile = Path.of(System.getProperty("funky.actAddresses", "config/ReadWriteAdresses.txt"));
+    Path addressPath = Path.of(System.getProperty("funky.actAddresses", "config/ReadWriteAdresses.txt"));
+    Path characterRomPath = Path.of(System.getProperty("funky.characterRom", "config/simulated_character_ROM.txt"));
     try {
-      ActAddressTable addressTable = ActAddressTable.load(addressFile);
-      new WindowFrame(addressTable);
+      ActAddressTable addresses = ActAddressTable.load(addressPath);
+      TextCharacterSet characters = TextCharacterSet.load(characterRomPath);
+      new WindowFrame(addresses, characters);
     } catch (IOException e) {
       new FunkyError("Startup error." + e.getMessage());
     }

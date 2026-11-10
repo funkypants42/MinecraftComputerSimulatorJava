@@ -7,7 +7,7 @@ import javax.swing.JPanel;
 
 import config.UIConstants;
 import main.cpu.modules.PixelDisplay;
-import main.cpu.modules.TextDisplay; 
+import main.cpu.modules.TextDisplay;
 
 public class ScreenPanel extends JPanel {
 
@@ -20,17 +20,16 @@ public class ScreenPanel extends JPanel {
   private static final int PIXEL_SIZE = UIConstants.PIXEL_SIZE; 
   private static final int GRID_SIZE = PIXELS * PIXEL_SIZE; 
 
-  private static ScreenPanel instance;
+  private final TextDisplay textDisplay;
 
-  public ScreenPanel() { 
+  public ScreenPanel(TextDisplay textDisplay) {
+    this.textDisplay = textDisplay;
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
 
-    instance = this;
-
     // ===== Text Display =====
-    TextDisplay.reset();
+    textDisplay.reset();
   
     // ===== Pixel Display =====
     PixelDisplay.reset();
@@ -47,7 +46,7 @@ public class ScreenPanel extends JPanel {
     // ===== Text Display =====
       g2.setColor(Color.WHITE); 
       g2.setFont(UIConstants.PLAIN_12);
-      g2.drawString(new String(TextDisplay.getTextDisplay()), 1 + UIConstants.MAIN_BORDER_THICKNESS, TEXT_DISPLAY_HEIGHT - 4);
+      g2.drawString(new String(textDisplay.getTextDisplay()), 1 + UIConstants.MAIN_BORDER_THICKNESS, TEXT_DISPLAY_HEIGHT - 4);
 
     // ===== Pixel Display =====
       // Grid
@@ -71,7 +70,7 @@ public class ScreenPanel extends JPanel {
         }
   }
 
-  public static void update() {
-    instance.repaint();
+  public void update() {
+    repaint();
   }
 }

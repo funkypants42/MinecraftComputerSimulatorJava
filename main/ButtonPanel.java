@@ -19,11 +19,11 @@ import funkycomponents.FunkyButton;
 import funkycomponents.FunkyClock;
 import funkycomponents.FunkyError;
 import main.cpu.Runner;
-import main.cpu.modules.PixelDisplay;
-import main.cpu.modules.TextDisplay;
 import main.pagepanelleft.InfoPanel;
+import main.pagepanelleft.InfoModulPanel;
 import main.pagepanelleft.ScreenPanel;
-import util.ButtonLayoutUtil;
+import main.cpu.modules.PixelDisplay;
+import util.LayoutUtil;
 
 public class ButtonPanel extends JPanel implements ActionListener, ChangeListener {
 
@@ -35,18 +35,26 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
 
   private final Runner runner;
   private final InfoPanel infoPanel;
+  private final InfoModulPanel infoModulPanel;
+  private final ScreenPanel screenPanel;
 
   private ArrayList<FunkyButton> bListRunning = new ArrayList<>();
   private JSlider slider = new JSlider(1, 100000, 500); // 0.1-10000 Hz, starting at 50 Hz
   private volatile int clockSpeedTenthsHz = 500;
   private JLabel sliderLabel;
 
-  public static FunkyClock clock; //!! maybbe should not be public
+  private static FunkyClock clock; //!! maybbe should not be public
   
-  public ButtonPanel(Runner runner, InfoPanel infoPanel) {
+  public ButtonPanel(
+      Runner runner,
+      InfoPanel infoPanel,
+      InfoModulPanel infoModulPanel,
+      ScreenPanel screenPanel) {
     
     this.runner = runner;
     this.infoPanel = infoPanel;
+    this.infoModulPanel = infoModulPanel;
+    this.screenPanel = screenPanel;
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
@@ -58,7 +66,7 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
       bListRunning.add(new FunkyButton("Halt"));
       bListRunning.add(new FunkyButton("Reset"));
 
-      ButtonLayoutUtil.layoutRow(this, bListRunning, PADDING, 0, BUTTON_HEIGHT, BUTTON_AREA_WIDTH, PADDING);
+      LayoutUtil.layoutRow(this, bListRunning, PADDING, 0, BUTTON_HEIGHT, BUTTON_AREA_WIDTH, PADDING);
 
       for (FunkyButton b : bListRunning) {
         b.addActionListener(this);
@@ -125,8 +133,9 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
       runner.reset();
       infoPanel.update();
       PixelDisplay.reset();
-      TextDisplay.reset();
-      ScreenPanel.update();
+      runner.getTextDisplay().reset();
+      infoModulPanel.update();
+      screenPanel.update();
     }
   }
 
@@ -146,7 +155,8 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
         if (stop == 1) {
           runner.reset();
           PixelDisplay.reset();
-          TextDisplay.reset();
+          runner.getTextDisplay().reset();
+          infoModulPanel.update();
           new FunkyError("Invalid mashine code instruction was found\nThe program has been reset");
         } else {
           new done("Done halting");
@@ -158,7 +168,8 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
 
   private void updateUi() {
     infoPanel.update();
-    ScreenPanel.update();
+    infoModulPanel.update();
+    screenPanel.update();
     repaint();
   }
 }

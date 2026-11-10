@@ -18,10 +18,14 @@ public final class UIConstants {
 
     // --- Borders ---
       public static final Color BORDER_BLUE = new Color(18, 12, 70);
+      public static final int LARGER_BORDER_THICKNESS = 5;
+      public static final MatteBorder LARGER_BORDER = BorderFactory.createMatteBorder(5,5,5,5,BORDER_BLUE);
       public static final int MAIN_BORDER_THICKNESS = 3;
-      public static final MatteBorder MAIN_BORDER = BorderFactory.createMatteBorder(3,3,3,3, BORDER_BLUE);
+      public static final MatteBorder MAIN_BORDER = BorderFactory.createMatteBorder(3,3,3,3,BORDER_BLUE);
       public static final int BUTTON_BORDER_THICKNESS = 2; 
-      public static final MatteBorder BUTTON_BORDER = BorderFactory.createMatteBorder(2, 2, 2, 2, BORDER_BLUE);
+      public static final MatteBorder BUTTON_BORDER = BorderFactory.createMatteBorder(2,2,2,2,BORDER_BLUE);
+      public static final int NO_BORDER_THICKNESS = 0;
+      public static final MatteBorder NO_BORDER = BorderFactory.createMatteBorder(0,0,0,0,BORDER_BLUE);
 
     // --- Fonts ---
       public static final String FONT = "Monocraft";

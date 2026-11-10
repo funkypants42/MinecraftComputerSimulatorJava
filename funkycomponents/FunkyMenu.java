@@ -7,7 +7,7 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 
 import config.UIConstants;
-import util.ButtonLayoutUtil;
+import util.LayoutUtil;
 
 public class FunkyMenu extends JPanel {
 
@@ -23,16 +23,22 @@ public class FunkyMenu extends JPanel {
     this.setBackground(UIConstants.BORDER_BLUE);
 
     for (int i = 0; i < buttons.length; i++ ) {
+    
       menuButtons.add(new FunkyButton(buttons[i]));
       menuButtons.get(i).addActionListener(new ActionListener() {
   
         public void actionPerformed(ActionEvent e){
           FunkyButton button = (FunkyButton)e.getSource();
+          for (int j = 0; j < buttons.length; j++) {
+            menuButtons.get(j).setBorder(UIConstants.BUTTON_BORDER);
+          }
+          button.setBorder(UIConstants.LARGER_BORDER);
           parent.setVisible(parent, menuButtons.indexOf(button));
         }
       });
+      if (i == 0) menuButtons.get(i).setBorder(UIConstants.LARGER_BORDER);
       this.add(menuButtons.get(i));            
   }
-    ButtonLayoutUtil.layoutRow(this, menuButtons, 0, 0,MENU_PANEL_HEIGHT,MENU_PANEL_WIDTH,0);
+    LayoutUtil.layoutRow(this, menuButtons, 0, 0,MENU_PANEL_HEIGHT,MENU_PANEL_WIDTH,0);
   }
 }

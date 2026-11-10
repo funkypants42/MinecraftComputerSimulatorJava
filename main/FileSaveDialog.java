@@ -20,6 +20,7 @@ import funkycomponents.FunkyHeader;
 import main.pagepanelright.FilePanel;
 import main.assembler.Assembler;
 import main.isa.ActAddressTable;
+import main.isa.TextCharacterSet;
 
 public class FileSaveDialog extends JDialog {
 
@@ -42,11 +43,16 @@ public class FileSaveDialog extends JDialog {
   private File saveFolder = new File(System.getProperty("user.dir"));
 
   private final ActAddressTable actAddressTable;
+  private final TextCharacterSet characterSet;
 
-  public FileSaveDialog(JFrame parent, ActAddressTable actAddressTable) {
+  public FileSaveDialog(
+      JFrame parent,
+      ActAddressTable actAddressTable,
+      TextCharacterSet characterSet) {
 
     super(parent, "Save File", true);
     this.actAddressTable = actAddressTable;
+    this.characterSet = characterSet;
     this.setUndecorated(true);
     this.setSize(SAVE_WINDOW_WIDTH, SAVE_WINDOW_HEIGHT);
     this.setLayout(null);
@@ -140,7 +146,7 @@ public class FileSaveDialog extends JDialog {
       String fileType = ((String) fileTypeChooser.getSelectedItem()).trim();
 
       ComputerMain.textInTextArea = FilePanel.scrollPane.getText();
-      Assembler as = new Assembler(ComputerMain.textInTextArea, actAddressTable);
+      Assembler as = new Assembler(ComputerMain.textInTextArea, actAddressTable, characterSet);
 
       File outputFile = getOutputFile(filename, fileType);
 

@@ -25,10 +25,8 @@ public final class AssemblerRules {
     CONDITION_CODES = Collections.unmodifiableMap(conditionCodes);
   }
 
-  public static Integer characterCode(String token) {
-    if (token.length() < 2
-        || token.charAt(0) != '"'
-        || token.charAt(token.length() - 1) != '"') {
+  public static Integer characterCode(String token, TextCharacterSet characterSet) {
+    if (token.length() < 2 || token.charAt(0) != '"' || token.charAt(token.length() - 1) != '"') {
       return null;
     }
 
@@ -37,7 +35,7 @@ public final class AssemblerRules {
       return null;
     }
 
-    int code = TextCharacterSet.codeOf(value.charAt(0));
+    int code = characterSet.codeOf(value.charAt(0));
     return code < 0 ? null : code;
   }
 

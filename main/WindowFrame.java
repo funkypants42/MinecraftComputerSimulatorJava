@@ -2,11 +2,13 @@ package main;
 
 import javax.swing.JFrame;
 import javax.swing.JComponent;
+
 import config.UIConstants;
 import funkycomponents.FunkyHeader;
 import funkycomponents.FunkyPagePanel;
 import main.cpu.Runner;
 import main.isa.ActAddressTable;
+import main.isa.TextCharacterSet;
 import main.pagepanelleft.InfoModulPanel;
 import main.pagepanelleft.InfoPanel;
 import main.pagepanelleft.ScreenPanel;
@@ -14,22 +16,19 @@ import main.pagepanelright.ControllerPanel;
 import main.pagepanelright.DontKnow;
 import main.pagepanelright.FilePanel;
 
-
-
 public class WindowFrame extends JFrame {
-
-  private final Runner runner;
-
-  public WindowFrame(ActAddressTable addressTable) {
-    this.runner = new Runner(addressTable);
+  
+  public WindowFrame(ActAddressTable addresses, TextCharacterSet characters) {
+    
+    final Runner runner = new Runner(addresses, characters);
 
     final int WINDOW_WIDTH = UIConstants.OFFSET_EDGE * 2 + UIConstants.OFFSET_SPACE + 2 * UIConstants.PAGE_PANEL_WIDTH;
     final int WINDOW_HEIGHT = UIConstants.OFFSET_EDGE * 2 + UIConstants.PAGE_PANEL_HEIGHT + UIConstants.HEADER_HEIGHT + UIConstants.BUTTON_PANEL_HEIGHT + UIConstants.OFFSET_SPACE;
 
     // ========== Left Page Panel ==========
     InfoPanel infoPanel = new InfoPanel(runner);
-    ScreenPanel screenPanel = new ScreenPanel();
-    InfoModulPanel infoModulPanel = new InfoModulPanel();
+    ScreenPanel screenPanel = new ScreenPanel(runner.getTextDisplay());
+    InfoModulPanel infoModulPanel = new InfoModulPanel(runner.getTextDisplay());
 
     FunkyPagePanel leftP = new FunkyPagePanel(
       new String[] {
@@ -54,9 +53,9 @@ public class WindowFrame extends JFrame {
 
 
     // ========== Right Page Panel ==========
-    FilePanel filePanel = new FilePanel(runner);
-    ControllerPanel controllerPanel = new ControllerPanel();
-    DontKnow dontKnow = new DontKnow();
+    FilePanel filePanel = new FilePanel(runner, addresses, characters);
+    ControllerPanel controllerPanel = new ControllerPanel(infoModulPanel);
+    DontKnow dontKnow = new DontKnow(screenPanel);
     FunkyPagePanel rightP = new FunkyPagePanel(
       new String[] {
         "File",
@@ -80,7 +79,7 @@ public class WindowFrame extends JFrame {
 
 
     // ========== Button Panel ==========
-    ButtonPanel buttonP = new ButtonPanel(runner, infoPanel);
+    ButtonPanel buttonP = new ButtonPanel(runner, infoPanel, infoModulPanel, screenPanel);
     buttonP.setBounds(
       UIConstants.OFFSET_EDGE,
       WINDOW_HEIGHT - UIConstants.BUTTON_PANEL_HEIGHT - UIConstants.OFFSET_EDGE,
@@ -89,6 +88,9 @@ public class WindowFrame extends JFrame {
     );
     this.add(buttonP);
 
+
+
+    // ========== Window Configuration ==========
     this.setUndecorated(true);
     this.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
     this.setDefaultCloseOperation(EXIT_ON_CLOSE);

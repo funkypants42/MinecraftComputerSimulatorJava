@@ -1,0 +1,22 @@
+
+# TEST_DrawingAllCharacters
+
+LDI r1 0   # value
+LDI r2 0   # pos
+LDI r3 64  # loops
+LDI r4 0   # loops done
+
+again:
+
+ACT r2 W SET_CHAR_POS
+INC r2
+ACT r1 W SET_CHAR_VALUE
+INC r1
+ACT r0 W DRAW_CHAR
+ACT r0 W PUSH_T_BUFFER
+
+INC r4
+CMP r3 r4
+
+BRH >= again
+HLT

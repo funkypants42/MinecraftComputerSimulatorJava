@@ -19,6 +19,8 @@ public class DontKnow extends JPanel implements ActionListener{
   public static String file = "frames7.bin";
   private int currentFrame = 0;
   private boolean[][][] frames = new BinaryFrameLoader().frames;
+  private final ScreenPanel screenPanel;
+  private final Timer t2;
 
 
   // !Replace with FunkyClock
@@ -28,22 +30,6 @@ public class DontKnow extends JPanel implements ActionListener{
   });
 
   private FunkyButton hmmmm = new FunkyButton("???");
-  Timer t2 = new Timer(33, e -> {
-      if (frames.length == 0) {
-        return;
-      }
-
-      // Copy frame into pixelDisplay
-      boolean[][] pixelDisplay = PixelDisplay.getPixelDisplay();
-      for (int y = 0; y < 128; y++) {
-        for (int x = 0; x < 128; x++) {
-          pixelDisplay[127 - y][x] = frames[currentFrame][y][x];
-        }
-      }
-
-      currentFrame = (currentFrame + 1) % frames.length;
-      ScreenPanel.update();
-    }); 
   private static FunkyButton crediButton = new FunkyButton("Credits");
   private static JTextArea crediText = new JTextArea("--UI Design--\nFunkyPants42\n\n--Coding--\nFunkyPants42\n\n--MineFunk--\nFunkyPants42\n\n--Minecraft computer--\nFunkyPants42\n\n\t\t\n--Special Thanks--\nMattBattWings\nRick Astly\nHatsune Miku\nWalter White\n67");
   private static JLabel clockSpeed = new JLabel("Miku");
@@ -71,7 +57,21 @@ public class DontKnow extends JPanel implements ActionListener{
 
   private static final int FILE_PANEL_WIDTH = UIConstants.PAGE_PANEL_WIDTH;
 
-  public DontKnow() {
+  public DontKnow(ScreenPanel screenPanel) {
+      this.screenPanel = screenPanel;
+      this.t2 = new Timer(33, e -> {
+        if (frames.length == 0) return;
+
+        boolean[][] pixelDisplay = PixelDisplay.getPixelDisplay();
+        for (int y = 0; y < 128; y++) {
+          for (int x = 0; x < 128; x++) {
+            pixelDisplay[127 - y][x] = frames[currentFrame][y][x];
+          }
+        }
+
+        currentFrame = (currentFrame + 1) % frames.length;
+        this.screenPanel.update();
+      });
 
       this.setLayout(null);
       this.setBorder(UIConstants.MAIN_BORDER);
