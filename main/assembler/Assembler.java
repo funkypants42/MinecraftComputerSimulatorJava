@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Locale;
 
 import funkycomponents.FunkyError;
+import main.ComputerMain;
 import main.isa.ActAddress;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
@@ -55,11 +56,6 @@ public class Assembler {
           }
           lineList.set(i, line.trim());
         }
-/*
-if (!lineList.get(i).isEmpty()) {
-            ComputerMain.highLigter.add(i);     //! NOT IMPLEMENTED
-          }
-          */
 
       // ===== PASS 1: Removes empty lines and find Definitions and Labels =====
         int instructionIndex = 0;
@@ -150,6 +146,8 @@ if (!lineList.get(i).isEmpty()) {
 
           if (countsAsInstruction) {
             instructionIndex++;
+
+            ComputerMain.highLigter.add(currentSourceLine);
           }
         }
         

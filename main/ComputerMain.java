@@ -48,7 +48,7 @@ public class ComputerMain {
 
     public static String machineCode = "";
 
-    public static ArrayList<Integer> highLigter = new ArrayList<>();  //! Not implemented
+    public static ArrayList<Integer> highLigter = new ArrayList<>();
 
   public static void main(String[] args) {
     Path addressPath = Path.of(System.getProperty("funky.actAddresses", "config/ReadWriteAdresses.txt"));

@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.EmptyStackException;
 import java.util.Stack;
 
+import main.ComputerMain;
 import main.cpu.modules.TextDisplay;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
@@ -54,6 +55,8 @@ public class Runner {
     }
 
     if (pc > 1023) pc = 0;
+    
+    System.out.println((ComputerMain.highLigter.get(pc)));
     
     int[] instruction = parts[pc];
     int block1 = instruction[2];
