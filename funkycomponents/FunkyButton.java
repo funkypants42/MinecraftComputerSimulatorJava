@@ -2,6 +2,7 @@ package funkycomponents;
 
 import java.awt.Color;
 import java.awt.Cursor;
+
 import javax.swing.JButton;
 
 import config.UIConstants;

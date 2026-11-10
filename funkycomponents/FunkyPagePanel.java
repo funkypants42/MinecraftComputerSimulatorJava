@@ -1,7 +1,8 @@
 package funkycomponents;
 
-import java.util.ArrayList;
 import java.awt.Rectangle;
+import java.util.ArrayList;
+
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 

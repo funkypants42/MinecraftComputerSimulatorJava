@@ -1,8 +1,9 @@
 package main.pagepanelleft;
 
-import java.util.ArrayList;
 import java.awt.Color;
 import java.awt.Cursor;
+import java.util.ArrayList;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
@@ -16,7 +17,7 @@ public class InfoPanel extends JPanel{
 
   private final JTextArea registers = new JTextArea();
   private final JTextArea memory = new JTextArea();
-  private final JTextArea stack = new JTextArea("This is the stack (its not done)");
+  private final JTextArea stack = new JTextArea();
   private final JLabel labelPC = new JLabel("", SwingConstants.CENTER);
   private final JLabel labelCFlag = new JLabel("", SwingConstants.CENTER);
   private final JLabel labelZFlag = new JLabel("", SwingConstants.CENTER);
@@ -88,7 +89,7 @@ public class InfoPanel extends JPanel{
       stack.setForeground(Color.WHITE);
       stack.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
       stack.setBorder(UIConstants.BUTTON_BORDER);
-      stack.setFont(UIConstants.PLAIN_10);
+      stack.setFont(UIConstants.PLAIN_7);
       stack.setFocusable(false);
       stack.setCursor((Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR)));
       stack.setBounds(
@@ -211,6 +212,9 @@ public class InfoPanel extends JPanel{
     // -- Update Flags --
       labelCFlag.setText("C-Flag: " + runner.getFlagC());
       labelZFlag.setText("Z-Flag: " + runner.getFlagZ());
+
+    // -- Update Stack --'
+      stack.setText("\n Stack: " + runner.getStack().toString());
 
     // -- Update ClockSpeed --
       //clockSpeed.setText("Delay: " + ButtonPanel.clockTimer.getDelay() / 1000.0 + " seconds");

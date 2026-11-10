@@ -4,9 +4,9 @@ import java.util.Arrays;
 import java.util.EmptyStackException;
 import java.util.Stack;
 
+import main.cpu.modules.TextDisplay;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
-import main.cpu.modules.TextDisplay;
 
 public class Runner {
 
@@ -232,6 +232,10 @@ public class Runner {
 
   public int getStop() {
     return stop;
+  }
+
+  public Stack<Integer> getStack() {
+    return stack;
   }
 
 

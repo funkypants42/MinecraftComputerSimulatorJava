@@ -3,10 +3,11 @@ package main.pagepanelright;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.Timer;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+import javax.swing.Timer;
 
 import config.UIConstants;
 import funkycomponents.FunkyButton;
@@ -16,7 +17,7 @@ import main.pagepanelleft.ScreenPanel;
 
 public class DontKnow extends JPanel implements ActionListener{
 
-  public static String file = "frames7.bin";
+  public static String file = "assets\\frames7.bin";
   private int currentFrame = 0;
   private boolean[][][] frames = new BinaryFrameLoader().frames;
   private final ScreenPanel screenPanel;
@@ -102,7 +103,6 @@ public class DontKnow extends JPanel implements ActionListener{
       t1.start();
     }
     else if (e.getSource() == hmmmm) {
-      System.out.println("what");
       t2.start();
     }
   }

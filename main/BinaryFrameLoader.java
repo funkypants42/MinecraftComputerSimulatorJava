@@ -1,12 +1,12 @@
 package main;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.io.BufferedInputStream;
 import java.io.EOFException;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 import funkycomponents.FunkyError;
 import main.pagepanelright.DontKnow;

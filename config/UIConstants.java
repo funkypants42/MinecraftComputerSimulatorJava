@@ -1,4 +1,5 @@
 package config;
+
 import java.awt.Color;
 import java.awt.Font;
 
@@ -29,6 +30,8 @@ public final class UIConstants {
 
     // --- Fonts ---
       public static final String FONT = "Monocraft";
+      public static final Font PLAIN_7  = new Font(FONT, Font.PLAIN,7);
+      public static final Font PLAIN_8  = new Font(FONT, Font.PLAIN,8);
       public static final Font PLAIN_9  = new Font(FONT, Font.PLAIN,9);
       public static final Font PLAIN_10 = new Font(FONT, Font.PLAIN, 10);
       public static final Font PLAIN_11 = new Font(FONT, Font.PLAIN, 11);

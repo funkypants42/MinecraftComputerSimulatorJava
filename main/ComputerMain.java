@@ -1,8 +1,8 @@
 package main;
 
-import java.util.ArrayList;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 import funkycomponents.FunkyError;
 import main.isa.ActAddressTable;
