@@ -45,12 +45,15 @@ public class BinaryCheacker {
     }
   }
 
+  // === Helpers ===
   private void error(String msg) {
     errorHappend = true;
     errorList += msg + "\n";
   }
 
-  public boolean errorHappend() {
+
+  // === Geters ===
+  public boolean getErrorHappend() {
     return this.errorHappend;
   }
 

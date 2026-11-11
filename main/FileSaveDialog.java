@@ -164,7 +164,7 @@ public class FileSaveDialog extends JDialog {
 
         case "Schematic":
 
-          if (as.errorHappend()) {
+          if (as.getErrorHappend()) {
             new FunkyError("Code must be error free.");
             return;
           }
@@ -178,7 +178,7 @@ public class FileSaveDialog extends JDialog {
 
         case "Text File (Machine Code)":
 
-          if (as.errorHappend()) {
+          if (as.getErrorHappend()) {
             new FunkyError("Code must be error free.");
             return;
           }

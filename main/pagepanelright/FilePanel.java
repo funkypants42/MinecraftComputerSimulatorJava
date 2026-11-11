@@ -87,7 +87,7 @@ public class FilePanel extends JPanel implements ActionListener {
         actAddressTable,
         characterSet
       );
-      if (as.errorHappend()) {
+      if (as.getErrorHappend()) {
         new FunkyError((String) as.getErrorList());
       }
       else {
