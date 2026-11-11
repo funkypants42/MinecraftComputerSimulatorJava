@@ -182,11 +182,8 @@ public class FunkyTextEditor extends JScrollPane {
     // Initial width setup
     updateRowListWidth();
   }
-  
-  public String getText() {
-    return fileTextArea.getText();
-  }
 
+  // === Seters ===
   public void setText(String text) {
     fileTextArea.setText(text);
     setRunningLine(-1);
@@ -217,6 +214,12 @@ public class FunkyTextEditor extends JScrollPane {
     } catch (BadLocationException e) {
       throw new IllegalStateException("Could not highlight editor line " + line, e);
     }
+  }
+
+  
+  // === Geters ===
+  public String getText() {
+    return fileTextArea.getText();
   }
 
   // Dynamically calculate width based on number of digits
