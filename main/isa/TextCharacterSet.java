@@ -111,8 +111,4 @@ public final class TextCharacterSet {
     if (errors.length() > 0) errors.append('\n');
     errors.append(path).append(':').append(lineNumber).append(": ").append(message);
   }
-
-  private static String printable(char character) {
-    return Character.isISOControl(character) ? String.format("\\u%04X", (int) character) : "'" + character + "'";
-  }
 }
