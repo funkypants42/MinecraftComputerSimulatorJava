@@ -27,6 +27,7 @@ public class Assembler {
   public Assembler(String textToBeAssembled, ActAddressTable actAddressTable, TextCharacterSet characterSet) {
     
     this.actAddressTable = actAddressTable;
+    ComputerMain.highLigter.clear();
 
     final String binaryTag = AssemblerRules.getBinTag();
 
@@ -457,7 +458,11 @@ public class Assembler {
         new FunkyError((String) binC.getErrorList());
       }
       else {
-        lineListMashine.addAll(binaryText.lines().toList());
+        ArrayList<String> binaryLines = new ArrayList<>(binaryText.lines().toList());
+        lineListMashine.addAll(binaryLines);
+        for (int i = 0; i < binaryLines.size(); i++) {
+          ComputerMain.highLigter.add(i + 2);
+        }
       }
     }
 

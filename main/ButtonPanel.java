@@ -43,6 +43,7 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
   private ArrayList<FunkyButton> bListRunning = new ArrayList<>();
   private JSlider slider = new JSlider(1, 100000, 500); // 0.1-10000 Hz, starting at 50 Hz
   private volatile int clockSpeedTenthsHz = 500;
+  private volatile int currentInstructionAddress = -1;
   private JLabel sliderLabel;
 
   private static FunkyClock clock;
@@ -132,6 +133,8 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
     } else if (e.getSource() == bListRunning.get(3)) {
       // RESET
       clock.stop();
+      currentInstructionAddress = -1;
+      FilePanel.scrollPane.setRunningLine(-1);
       runner.reset();
       infoPanel.update();
       PixelDisplay.reset();
@@ -150,9 +153,8 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
 
   private void tick() {
     int executedAddress = runner.getPC(); // PC before step() advances it
+    currentInstructionAddress = executedAddress > 1023 ? 0 : executedAddress;
     runner.step();
-    int sourceLine = ComputerMain.highLigter.get(executedAddress);
-    FilePanel.scrollPane.setRunningLine(sourceLine);
     int stop = runner.getStop();
     if (stop != 0) {
       clock.stop();
@@ -172,6 +174,12 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
   }
 
   private void updateUi() {
+    int instructionAddress = currentInstructionAddress;
+    if (instructionAddress >= 0 && instructionAddress < ComputerMain.highLigter.size()) {
+      FilePanel.scrollPane.setRunningLine(ComputerMain.highLigter.get(instructionAddress));
+    } else {
+      FilePanel.scrollPane.setRunningLine(-1);
+    }
     infoPanel.update();
     infoModulPanel.update();
     screenPanel.update();
