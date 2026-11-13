@@ -1,7 +1,5 @@
-
-
-# === Clears the memory ===
-LDI r1 0
+# Clears the memory
+LDI r1 0    # Addres
 
 again:
 STR r1 r0 0
@@ -27,7 +25,7 @@ LDI r14 0
 LDI r15 0
 
 
-# === Clears the X and Y coord, char pos and value ===
+# Clears the X and Y coord, char pos and value
 ACT r0 W 62
 ACT r0 W 63
 ACT r0 W 53
@@ -35,6 +33,4 @@ ACT r0 W 52
 
 # No full clear of the display exist YET
 # The display clearing has to be done manually
-
-
 HLT
