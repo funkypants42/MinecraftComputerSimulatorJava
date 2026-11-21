@@ -39,6 +39,26 @@ public class ComputerMain {
     // TODO - Stack does not look good in InfoPanel
 
 
+// dont know (FILE, not that I dont know)
+  // TODO: Secrets
+      // BAD APPLE
+      // Rainbow
+  // TODO: Links
+      // Github with computer
+      // Rick roll
+  // TODO: Credits
+      // UI
+      // Coding
+      // MineFunk
+      // Actual computer in minecraft
+      // Bad Apple
+      // Bee movie gif
+      // Spining fish gif
+      // Nyan cat
+      // Never gonna giva you up
+      // We can finnaly be bees
+      // Guees who is finally getting his powers. Are you sure? Pretty sure, threw a trashbag, into space, at work
+  // TODO: The instruction for the computer and mineFunk
 
 
 
