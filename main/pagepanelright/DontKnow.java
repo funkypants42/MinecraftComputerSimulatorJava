@@ -20,7 +20,7 @@ import main.pagepanelleft.ScreenPanel;
 
 public class DontKnow extends JPanel implements ActionListener{
 
-  public static String file = "assets\\frames7.bin";
+  private static String file = "assets\\frames7.bin";
   private int currentFrame = 0;
   private boolean[][][] frames;
   private final ScreenPanel screenPanel;
@@ -58,16 +58,15 @@ public class DontKnow extends JPanel implements ActionListener{
   // TODO: The instruction for the computer and mineFunk
   
   private static final int FILE_PANEL_HEIGHT = UIConstants.PAGE_PANEL_HEIGHT - UIConstants.MENU_PANEL_HEIGHT;
-
   private static final int FILE_PANEL_WIDTH = UIConstants.PAGE_PANEL_WIDTH;
 
   public DontKnow(ScreenPanel screenPanel) {
       this.screenPanel = screenPanel;
       try {
-        frames = new FunkyBinaryFrameLoader(file).frames;
+        frames = new FunkyBinaryFrameLoader(file, 128, 128).getFrames();
       }
       catch (IOException e) {
-        frames = new boolean[0][HEIGHT][WIDTH];
+        frames = new boolean[0][][];
         new FunkyError("Could not load file");
       }
 
