@@ -14,7 +14,6 @@ import config.UIConstants;
 import funkycomponents.FunkyError;
 import funkycomponents.FunkyBinaryFrameLoader;
 import funkycomponents.FunkyButton;
-import main.ComputerMain;
 import main.cpu.modules.PixelDisplay;
 import main.pagepanelleft.ScreenPanel;
 
@@ -111,9 +110,6 @@ public class DontKnow extends JPanel implements ActionListener{
     if (e.getSource() == crediButton) {
       crediText.setVisible(true);
       t1.start();
-      for (int i = 0; i < frames.length; i++) {
-        System.out.println(ComputerMain.highLigter.get(i));
-      }
     }
     else if (e.getSource() == hmmmm) {
       t2.start();
