@@ -1,4 +1,4 @@
-package main;
+package funkycomponents;
 
 import java.io.BufferedInputStream;
 import java.io.EOFException;
@@ -8,10 +8,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-import funkycomponents.FunkyError;
-import main.pagepanelright.DontKnow;
-
-public class BinaryFrameLoader {
+public class FunkyBinaryFrameLoader {
 
   private static final int WIDTH = 128;
   private static final int HEIGHT = 128;
@@ -59,13 +56,7 @@ public class BinaryFrameLoader {
     return true;
   }
 
-  // Constructor
-  public BinaryFrameLoader() {
-    try {
-        frames = load(DontKnow.file);
-    } catch (IOException e) {
-        frames = new boolean[0][HEIGHT][WIDTH];
-        new FunkyError("Could not load file");
-    }
+  public FunkyBinaryFrameLoader(String file) throws IOException {
+    frames = load(file);
   }
 }

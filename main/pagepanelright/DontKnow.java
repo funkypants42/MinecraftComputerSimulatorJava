@@ -3,6 +3,7 @@ package main.pagepanelright;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -10,8 +11,9 @@ import javax.swing.JTextArea;
 import javax.swing.Timer;
 
 import config.UIConstants;
+import funkycomponents.FunkyError;
+import funkycomponents.FunkyBinaryFrameLoader;
 import funkycomponents.FunkyButton;
-import main.BinaryFrameLoader;
 import main.ComputerMain;
 import main.cpu.modules.PixelDisplay;
 import main.pagepanelleft.ScreenPanel;
@@ -20,7 +22,7 @@ public class DontKnow extends JPanel implements ActionListener{
 
   public static String file = "assets\\frames7.bin";
   private int currentFrame = 0;
-  private boolean[][][] frames = new BinaryFrameLoader().frames;
+  private boolean[][][] frames;
   private final ScreenPanel screenPanel;
   private final Timer t2;
 
@@ -61,6 +63,14 @@ public class DontKnow extends JPanel implements ActionListener{
 
   public DontKnow(ScreenPanel screenPanel) {
       this.screenPanel = screenPanel;
+      try {
+        frames = new FunkyBinaryFrameLoader(file).frames;
+      }
+      catch (IOException e) {
+        frames = new boolean[0][HEIGHT][WIDTH];
+        new FunkyError("Could not load file");
+      }
+
       this.t2 = new Timer(33, e -> {
         if (frames.length == 0) return;
 
