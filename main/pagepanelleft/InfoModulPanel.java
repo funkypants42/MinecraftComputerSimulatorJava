@@ -28,17 +28,11 @@ public class InfoModulPanel extends JPanel{
   public InfoModulPanel(TextDisplay textDisplay) {
     this.textDisplay = textDisplay;
 
-    this.setLayout(null);
-    this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
-    
-    final int INFO_PANEL_WIDTH = UIConstants.PAGE_PANEL_WIDTH;
-
     final int OFFSET_EDGE = 8;
     final int OFFSET_SPACE = 5;
 
-    final int LABEL_WIDTH1n2 = INFO_PANEL_WIDTH / 3;
-    final int LABEL_WIDTH3 = INFO_PANEL_WIDTH - LABEL_WIDTH1n2;
+    final int LABEL_WIDTH1n2 = UIConstants.PAGE_PANEL_WIDTH / 3;
+    final int LABEL_WIDTH3 = UIConstants.PAGE_PANEL_WIDTH - LABEL_WIDTH1n2;
 
     final int LABEL_HEIGHT = 30;
 
@@ -122,35 +116,42 @@ public class InfoModulPanel extends JPanel{
     this.add(textDisplayCharValue);
     labelList.add(textDisplayCharValue);
     
+
+    // Places all the labels correctly 
     LayoutUtil.layoutRow(
       this,labelList,
       OFFSET_EDGE,
       0,
       LABEL_HEIGHT,
-      INFO_PANEL_WIDTH,
+      UIConstants.PAGE_PANEL_WIDTH,
       OFFSET_SPACE
     );
 
     update();
-}
 
-public void update() {
-  // -- Update Controller Info --
-  controller.setText(
-    "\n Controller 1: " + String.format("%8s", Integer.toBinaryString(ControllerPanel.getC1())).replace(' ', '0') + 
-    "\n Controller 2: " + String.format("%8s", Integer.toBinaryString(ControllerPanel.getC2())).replace(' ', '0') + 
-    "\n Controller 3: " + String.format("%8s", Integer.toBinaryString(ControllerPanel.getC3())).replace(' ', '0')
-  );
-  
-  // -- Update X and Y coords --
-  pixelDisplayXY.setText("\n X-value: " + PixelDisplay.getXValue() + "\n Y-value: "+ PixelDisplay.getYValue());
+    // ========== Panel Configuration ==========
+    this.setLayout(null);
+    this.setBorder(UIConstants.MAIN_BORDER);
+    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+  } 
+
+  public void update() {
+    // -- Update Controller Info --
+    controller.setText(
+      "\n Controller 1: " + String.format("%8s", Integer.toBinaryString(ControllerPanel.getC1())).replace(' ', '0') + 
+      "\n Controller 2: " + String.format("%8s", Integer.toBinaryString(ControllerPanel.getC2())).replace(' ', '0') + 
+      "\n Controller 3: " + String.format("%8s", Integer.toBinaryString(ControllerPanel.getC3())).replace(' ', '0')
+    );
+    
+    // -- Update X and Y coords --
+    pixelDisplayXY.setText("\n X-value: " + PixelDisplay.getXValue() + "\n Y-value: "+ PixelDisplay.getYValue());
 
 
-  // -- Update Top row --
-  random.setText("Next random number: " + RandomNumberGen.getCurrentNumber());
+    // -- Update Top row --
+    random.setText("Next random number: " + RandomNumberGen.getCurrentNumber());
 
-  textDisplayCharPos.setText("Char position: " + textDisplay.getCharPos());
+    textDisplayCharPos.setText("Char position: " + textDisplay.getCharPos());
 
-  textDisplayCharValue.setText("Char value: " + textDisplay.getCharValue());
+    textDisplayCharValue.setText("Char value: " + textDisplay.getCharValue());
   }
 }
