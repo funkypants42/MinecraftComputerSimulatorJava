@@ -33,8 +33,8 @@ public class WindowFrame extends JFrame {
     FunkyPagePanel leftP = new FunkyPagePanel(
       new String[] {
         "Screen",
-        "Info com",
-        "Info moduls"
+        "Computer info",
+        "Module's info"
       },
       new JComponent[] {
         screenPanel,

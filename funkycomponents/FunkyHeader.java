@@ -6,6 +6,7 @@ import java.awt.Point;
 import java.awt.Window;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.WindowEvent;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -44,7 +45,7 @@ public class FunkyHeader extends JPanel {
           
         @Override
         public void mouseClicked(MouseEvent e) {
-          parent.dispose();
+          parent.dispatchEvent(new WindowEvent(parent, WindowEvent.WINDOW_CLOSING));
         }
 
         @Override
@@ -67,7 +68,7 @@ public class FunkyHeader extends JPanel {
 
         @Override
         public void mouseReleased(MouseEvent e) {
-          if (isClicking) parent.dispose();
+          if (isClicking) parent.dispatchEvent(new WindowEvent(parent, WindowEvent.WINDOW_CLOSING));
         }
       });
 
