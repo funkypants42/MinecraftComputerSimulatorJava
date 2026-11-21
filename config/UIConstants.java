@@ -65,4 +65,9 @@ public final class UIConstants {
     // --- Button Panel ---
       public static final int BUTTON_PANEL_HEIGHT = 60;
       public static final int BUTTON_PANEL_WIDTH = PAGE_PANEL_WIDTH * 2 + OFFSET_SPACE;
+
+    // --- Window ---
+      public static final int WINDOW_WIDTH = OFFSET_EDGE * 2 + OFFSET_SPACE + 2 * PAGE_PANEL_WIDTH;
+      public static final int WINDOW_HEIGHT = OFFSET_EDGE * 2 + PAGE_PANEL_HEIGHT + HEADER_HEIGHT + BUTTON_PANEL_HEIGHT + OFFSET_SPACE;
+    
 }

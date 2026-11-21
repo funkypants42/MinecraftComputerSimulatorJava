@@ -1,7 +1,7 @@
 package main;
 
-import javax.swing.JFrame;
 import javax.swing.JComponent;
+import javax.swing.JFrame;
 
 import config.UIConstants;
 import funkycomponents.FunkyHeader;
@@ -19,17 +19,13 @@ import main.pagepanelright.FilePanel;
 public class WindowFrame extends JFrame {
   
   public WindowFrame(ActAddressTable addresses, TextCharacterSet characters) {
-    
+
     final Runner runner = new Runner(addresses, characters);
 
-    final int WINDOW_WIDTH = UIConstants.OFFSET_EDGE * 2 + UIConstants.OFFSET_SPACE + 2 * UIConstants.PAGE_PANEL_WIDTH;
-    final int WINDOW_HEIGHT = UIConstants.OFFSET_EDGE * 2 + UIConstants.PAGE_PANEL_HEIGHT + UIConstants.HEADER_HEIGHT + UIConstants.BUTTON_PANEL_HEIGHT + UIConstants.OFFSET_SPACE;
-
     // ========== Left Page Panel ==========
-    InfoPanel infoPanel = new InfoPanel(runner);
     ScreenPanel screenPanel = new ScreenPanel(runner.getTextDisplay());
+    InfoPanel infoPanel = new InfoPanel(runner);
     InfoModulPanel infoModulPanel = new InfoModulPanel(runner.getTextDisplay());
-
     FunkyPagePanel leftP = new FunkyPagePanel(
       new String[] {
         "Screen",
@@ -82,7 +78,7 @@ public class WindowFrame extends JFrame {
     ButtonPanel buttonP = new ButtonPanel(runner, infoPanel, infoModulPanel, screenPanel);
     buttonP.setBounds(
       UIConstants.OFFSET_EDGE,
-      WINDOW_HEIGHT - UIConstants.BUTTON_PANEL_HEIGHT - UIConstants.OFFSET_EDGE,
+      UIConstants.WINDOW_HEIGHT - UIConstants.BUTTON_PANEL_HEIGHT - UIConstants.OFFSET_EDGE,
       UIConstants.BUTTON_PANEL_WIDTH,
       UIConstants. BUTTON_PANEL_HEIGHT
     );
@@ -92,13 +88,13 @@ public class WindowFrame extends JFrame {
 
     // ========== Window Configuration ==========
     this.setUndecorated(true);
-    this.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+    this.setSize(UIConstants.WINDOW_WIDTH, UIConstants.WINDOW_HEIGHT);
     this.setDefaultCloseOperation(EXIT_ON_CLOSE);
     this.setLayout(null);
     this.getContentPane().setBackground(UIConstants.MAIN_BLUE);
     this.setLocationRelativeTo(null);
     ((JComponent) getContentPane()).setBorder(UIConstants.MAIN_BORDER);
-    this.add(new FunkyHeader(this, WINDOW_WIDTH, "Funky's Minecraft Computer Simulator"));
+    this.add(new FunkyHeader(this, UIConstants.WINDOW_WIDTH, "Funky's Minecraft Computer Simulator"));
     this.setVisible(true);
   }
 }
