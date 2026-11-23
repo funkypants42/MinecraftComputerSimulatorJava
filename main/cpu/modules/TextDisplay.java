@@ -19,9 +19,19 @@ public final class TextDisplay {
     reset();
   }
 
+  
   public char[] getTextDisplay() {
     return textDisplay.clone();
   }
+ 
+  public int getCharPos() {
+    return charPos;
+  }
+
+  public int getCharValue() {
+    return charValue;
+  }
+
 
   public void reset() {
     charPos = 0;
@@ -57,13 +67,5 @@ public final class TextDisplay {
   public void clearTextScreen() {
     clearTextBuffer();
     pushTextBuffer();
-  }
-
-  public int getCharPos() {
-    return charPos;
-  }
-
-  public int getCharValue() {
-    return charValue;
   }
 }

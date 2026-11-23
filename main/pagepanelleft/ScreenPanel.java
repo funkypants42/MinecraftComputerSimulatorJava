@@ -43,7 +43,7 @@ public class ScreenPanel extends JPanel {
     // ===== Text Display =====
       g2.setColor(Color.WHITE); 
       g2.setFont(UIConstants.PLAIN_12);
-      g2.drawString(new String(textDisplay.getTextDisplay()), 1 + UIConstants.MAIN_BORDER_THICKNESS, TEXT_DISPLAY_HEIGHT - 4);
+      g2.drawString(new String(textDisplay.getTextDisplay()), 1 + BORDER, TEXT_DISPLAY_HEIGHT - 4);
 
     // ===== Pixel Display =====
       // Grid
