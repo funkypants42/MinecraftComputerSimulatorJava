@@ -20,16 +20,12 @@ public class WindowFrame extends JFrame {
   
   public WindowFrame(ActAddressTable addresses, TextCharacterSet characters) {
 
-    //final TextDisplay textDisplay = new TextDisplay();
-    //final PixelDisplay pixelDisplay = new PixelDisplay();
-
-
     // ========== Left Page Panel ==========
-    ScreenPanel screenPanel = new ScreenPanel(characters);
+    final ScreenPanel screenPanel = new ScreenPanel(characters);
     final Runner runner = new Runner(addresses, characters, screenPanel.getTextDisplayObject(), screenPanel.getPixelDisplayObject());
-    InfoPanel infoPanel = new InfoPanel(runner);
-    InfoModulPanel infoModulPanel = new InfoModulPanel(screenPanel.getTextDisplayObject(), screenPanel.getPixelDisplayObject());
-    FunkyPagePanel leftP = new FunkyPagePanel(
+    final InfoPanel infoPanel = new InfoPanel(runner);
+    final InfoModulPanel infoModulPanel = new InfoModulPanel(screenPanel.getTextDisplayObject(), screenPanel.getPixelDisplayObject());
+    final FunkyPagePanel leftP = new FunkyPagePanel(
       new String[] {
         "Screen",
         "Computer info",
@@ -52,10 +48,10 @@ public class WindowFrame extends JFrame {
 
 
     // ========== Right Page Panel ==========
-    FilePanel filePanel = new FilePanel(runner, addresses, characters);
-    ControllerPanel controllerPanel = new ControllerPanel(infoModulPanel);
-    DontKnow dontKnow = new DontKnow(screenPanel, screenPanel.getPixelDisplayObject());
-    FunkyPagePanel rightP = new FunkyPagePanel(
+    final FilePanel filePanel = new FilePanel(runner, addresses, characters);
+    final ControllerPanel controllerPanel = new ControllerPanel(infoModulPanel);
+    final DontKnow dontKnow = new DontKnow(screenPanel, screenPanel.getPixelDisplayObject());
+    final FunkyPagePanel rightP = new FunkyPagePanel(
       new String[] {
         "File",
         "Controller",
@@ -78,7 +74,7 @@ public class WindowFrame extends JFrame {
 
 
     // ========== Button Panel ==========
-    ButtonPanel buttonP = new ButtonPanel(runner, infoPanel, infoModulPanel, screenPanel);
+    final ButtonPanel buttonP = new ButtonPanel(runner, infoPanel, infoModulPanel, screenPanel);
     buttonP.setBounds(
       UIConstants.OFFSET_EDGE,
       UIConstants.WINDOW_HEIGHT - UIConstants.BUTTON_PANEL_HEIGHT - UIConstants.OFFSET_EDGE,
