@@ -7,6 +7,8 @@ import config.UIConstants;
 import funkycomponents.FunkyHeader;
 import funkycomponents.FunkyPagePanel;
 import main.cpu.Runner;
+import main.cpu.modules.TextDisplay;
+import main.cpu.modules.PixelDisplay;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
 import main.pagepanelleft.InfoModulPanel;
@@ -21,6 +23,10 @@ public class WindowFrame extends JFrame {
   public WindowFrame(ActAddressTable addresses, TextCharacterSet characters) {
 
     final Runner runner = new Runner(addresses, characters);
+
+    //final TextDisplay textDisplay = new TextDisplay();
+    //final PixelDisplay pixelDisplay = new PixelDisplay();
+
 
     // ========== Left Page Panel ==========
     ScreenPanel screenPanel = new ScreenPanel(runner.getTextDisplay());

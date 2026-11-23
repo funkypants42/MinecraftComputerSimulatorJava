@@ -3,6 +3,7 @@ package main.pagepanelleft;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+
 import javax.swing.JPanel;
 
 import config.UIConstants;
@@ -15,24 +16,24 @@ public class ScreenPanel extends JPanel {
   private static final int TEXT_DISPLAY_HEIGHT = UIConstants.TEXT_DISPLAY_HEIGHT;
 
   // Pixel Display
-  private static final int BORDER = UIConstants.MAIN_BORDER_THICKNESS; 
+  private static final int BORDER = UIConstants.MAIN_BORDER_THICKNESS;
   private static final int PIXELS = UIConstants.PIXELS; 
-  private static final int PIXEL_SIZE = UIConstants.PIXEL_SIZE; 
+  private static final int PIXEL_SIZE = UIConstants.PIXEL_SIZE;
   private static final int GRID_SIZE = PIXELS * PIXEL_SIZE; 
 
   private final TextDisplay textDisplay;
+  //private final TextDisplay pixelDisplay;
 
-  public ScreenPanel(TextDisplay textDisplay) {
+  public ScreenPanel(TextDisplay textDisplay) { //public ScreenPanel(TextDisplay textDisplay, TextDisplay pixelDisplay) {
     this.textDisplay = textDisplay;
+    //this.pixelDisplay = pixelDisplay;
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
 
-    // ===== Text Display =====
     textDisplay.reset();
-  
-    // ===== Pixel Display =====
     PixelDisplay.reset();
+    //pixelDisplay.reset();
   }
 
   
