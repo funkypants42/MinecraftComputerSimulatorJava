@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.EmptyStackException;
 import java.util.Stack;
 
+import main.cpu.modules.PixelDisplay;
 import main.cpu.modules.TextDisplay;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
@@ -27,13 +28,11 @@ public class Runner {
 
   private int[][] parts;
   private final ActAddressTable actAddressTable;
-  private final TextDisplay textDisplay;
   private final ActRegisters actRegisters;
 
-  public Runner(ActAddressTable addressTable, TextCharacterSet characterSet) {
+  public Runner(ActAddressTable addressTable, TextCharacterSet characterSet, TextDisplay textDisplay, PixelDisplay pixelDisplay) {
     this.actAddressTable = addressTable;
-    this.textDisplay = new TextDisplay(characterSet);
-    this.actRegisters = new ActRegisters(addressTable, textDisplay);
+    this.actRegisters = new ActRegisters(addressTable, textDisplay, pixelDisplay);
   }
 
   // Steps one clock cycle forward
@@ -230,10 +229,6 @@ public class Runner {
   
   public ActAddressTable getActAddressTable() {
     return actAddressTable;
-  }
-
-  public TextDisplay getTextDisplay() {
-    return textDisplay;
   }
 
 

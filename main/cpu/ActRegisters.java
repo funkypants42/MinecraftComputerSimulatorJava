@@ -11,10 +11,12 @@ public final class ActRegisters {
 
   private final ActAddressTable addressTable;
   private final TextDisplay textDisplay;
+  private final PixelDisplay pixelDisplay;
 
-  public ActRegisters(ActAddressTable addressTable, TextDisplay textDisplay) {
+  public ActRegisters(ActAddressTable addressTable, TextDisplay textDisplay, PixelDisplay pixelDisplay) {
     this.addressTable = addressTable;
     this.textDisplay = textDisplay;
+    this.pixelDisplay = pixelDisplay;
   }
 
   public int read(int address) {
@@ -23,7 +25,7 @@ public final class ActRegisters {
 
     switch (operation) {
       case GET_PIXEL_VALUE:
-        return PixelDisplay.getValueAtPixel();
+        return pixelDisplay.getValueAtPixel();
       case RANDOM_NUMBER_1:
         return RandomNumberGen.random1();
       case RANDOM_NUMBER_2:
@@ -50,34 +52,34 @@ public final class ActRegisters {
 
     switch (operation) {
       case X_CORD:
-        PixelDisplay.setX(value);
+        pixelDisplay.setX(value);
         break;
       case Y_CORD:
-        PixelDisplay.setY(value);
+        pixelDisplay.setY(value);
         break;
       case SET_PIXEL:
-        PixelDisplay.setPixel();
+        pixelDisplay.setPixel();
         break;
       case CLEAR_PIXEL:
-        PixelDisplay.clearPixel();
+        pixelDisplay.clearPixel();
         break;
       case SWITCH_PIXEL:
-        PixelDisplay.switchPixel();
+        pixelDisplay.switchPixel();
         break;
       case PUSH_P_BUFFER:
-        PixelDisplay.pushPixelBuffer();
+        pixelDisplay.pushPixelBuffer();
         break;
       case CLEAR_P_BUFFER:
-        PixelDisplay.clearPixelBuffer();
+        pixelDisplay.clearPixelBuffer();
         break;
       case CLEAR_P_SCREEN:
-        PixelDisplay.clearPixelScreen();
+        pixelDisplay.clearPixelScreen();
         break;
       case SET_ALL_BUFFER:
-        PixelDisplay.setAllBuffer();
+        pixelDisplay.setAllBuffer();
         break;
       case SET_ALL_SCREEN:
-        PixelDisplay.setAllScreen();
+        pixelDisplay.setAllScreen();
         break;
       case SET_CHAR_VALUE:
         textDisplay.setCharValue(value);
@@ -101,7 +103,7 @@ public final class ActRegisters {
         textDisplay.clearTextScreen();
         break;
       case SAVE_PIXEL_VALUE:
-        PixelDisplay.savePixelValue();
+        pixelDisplay.savePixelValue();
         break;
       default:
         throw new IllegalStateException("Configured read operation for write address: " + operation);
