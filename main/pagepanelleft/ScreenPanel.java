@@ -22,18 +22,17 @@ public class ScreenPanel extends JPanel {
   private static final int GRID_SIZE = PIXELS * PIXEL_SIZE; 
 
   private final TextDisplay textDisplay;
-  //private final TextDisplay pixelDisplay;
+  private final PixelDisplay pixelDisplay;
 
-  public ScreenPanel(TextDisplay textDisplay) { //public ScreenPanel(TextDisplay textDisplay, TextDisplay pixelDisplay) {
+  public ScreenPanel(TextDisplay textDisplay, PixelDisplay pixelDisplay) {
     this.textDisplay = textDisplay;
-    //this.pixelDisplay = pixelDisplay;
+    this.pixelDisplay = pixelDisplay;
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
 
     textDisplay.reset();
-    PixelDisplay.reset();
-    //pixelDisplay.reset();
+    pixelDisplay.reset();
   }
 
   
@@ -64,7 +63,7 @@ public class ScreenPanel extends JPanel {
         g2.setColor(Color.WHITE); 
         for (int y = 0; y < PIXELS; y++) { 
           for (int x = 0; x < PIXELS; x++) { 
-            if (PixelDisplay.getPixelDisplay()[y][x]) { 
+            if (pixelDisplay.getPixelDisplay()[y][x]) { 
               g2.fillRect(BORDER + x * PIXEL_SIZE, BORDER + (PIXELS - y - 1) * PIXEL_SIZE + TEXT_DISPLAY_HEIGHT, PIXEL_SIZE, PIXEL_SIZE ); 
             } 
           } 
