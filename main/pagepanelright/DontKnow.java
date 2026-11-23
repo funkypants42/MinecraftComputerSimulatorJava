@@ -31,7 +31,7 @@ public class DontKnow extends JPanel implements ActionListener{
   private static final int FILE_PANEL_HEIGHT = UIConstants.PAGE_PANEL_HEIGHT - UIConstants.MENU_PANEL_HEIGHT;
   private static final int FILE_PANEL_WIDTH = UIConstants.PAGE_PANEL_WIDTH;
 
-  public DontKnow(ScreenPanel screenPanel) {
+  public DontKnow(ScreenPanel screenPanel, PixelDisplay pixeDisplay) {
 
     // ========== Credit Button ==========
     crediButton = new FunkyButton("Credits");
@@ -76,7 +76,7 @@ public class DontKnow extends JPanel implements ActionListener{
     // ========== Animation Timer ==========
     String file = "assets\\frames7.bin";
     boolean[][][] frames = tryLoading(file);
-    boolean[][] pixelDisplay = PixelDisplay.getPixelDisplay();  //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    boolean[][] pixelDisplay = pixeDisplay.getPixelDisplay();
     currentFrame = 0;
     animationTimer = new Timer(33, e -> {
       if (frames.length == 0) return;

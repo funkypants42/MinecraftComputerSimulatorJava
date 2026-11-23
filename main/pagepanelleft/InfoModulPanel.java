@@ -24,9 +24,11 @@ public class InfoModulPanel extends JPanel{
   private final JLabel textDisplayCharPos;
   private final JLabel textDisplayCharValue;
   private final TextDisplay textDisplay;
+  private final PixelDisplay pixelDisplay;
   
-  public InfoModulPanel(TextDisplay textDisplay) {
+  public InfoModulPanel(TextDisplay textDisplay, PixelDisplay pixelDisplay) {
     this.textDisplay = textDisplay;
+    this.pixelDisplay = pixelDisplay;
 
     final int OFFSET_EDGE = 8;
     final int OFFSET_SPACE = 5;
@@ -144,7 +146,7 @@ public class InfoModulPanel extends JPanel{
     );
     
     // -- Update X and Y coords --
-    pixelDisplayXY.setText("\n X-value: " + PixelDisplay.getXValue() + "\n Y-value: "+ PixelDisplay.getYValue());
+    pixelDisplayXY.setText("\n X-value: " + pixelDisplay.getXValue() + "\n Y-value: "+ pixelDisplay.getYValue());
 
 
     // -- Update Top row --

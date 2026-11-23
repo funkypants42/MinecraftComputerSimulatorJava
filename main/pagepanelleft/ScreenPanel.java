@@ -9,6 +9,7 @@ import javax.swing.JPanel;
 import config.UIConstants;
 import main.cpu.modules.PixelDisplay;
 import main.cpu.modules.TextDisplay;
+import main.isa.TextCharacterSet;
 
 public class ScreenPanel extends JPanel {
 
@@ -24,9 +25,9 @@ public class ScreenPanel extends JPanel {
   private final TextDisplay textDisplay;
   private final PixelDisplay pixelDisplay;
 
-  public ScreenPanel(TextDisplay textDisplay, PixelDisplay pixelDisplay) {
-    this.textDisplay = textDisplay;
-    this.pixelDisplay = pixelDisplay;
+  public ScreenPanel(TextCharacterSet charecters) {
+    this.textDisplay = new TextDisplay(charecters);
+    this.pixelDisplay = new PixelDisplay();
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
@@ -73,4 +74,18 @@ public class ScreenPanel extends JPanel {
   public void update() {
     repaint();
   }
+
+  public void reset() {
+    textDisplay.reset();
+    pixelDisplay.reset();
+  }
+
+  public TextDisplay getTextDisplay() {
+    return textDisplay;
+  } 
+
+  public PixelDisplay getPixelDisplay() {
+    return pixelDisplay;
+  } 
+
 }

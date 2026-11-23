@@ -27,10 +27,10 @@ public class WindowFrame extends JFrame {
 
 
     // ========== Left Page Panel ==========
-    ScreenPanel screenPanel = new ScreenPanel();
-    final Runner runner = new Runner(addresses, characters, screenPanel.getTextDisplay());
+    ScreenPanel screenPanel = new ScreenPanel(characters);
+    final Runner runner = new Runner(addresses, characters, screenPanel.getTextDisplay(), screenPanel.getPixelDisplay());
     InfoPanel infoPanel = new InfoPanel(runner);
-    InfoModulPanel infoModulPanel = new InfoModulPanel(runner.getTextDisplay());
+    InfoModulPanel infoModulPanel = new InfoModulPanel(screenPanel.getTextDisplay(), screenPanel.getPixelDisplay());
     FunkyPagePanel leftP = new FunkyPagePanel(
       new String[] {
         "Screen",
@@ -56,7 +56,7 @@ public class WindowFrame extends JFrame {
     // ========== Right Page Panel ==========
     FilePanel filePanel = new FilePanel(runner, addresses, characters);
     ControllerPanel controllerPanel = new ControllerPanel(infoModulPanel);
-    DontKnow dontKnow = new DontKnow(screenPanel);
+    DontKnow dontKnow = new DontKnow(screenPanel, screenPanel.getPixelDisplay());
     FunkyPagePanel rightP = new FunkyPagePanel(
       new String[] {
         "File",

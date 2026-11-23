@@ -52,7 +52,8 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
       Runner runner,
       InfoPanel infoPanel,
       InfoModulPanel infoModulPanel,
-      ScreenPanel screenPanel) {
+      ScreenPanel screenPanel
+    ) {
     
     this.runner = runner;
     this.infoPanel = infoPanel;
@@ -137,9 +138,8 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
       FilePanel.scrollPane.setRunningLine(-1);
       runner.reset();
       infoPanel.update();
-      PixelDisplay.reset();
-      runner.getTextDisplay().reset();
       infoModulPanel.update();
+      screenPanel.reset();
       screenPanel.update();
     }
   }
@@ -161,8 +161,7 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
       SwingUtilities.invokeLater(() -> {
         if (stop == 1) {
           runner.reset();
-          PixelDisplay.reset();
-          runner.getTextDisplay().reset();
+          screenPanel.reset();
           infoModulPanel.update();
           new FunkyError("Invalid mashine code instruction was found\nThe program has been reset");
         } else {
