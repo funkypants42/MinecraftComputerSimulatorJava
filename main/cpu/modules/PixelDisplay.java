@@ -4,48 +4,48 @@ public class PixelDisplay {
  
   private static final int PIXELS = 128;
 
-  private static int x_cord = 0;
-  private static int y_cord = 0;
-  private static int savedValue = 0;
+  private int x_cord = 0;
+  private int y_cord = 0;
+  private int savedValue = 0;
 
-  private static boolean[][] pixelDisplay = new boolean[128][128];
-  private static boolean[][] pixelDisplayBuffer = new boolean[128][128];
+  private boolean[][] pixelDisplay = new boolean[128][128];
+  private boolean[][] pixelDisplayBuffer = new boolean[128][128];
 
-  public static boolean[][] getPixelDisplay() {
+  public boolean[][] getPixelDisplay() {
     return pixelDisplay;
   }
 
-  public static void reset() {
+  public void reset() {
       setX(0);
       setY(0);
       clearPixelScreen();
   }
 
-  public static int getValueAtPixel() {
+  public int getValueAtPixel() {
     return savedValue;
   }
 
-  public static void setX(int value) {
+  public void setX(int value) {
     x_cord = value % 128;
   }
   
-  public static void setY(int value) {
+  public void setY(int value) {
     y_cord = value % 128;
   }
   
-  public static void setPixel() {
+  public void setPixel() {
     pixelDisplayBuffer[y_cord][x_cord] = true;
   }
   
-  public static void clearPixel() {
+  public void clearPixel() {
     pixelDisplayBuffer[y_cord][x_cord] = false;
   }
   
-  public static void switchPixel() {
+  public void switchPixel() {
     pixelDisplayBuffer[y_cord][x_cord] = !pixelDisplayBuffer[y_cord][x_cord];
   }
   
-  public static void pushPixelBuffer() {
+  public void pushPixelBuffer() {
     for (int y = 0; y < PIXELS; y++) {
       for (int x = 0; x < PIXELS; x++) {
         pixelDisplay[y][x] =pixelDisplayBuffer[y][x];
@@ -53,7 +53,7 @@ public class PixelDisplay {
     }
   }
 
-  public static void clearPixelBuffer() {
+  public void clearPixelBuffer() {
     for (int y = 0; y < PIXELS; y++) {
       for (int x = 0; x < PIXELS; x++) {
         pixelDisplayBuffer[y][x] = false;
@@ -61,12 +61,12 @@ public class PixelDisplay {
     }
   }
 
-  public static void clearPixelScreen() {
+  public void clearPixelScreen() {
     clearPixelBuffer();
     pushPixelBuffer();
   }
 
-  public static void setAllBuffer() {
+  public void setAllBuffer() {
     for (int y = 0; y < PIXELS; y++) {
       for (int x = 0; x < PIXELS; x++) {
         pixelDisplayBuffer[y][x] = true;
@@ -74,20 +74,20 @@ public class PixelDisplay {
     }
   }
   
-  public static void setAllScreen() {
+  public void setAllScreen() {
     setAllBuffer();
     pushPixelBuffer();
   }
 
-  public static void savePixelValue() {
+  public void savePixelValue() {
     savedValue = pixelDisplay[y_cord][x_cord] ? 255: 0;
   }
 
-  public static int getXValue() {
+  public int getXValue() {
     return x_cord;
   }
 
-  public static int getYValue() {
+  public int getYValue() {
     return y_cord;
   }
 }

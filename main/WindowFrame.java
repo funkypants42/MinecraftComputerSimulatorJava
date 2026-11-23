@@ -22,14 +22,13 @@ public class WindowFrame extends JFrame {
   
   public WindowFrame(ActAddressTable addresses, TextCharacterSet characters) {
 
-    final Runner runner = new Runner(addresses, characters);
-
     //final TextDisplay textDisplay = new TextDisplay();
     //final PixelDisplay pixelDisplay = new PixelDisplay();
 
 
     // ========== Left Page Panel ==========
-    ScreenPanel screenPanel = new ScreenPanel(runner.getTextDisplay());
+    ScreenPanel screenPanel = new ScreenPanel();
+    final Runner runner = new Runner(addresses, characters, screenPanel.getTextDisplay());
     InfoPanel infoPanel = new InfoPanel(runner);
     InfoModulPanel infoModulPanel = new InfoModulPanel(runner.getTextDisplay());
     FunkyPagePanel leftP = new FunkyPagePanel(
