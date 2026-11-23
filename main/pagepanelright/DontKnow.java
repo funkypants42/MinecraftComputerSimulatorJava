@@ -70,7 +70,7 @@ public class DontKnow extends JPanel implements ActionListener{
       crediText.setVisible(false);
       ((Timer) e.getSource()).stop();
     });
-  
+
 
 
     // ========== Animation Timer ==========

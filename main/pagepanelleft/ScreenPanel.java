@@ -80,11 +80,11 @@ public class ScreenPanel extends JPanel {
     pixelDisplay.reset();
   }
 
-  public TextDisplay getTextDisplay() {
+  public TextDisplay getTextDisplayObject() {
     return textDisplay;
   } 
 
-  public PixelDisplay getPixelDisplay() {
+  public PixelDisplay getPixelDisplayObject() {
     return pixelDisplay;
   } 
 

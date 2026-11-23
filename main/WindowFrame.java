@@ -7,8 +7,6 @@ import config.UIConstants;
 import funkycomponents.FunkyHeader;
 import funkycomponents.FunkyPagePanel;
 import main.cpu.Runner;
-import main.cpu.modules.TextDisplay;
-import main.cpu.modules.PixelDisplay;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;
 import main.pagepanelleft.InfoModulPanel;
@@ -28,9 +26,9 @@ public class WindowFrame extends JFrame {
 
     // ========== Left Page Panel ==========
     ScreenPanel screenPanel = new ScreenPanel(characters);
-    final Runner runner = new Runner(addresses, characters, screenPanel.getTextDisplay(), screenPanel.getPixelDisplay());
+    final Runner runner = new Runner(addresses, characters, screenPanel.getTextDisplayObject(), screenPanel.getPixelDisplayObject());
     InfoPanel infoPanel = new InfoPanel(runner);
-    InfoModulPanel infoModulPanel = new InfoModulPanel(screenPanel.getTextDisplay(), screenPanel.getPixelDisplay());
+    InfoModulPanel infoModulPanel = new InfoModulPanel(screenPanel.getTextDisplayObject(), screenPanel.getPixelDisplayObject());
     FunkyPagePanel leftP = new FunkyPagePanel(
       new String[] {
         "Screen",
@@ -56,7 +54,7 @@ public class WindowFrame extends JFrame {
     // ========== Right Page Panel ==========
     FilePanel filePanel = new FilePanel(runner, addresses, characters);
     ControllerPanel controllerPanel = new ControllerPanel(infoModulPanel);
-    DontKnow dontKnow = new DontKnow(screenPanel, screenPanel.getPixelDisplay());
+    DontKnow dontKnow = new DontKnow(screenPanel, screenPanel.getPixelDisplayObject());
     FunkyPagePanel rightP = new FunkyPagePanel(
       new String[] {
         "File",

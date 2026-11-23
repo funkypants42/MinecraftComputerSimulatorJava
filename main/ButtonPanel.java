@@ -20,7 +20,6 @@ import funkycomponents.FunkyButton;
 import funkycomponents.FunkyClock;
 import funkycomponents.FunkyError;
 import main.cpu.Runner;
-import main.cpu.modules.PixelDisplay;
 import main.pagepanelleft.InfoModulPanel;
 import main.pagepanelleft.InfoPanel;
 import main.pagepanelleft.ScreenPanel;
