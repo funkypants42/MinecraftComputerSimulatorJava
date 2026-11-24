@@ -7,12 +7,13 @@ import java.util.Stack;
 import main.cpu.modules.PixelDisplay;
 import main.cpu.modules.TextDisplay;
 import main.isa.ActAddressTable;
+import main.isa.ComputerSpec;
 import main.isa.TextCharacterSet;
 
 public class Runner {
 
-  private final int[] registers = new int[16];
-  private final int[] memory = new int[256];
+  private final int[] registers = new int[ComputerSpec.REGISTER_COUNT];
+  private final int[] memory = new int[ComputerSpec.MEMORY_SIZE];
 
   private int pc = 0;
 
@@ -27,11 +28,9 @@ public class Runner {
   private int stop = 0;
 
   private int[][] parts;
-  private final ActAddressTable actAddressTable;
   private final ActRegisters actRegisters;
 
   public Runner(ActAddressTable addressTable, TextCharacterSet characterSet, TextDisplay textDisplay, PixelDisplay pixelDisplay) {
-    this.actAddressTable = addressTable;
     this.actRegisters = new ActRegisters(addressTable, textDisplay, pixelDisplay);
   }
 
@@ -39,11 +38,11 @@ public class Runner {
   public void step() {
 
     // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1    the stack will still keep growing (not good)
-    if (stack.size() > 16 && !overFlowHappend) {
+    if (stack.size() > ComputerSpec.STACK_COUNT && !overFlowHappend) {
       overFlowHappend = true;
     }
 
-    if (pc > 1023) pc = 0;
+    if (pc >= ComputerSpec.PC_COUNT) pc = 0;
     
     int[] instruction = parts[pc];
     int block1 = instruction[2];
@@ -100,12 +99,12 @@ public class Runner {
         address = ((block2 & 0x7) << 4) | block3;
         // Write
         if ((block2 & 0x8) != 0) {
-            actRegisters.write(address, getValueOfReg(block1));
+          actRegisters.write(address, getValueOfReg(block1));
         }
         // Read
         else {
-            value = actRegisters.read(address);
-            registers[block1] = value;
+          value = actRegisters.read(address);
+          registers[block1] = value;
         }
         break;
       case 7:
@@ -120,7 +119,7 @@ public class Runner {
         // BRH
         int condition = block1 >>> 2;
         if ((condition == 0 && zFlag) || (condition == 1 && !zFlag) || (condition == 2 && cFlag) || (condition == 3 && !cFlag)) {
-            pc = ((block1 & 0x3) << 8) | (block2 << 4) | block3;
+          pc = ((block1 & 0x3) << 8) | (block2 << 4) | block3;
         }
         break;
       case 10:
@@ -226,11 +225,6 @@ public class Runner {
   public Stack<Integer> getStack() {
     return stack;
   }
-  
-  public ActAddressTable getActAddressTable() {
-    return actAddressTable;
-  }
-
 
   // === Seters ===
   public void setCode(String code) {
