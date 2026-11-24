@@ -102,21 +102,15 @@ public class FileSaveDialog extends JDialog {
     // ===== Browse button =====
     FunkyButton browseButton = new FunkyButton("Browse");
     browseButton.setBounds(300, 145, BUTTON_WIDTH, BUTTON_HEIGHT);
-
     browseButton.addActionListener(e -> {
-
       JFileChooser chooser = new JFileChooser(saveFolder);
       chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
       chooser.setDialogTitle("Choose Save Folder");
-
-      int result = chooser.showOpenDialog(this);
-
-      if (result == JFileChooser.APPROVE_OPTION) {
+      if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
         saveFolder = chooser.getSelectedFile();
         folderLabel.setText(shortenPath(saveFolder.getAbsolutePath()));
       }
     });
-
     this.add(browseButton);
 
     // ===== Save button =====
@@ -126,11 +120,11 @@ public class FileSaveDialog extends JDialog {
 
       String filename = nameField.getText().trim();
       if (filename.isEmpty()) {
-        new FunkyError("Please enter a file name.");
+        new FunkyError(" File saving error:\n- Please enter a file name.");
         return;
       }
       if (!isValidFileName(filename)) {
-        new FunkyError("Invalid file name.");
+        new FunkyError(" File saving error:\n- Invalid file name.");
         return;
       }
 
@@ -142,30 +136,26 @@ public class FileSaveDialog extends JDialog {
       File outputFile = getOutputFile(filename, fileType);
 
       if (outputFile == null) {
-        new FunkyError("Invalid file type.");
+        new FunkyError(" File saving error:\n- Invalid file type.");
         return;
       }
       if (outputFile.exists()) {
-        new FunkyError("A file with that name already exists.");
+        new FunkyError(" File saving error:\n- A file with that name already exists.");
+        return;
+      }
+      if (as.getErrorHappend()) {
+        new FunkyError(" File saving error:\n- Code must be error free.");
         return;
       }
 
       switch (fileType) {
         case "Schematic":
-          if (as.getErrorHappend()) {
-            new FunkyError("Code must be error free.");
-            return;
-          }
           new FunkyError("Schematic export not finished yet.");
           return;
         case "Text File (MineFunk)":
           writeFile(outputFile, ComputerMain.textInTextArea);
           break;
         case "Text File (Machine Code)":
-          if (as.getErrorHappend()) {
-            new FunkyError("Code must be error free.");
-            return;
-          }
           writeFile(outputFile, ComputerMain.machineCode);
           break;
       }
@@ -180,46 +170,31 @@ public class FileSaveDialog extends JDialog {
     this.add(cancelButton);
   }
 
-  // ======================================================
-  // CREATE OUTPUT FILE
-  // ======================================================
   private File getOutputFile(String name, String type) {
-
     switch (type) {
       case "Text File (MineFunk)":
         return new File(saveFolder, name + ".minefunk");
-
       case "Text File (Machine Code)":
         return new File(saveFolder, name + ".txt");
-
       case "Schematic":
         return new File(saveFolder, name + ".schematic");
     }
     return null;
   }
 
-  // ======================================================
-  // WRITE FILE
-  // ======================================================
   private void writeFile(File file, String content) {
     try (FileWriter writer = new FileWriter(file)) {
       writer.write(content);
     }
     catch (IOException error) {
-      new FunkyError("Could not write file.");
+      new FunkyError(" File saving error:\n- Could not write file");
     }
   }
 
-  // ======================================================
-  // FILE NAME CHECK
-  // ======================================================
   private boolean isValidFileName(String name) {
     return !name.matches(".*[\\\\/:*?\"<>|].*");
   }
 
-  // ======================================================
-  // SHORT PATH
-  // ======================================================
   private String shortenPath(String path) {
     if (path.length() <= 32) return path;
     return "..." + path.substring(path.length() - 29);
