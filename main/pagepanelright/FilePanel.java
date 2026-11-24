@@ -3,6 +3,7 @@ package main.pagepanelright;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -12,8 +13,8 @@ import funkycomponents.FunkyButton;
 import funkycomponents.FunkyError;
 import funkycomponents.FunkyTextEditor;
 import main.ComputerMain;
-import main.FileSaveDialog;
 import main.FileOpenDialog;
+import main.FileSaveDialog;
 import main.assembler.Assembler;
 import main.cpu.Runner;
 import main.isa.ActAddressTable;
@@ -21,37 +22,37 @@ import main.isa.TextCharacterSet;
 import util.LayoutUtil;
 
 public class FilePanel extends JPanel implements ActionListener {
+
+  private static final int BUTTON_AREA_HEIGHT = 70;
+  private static final int BUTTON_HEIGHT = 40;
+  private static final int BUTTON_PADDING = 10;
+  private static final int FILE_PANEL_HEIGHT = UIConstants.PAGE_PANEL_HEIGHT - UIConstants.MENU_PANEL_HEIGHT;
+  private static final int CODE_AREA_WIDTH = UIConstants.PAGE_PANEL_WIDTH;
+  private static final int CODE_AREA_HEIGHT = FILE_PANEL_HEIGHT - BUTTON_AREA_HEIGHT;
   
   private ArrayList<FunkyButton> buttons = new ArrayList<>();
-  public static FunkyTextEditor scrollPane;
+  public static FunkyTextEditor scrollPane = new FunkyTextEditor();
 
   private final Runner runner;
   private final ActAddressTable actAddressTable;
   private final TextCharacterSet characterSet;
 
   public FilePanel(Runner runner, ActAddressTable actAddressTable, TextCharacterSet characterSet) {
-
     this.runner = runner;
     this.actAddressTable = actAddressTable;
     this.characterSet = characterSet;
-
-    final int BUTTON_AREA_HEIGHT = 70;
-    final int BUTTON_HEIGHT = 40;
-    final int BUTTON_PADDING = 10;
-
-    final int FILE_PANEL_HEIGHT = UIConstants.PAGE_PANEL_HEIGHT - UIConstants.MENU_PANEL_HEIGHT;
-
-    final int CODE_AREA_WIDTH = UIConstants.PAGE_PANEL_WIDTH;
-    final int CODE_AREA_HEIGHT = FILE_PANEL_HEIGHT - BUTTON_AREA_HEIGHT;
-
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
     this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
     
     // ===== Text Editor Area =====
-      scrollPane = new FunkyTextEditor();
-      scrollPane.setBounds(0, 0, CODE_AREA_WIDTH, CODE_AREA_HEIGHT);
+      scrollPane.setBounds(
+        0,
+        0,
+        CODE_AREA_WIDTH,
+        CODE_AREA_HEIGHT
+      );
       this.add(scrollPane);
 
 
@@ -72,7 +73,7 @@ public class FilePanel extends JPanel implements ActionListener {
     if (e.getSource() == buttons.get(0)) {
       FileOpenDialog openDialog = new FileOpenDialog((JFrame) SwingUtilities.getWindowAncestor(this));
       openDialog.setVisible(true);
-    } 
+    }
     else if (e.getSource() == buttons.get(1)) {
       FileSaveDialog saveDialog = new FileSaveDialog(
         (JFrame) SwingUtilities.getWindowAncestor(this),
@@ -87,11 +88,8 @@ public class FilePanel extends JPanel implements ActionListener {
         actAddressTable,
         characterSet
       );
-      if (as.getErrorHappend()) {
-        new FunkyError((String) as.getErrorList());
-      }
+      if (as.getErrorHappend()) new FunkyError((String) as.getErrorList());
       else {
-        // Save the compiled code
         ComputerMain.machineCode = String.join("\n", as.getMachineCode());
         runner.setCode(ComputerMain.machineCode);
       }

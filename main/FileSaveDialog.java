@@ -30,29 +30,20 @@ public class FileSaveDialog extends JDialog {
     "Text File (Machine Code)"
   };
 
-  private final int PADDING_WIDTH = 10;
-  private final int PADDING_HEIGHT = 40;
-  private final int TEXT_WIDTH = 140;
-  private final int BOX_WIDTH = 260;
-  private final int BUTTON_WIDTH = 110;
-  private final int BUTTON_HEIGHT = 28;
-
-  private final int SAVE_WINDOW_WIDTH = 430;
-  private final int SAVE_WINDOW_HEIGHT = 240;
+  private static final int PADDING_WIDTH = 10;
+  private static final int PADDING_HEIGHT = 40;
+  private static final int TEXT_WIDTH = 140;
+  private static final int BOX_WIDTH = 260;
+  private static final int BUTTON_WIDTH = 110;
+  private static final int BUTTON_HEIGHT = 28;
+  private static final int SAVE_WINDOW_WIDTH = 430;
+  private static final int SAVE_WINDOW_HEIGHT = 240;
 
   private File saveFolder = new File(System.getProperty("user.dir"));
 
-  private final ActAddressTable actAddressTable;
-  private final TextCharacterSet characterSet;
-
-  public FileSaveDialog(
-      JFrame parent,
-      ActAddressTable actAddressTable,
-      TextCharacterSet characterSet) {
+  public FileSaveDialog(JFrame parent, ActAddressTable actAddressTable, TextCharacterSet characterSet) {
 
     super(parent, "Save File", true);
-    this.actAddressTable = actAddressTable;
-    this.characterSet = characterSet;
     this.setUndecorated(true);
     this.setSize(SAVE_WINDOW_WIDTH, SAVE_WINDOW_HEIGHT);
     this.setLayout(null);
@@ -62,44 +53,44 @@ public class FileSaveDialog extends JDialog {
 
 
     // ===== Header =====
-      this.add(new FunkyHeader(this, SAVE_WINDOW_WIDTH, "Save file"));
+    this.add(new FunkyHeader(this, SAVE_WINDOW_WIDTH, "Save file"));
 
     // ===== Save as type label =====
-      JLabel typeLabel = new JLabel("Save as type:");
-      typeLabel.setBounds(PADDING_WIDTH, PADDING_HEIGHT, TEXT_WIDTH, 20);
-      typeLabel.setForeground(Color.WHITE);
-      typeLabel.setFont(UIConstants.PLAIN_12);
-      this.add(typeLabel);
+    JLabel typeLabel = new JLabel("Save as type:");
+    typeLabel.setBounds(PADDING_WIDTH, PADDING_HEIGHT, TEXT_WIDTH, 20);
+    typeLabel.setForeground(Color.WHITE);
+    typeLabel.setFont(UIConstants.PLAIN_12);
+    this.add(typeLabel);
 
     // ===== Dropbox to choose file type =====
-      FunkyDropBox<String> fileTypeChooser = new FunkyDropBox<>(FILE_TYPES);
-      fileTypeChooser.setBounds(150, PADDING_HEIGHT - 2, BOX_WIDTH, 25);
-      fileTypeChooser.setFont(UIConstants.PLAIN_12);
-      this.add(fileTypeChooser);
+    FunkyDropBox<String> fileTypeChooser = new FunkyDropBox<>(FILE_TYPES);
+    fileTypeChooser.setBounds(150, PADDING_HEIGHT - 2, BOX_WIDTH, 25);
+    fileTypeChooser.setFont(UIConstants.PLAIN_12);
+    this.add(fileTypeChooser);
 
     // ===== File name label =====
-      JLabel nameLabel = new JLabel("File name:");
-      nameLabel.setBounds(PADDING_WIDTH, 80, TEXT_WIDTH, 20);
-      nameLabel.setForeground(Color.WHITE);
-      nameLabel.setFont(UIConstants.PLAIN_12);
-      this.add(nameLabel);
+    JLabel nameLabel = new JLabel("File name:");
+    nameLabel.setBounds(PADDING_WIDTH, 80, TEXT_WIDTH, 20);
+    nameLabel.setForeground(Color.WHITE);
+    nameLabel.setFont(UIConstants.PLAIN_12);
+    this.add(nameLabel);
 
     // ===== Text field to choose name of file =====
-      JTextField nameField = new JTextField();
-      nameField.setBounds(150, 78, BOX_WIDTH, 24);
-      nameField.setForeground(Color.WHITE);
-      nameField.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
-      nameField.setBorder(UIConstants.BUTTON_BORDER);
-      nameField.setFont(UIConstants.PLAIN_12);
-      nameField.setCaretColor(Color.WHITE);
-      this.add(nameField);
+    JTextField nameField = new JTextField();
+    nameField.setBounds(150, 78, BOX_WIDTH, 24);
+    nameField.setForeground(Color.WHITE);
+    nameField.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+    nameField.setBorder(UIConstants.BUTTON_BORDER);
+    nameField.setFont(UIConstants.PLAIN_12);
+    nameField.setCaretColor(Color.WHITE);
+    this.add(nameField);
 
     // ===== Folder =====
-      JLabel folderTitle = new JLabel("Folder:");
-      folderTitle.setBounds(PADDING_WIDTH, 118, TEXT_WIDTH, 20);
-      folderTitle.setForeground(Color.WHITE);
-      folderTitle.setFont(UIConstants.PLAIN_12);
-      this.add(folderTitle);
+    JLabel folderTitle = new JLabel("Folder:");
+    folderTitle.setBounds(PADDING_WIDTH, 118, TEXT_WIDTH, 20);
+    folderTitle.setForeground(Color.WHITE);
+    folderTitle.setFont(UIConstants.PLAIN_12);
+    this.add(folderTitle);
 
     // ===== =====
     JLabel folderLabel = new JLabel(shortenPath(saveFolder.getAbsolutePath()));
@@ -154,48 +145,39 @@ public class FileSaveDialog extends JDialog {
         new FunkyError("Invalid file type.");
         return;
       }
-
       if (outputFile.exists()) {
         new FunkyError("A file with that name already exists.");
         return;
       }
 
       switch (fileType) {
-
         case "Schematic":
-
           if (as.getErrorHappend()) {
             new FunkyError("Code must be error free.");
             return;
           }
-
           new FunkyError("Schematic export not finished yet.");
           return;
-
         case "Text File (MineFunk)":
           writeFile(outputFile, ComputerMain.textInTextArea);
           break;
-
         case "Text File (Machine Code)":
-
           if (as.getErrorHappend()) {
             new FunkyError("Code must be error free.");
             return;
           }
-
           writeFile(outputFile, ComputerMain.machineCode);
           break;
       }
-
       this.dispose();
     });
     this.add(saveButton);
 
     // ===== Cancel button =====
-      FunkyButton cancelButton = new FunkyButton("Cancel");
-      cancelButton.setBounds(230, 180, BUTTON_WIDTH, BUTTON_HEIGHT);
-      cancelButton.addActionListener(e -> this.dispose());
-      this.add(cancelButton);
+    FunkyButton cancelButton = new FunkyButton("Cancel");
+    cancelButton.setBounds(230, 180, BUTTON_WIDTH, BUTTON_HEIGHT);
+    cancelButton.addActionListener(e -> this.dispose());
+    this.add(cancelButton);
   }
 
   // ======================================================
@@ -204,7 +186,6 @@ public class FileSaveDialog extends JDialog {
   private File getOutputFile(String name, String type) {
 
     switch (type) {
-
       case "Text File (MineFunk)":
         return new File(saveFolder, name + ".minefunk");
 
@@ -214,7 +195,6 @@ public class FileSaveDialog extends JDialog {
       case "Schematic":
         return new File(saveFolder, name + ".schematic");
     }
-
     return null;
   }
 
@@ -222,7 +202,6 @@ public class FileSaveDialog extends JDialog {
   // WRITE FILE
   // ======================================================
   private void writeFile(File file, String content) {
-
     try (FileWriter writer = new FileWriter(file)) {
       writer.write(content);
     }
@@ -242,9 +221,7 @@ public class FileSaveDialog extends JDialog {
   // SHORT PATH
   // ======================================================
   private String shortenPath(String path) {
-
     if (path.length() <= 32) return path;
-
     return "..." + path.substring(path.length() - 29);
   }
 }
