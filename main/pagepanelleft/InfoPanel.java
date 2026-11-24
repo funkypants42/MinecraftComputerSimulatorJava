@@ -2,7 +2,6 @@ package main.pagepanelleft;
 
 import java.awt.Color;
 import java.awt.Cursor;
-import java.util.ArrayList;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -12,6 +11,7 @@ import javax.swing.SwingConstants;
 import config.UIConstants;
 import main.ComputerMain;
 import main.cpu.Runner;
+import main.isa.ComputerSpec;
 
 public class InfoPanel extends JPanel{
 
@@ -50,10 +50,6 @@ public class InfoPanel extends JPanel{
   public InfoPanel(Runner runner) {
 
     this.runner = runner;
-
-    this.setLayout(null);
-    this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
 
     // --- Text area for registers ---
       registers.setForeground(Color.WHITE);
@@ -103,6 +99,7 @@ public class InfoPanel extends JPanel{
     // --- Label for the program counter ---
       labelPC.setForeground(Color.WHITE);
       labelPC.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      labelPC.setOpaque(true);
       labelPC.setBorder(UIConstants.BUTTON_BORDER);
       labelPC.setFont(UIConstants.PLAIN_12);
       labelPC.setBounds(
@@ -116,6 +113,7 @@ public class InfoPanel extends JPanel{
     // --- Label for the C flag ---
       labelCFlag.setForeground(Color.WHITE);
       labelCFlag.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      labelCFlag.setOpaque(true);
       labelCFlag.setBorder(UIConstants.BUTTON_BORDER);
       labelCFlag.setFont(UIConstants.PLAIN_10);
       labelCFlag.setBounds(
@@ -129,6 +127,7 @@ public class InfoPanel extends JPanel{
       // --- Label for the Z flag ---
       labelZFlag.setForeground(Color.WHITE);
       labelZFlag.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      labelZFlag.setOpaque(true);
       labelZFlag.setBorder(UIConstants.BUTTON_BORDER);
       labelZFlag.setFont(UIConstants.PLAIN_10);
       labelZFlag.setBounds(
@@ -142,6 +141,7 @@ public class InfoPanel extends JPanel{
     // --- Label for the clock speed ---
       clockSpeed.setForeground(Color.WHITE);
       clockSpeed.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      clockSpeed.setOpaque(true);
       clockSpeed.setBorder(UIConstants.BUTTON_BORDER);
       clockSpeed.setFont(UIConstants.PLAIN_10);
       clockSpeed.setBounds(
@@ -155,6 +155,7 @@ public class InfoPanel extends JPanel{
     // --- Label for if overflow happend on call stack ---
       overFlowHappend.setForeground(Color.WHITE);
       overFlowHappend.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      overFlowHappend.setOpaque(true);
       overFlowHappend.setBorder(UIConstants.BUTTON_BORDER);
       overFlowHappend.setFont(UIConstants.PLAIN_10);
       overFlowHappend.setBounds(
@@ -168,6 +169,7 @@ public class InfoPanel extends JPanel{
     // --- Label for if underflow happend on call stack r---
       underFlowHappend.setForeground(Color.WHITE);
       underFlowHappend.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      underFlowHappend.setOpaque(true);
       underFlowHappend.setBorder(UIConstants.BUTTON_BORDER);
       underFlowHappend.setFont(UIConstants.PLAIN_10);
       underFlowHappend.setBounds(
@@ -177,8 +179,13 @@ public class InfoPanel extends JPanel{
         LABEL_HEIGHT
       );
       this.add(underFlowHappend);
+    
     update();
-}
+
+    this.setLayout(null);
+    this.setBorder(UIConstants.MAIN_BORDER);
+    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+  }
 
   private String intoHex(int value) {
     return String.format("%02X", value);
@@ -186,42 +193,54 @@ public class InfoPanel extends JPanel{
 
   public void update() {
   
-    ArrayList<String> tempString = new ArrayList<>();
-    
     // -- Update Registers --
-      String space = " ";
-      for (int i = 0; i < 16; i++) {
-        if (i % 2 == 0) tempString.add("\n  ");
-        if (i > 9) space = "";
-        tempString.add("r" + i + ": " + space + intoHex(runner.getRegister("r" + i)) + "  ");
-      }
-      registers.setText(tempString.toString().replace(",", "").replace("[", "").replace("]", ""));
+    StringBuilder registerText = new StringBuilder();
+
+    for (int i = 0; i < ComputerSpec.REGISTER_COUNT; i++) {
+      if (i % 2 == 0) registerText.append("\n  ");
+      String spacing = i < 10 ? " " : "";
+      registerText
+        .append("r")
+        .append(i)
+        .append(": ")
+        .append(spacing)
+        .append(intoHex(runner.getRegister("r" + i)))
+        .append("  ");
+    }
+    registers.setText(registerText.toString());
 
     // -- Update Memory --
-      tempString.clear();
-      for (int i = 0; i < 256; i++) {
-        if (i % 8 == 0) tempString.add("\n  ");
-        tempString.add(intoHex(i) + ": " + intoHex(runner.getMemory(i)) + "  ");
-      }
-      memory.setText(tempString.toString().replace(",", "").replace("[", "").replace("]", ""));
+    StringBuilder memoryText = new StringBuilder();
+    for (int i = 0; i < ComputerSpec.MEMORY_SIZE; i++) {
+      if (i % 8 == 0) memoryText.append("\n  ");
+      memoryText
+        .append(intoHex(i))
+        .append(": ")
+        .append(intoHex(runner.getMemory(i)))
+        .append("  ");
+    }
+    memory.setText(memoryText.toString());
 
     // -- Update PC --
-      if (runner.getPC() <= ComputerMain.machineCode.length()) labelPC.setText("PC: " + runner.getPC());
-      else labelPC.setText("PC: " + (runner.getPC() - ComputerMain.machineCode.length() - 1));
+    if (runner.getPC() <= ComputerMain.machineCode.length()){
+      //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+      System.out.println(ComputerMain.machineCode.length());
+     labelPC.setText("PC: " + runner.getPC());
+  }
+    else labelPC.setText("PC: " + (runner.getPC() - ComputerMain.machineCode.length() - 1));
 
     // -- Update Flags --
-      labelCFlag.setText("C-Flag: " + runner.getFlagC());
-      labelZFlag.setText("Z-Flag: " + runner.getFlagZ());
+    labelCFlag.setText("C-Flag: " + runner.getFlagC());
+    labelZFlag.setText("Z-Flag: " + runner.getFlagZ());
 
     // -- Update Stack --'
-      stack.setText("\n Stack: " + runner.getStack().toString());
+    stack.setText("\n Stack: " + runner.getStack().toString());
 
     // -- Update ClockSpeed --
       //clockSpeed.setText("Delay: " + ButtonPanel.clockTimer.getDelay() / 1000.0 + " seconds");
 
     // -- Update Over/Under-Flow --
-      overFlowHappend.setText("Overflow happend: " + runner.getOverFlow());
-      underFlowHappend.setText("Underflow happend: " + runner.getUnderFlow());
+    overFlowHappend.setText("Overflow happend: " + runner.getOverFlow());
+    underFlowHappend.setText("Underflow happend: " + runner.getUnderFlow());
   }
-
 }
