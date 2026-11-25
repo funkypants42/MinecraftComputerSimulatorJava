@@ -98,7 +98,7 @@ public class FunkyTextEditor extends JScrollPane {
     this.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
       @Override
       protected void configureScrollBarColors() {
-        thumbColor = new Color(80, 80, 160);
+        thumbColor = UIConstants.LIGHTER_LIGHTER_MAIN_COLOR;
         trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
       }
 
@@ -124,7 +124,7 @@ public class FunkyTextEditor extends JScrollPane {
 
       @Override
       protected void configureScrollBarColors() {
-        thumbColor = new Color(80, 80, 160);
+        thumbColor = UIConstants.LIGHTER_LIGHTER_MAIN_COLOR;
         trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
       }
 

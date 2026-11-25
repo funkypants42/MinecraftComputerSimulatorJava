@@ -1,10 +1,12 @@
 package funkycomponents;
 
 
-import java.awt.Color;
 import java.awt.Dimension;
 
-import javax.swing.*;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 
 import config.UIConstants;
@@ -34,7 +36,7 @@ public class FunkyScrollPane extends JScrollPane {
       
         @Override
         protected void configureScrollBarColors() {
-          thumbColor = new Color(80, 80, 160);
+          thumbColor = UIConstants.LIGHTER_LIGHTER_MAIN_COLOR;
           trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
         }
 
@@ -60,7 +62,7 @@ public class FunkyScrollPane extends JScrollPane {
 
         @Override
         protected void configureScrollBarColors() {
-          thumbColor = new Color(80, 80, 160);
+          thumbColor = UIConstants.LIGHTER_LIGHTER_MAIN_COLOR;
           trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
         }
 

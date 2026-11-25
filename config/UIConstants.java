@@ -11,11 +11,20 @@ public final class UIConstants {
     // --- Main Colors ---
       public static final Color MAIN_COLOR = new Color(36, 29, 99);
       public static final Color LIGHTER_MAIN_COLOR = new Color(46, 39, 109);
+      public static final Color LIGHTER_LIGHTER_MAIN_COLOR = new Color(80, 80, 160);
       public static final Color DARKER_LIGHTER_MAIN_COLOR = new Color(40, 33, 103);
     
     // --- Button Colors ---
       public static final Color BUTTON_COLOR = new Color(50, 50, 110);
       public static final Color BUTTON_HIGHLIGHT_COLOR = new Color(70, 70, 130);
+
+    // --- Header ---
+      public static final int HEADER_HEIGHT = 30;
+      public static final Color HEADER_COLOR = new Color(28, 22, 80);
+      public static final Color HEADER_CLOSE_COLOR = new Color(180, 50, 50);
+
+    // --- List Colors ---
+      public static final Color LIST_HIGHLIGHT_COLOR = new Color(0, 120, 215);
 
     // --- Borders ---
       public static final Color BORDER_COLOR = new Color(18, 12, 70);
@@ -46,11 +55,6 @@ public final class UIConstants {
     // --- Offsets ---
       public static final int OFFSET_EDGE = 10;
       public static final int OFFSET_SPACE = 15;
-
-    // --- Header ---
-      public static final int HEADER_HEIGHT = 30;
-      public static final Color HEADER_COLOR = new Color(28, 22, 80);
-      public static final Color HEADER_CLOSE_COLOR = new Color(180, 50, 50);
 
     // --- Screen ---
       public static final int PIXELS = 128;

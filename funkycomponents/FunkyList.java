@@ -15,7 +15,7 @@ public class FunkyList<E> extends JList<E>{
     this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
     this.setFont(UIConstants.PLAIN_12);
     this.setForeground(Color.WHITE);
-    this.setSelectionBackground(new Color(0, 120, 215));
+    this.setSelectionBackground(UIConstants.LIST_HIGHLIGHT_COLOR);
     this.setSelectionForeground(Color.WHITE);
     this.setOpaque(true);
   }

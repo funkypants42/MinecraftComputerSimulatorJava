@@ -151,6 +151,8 @@ public class FileOpenDialog extends JDialog {
     fileNameField.setBounds(100, HEIGHT - BOTTOM_H + 10, 300, 25);
     fileNameField.addActionListener(e -> openSelectedFile());
     fileNameField.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    fileNameField.setSelectionColor(UIConstants.LIST_HIGHLIGHT_COLOR);
+    fileNameField.setSelectedTextColor(Color.WHITE);
     fileNameField.setFont(UIConstants.PLAIN_12);
     fileNameField.setForeground(Color.WHITE);
     fileNameField.setBorder(UIConstants.BUTTON_BORDER);
