@@ -61,61 +61,6 @@ public class ComputerMain {
   // TODO: The instruction for the computer and mineFunk
 
 
-
-
-
-
-
-
-
-
-//!!!!!!!!!!!!!!!!!!!!running this code gives an error
-/*
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-nop
-jmp 30
-hlt
-*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   // ===== Important Values =====
   public static String textInTextArea = "";
   public static String machineCode = "";
