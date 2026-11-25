@@ -61,7 +61,7 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
 
     // ===== Buttons =====
       bListRunning.add(new FunkyButton("Run"));
@@ -78,19 +78,19 @@ public class ButtonPanel extends JPanel implements ActionListener, ChangeListene
 
     // ===== Slider to control frequency (Hz) =====
       slider.setBounds(BUTTON_AREA_WIDTH, 25, SLIDER_WIDTH, 30);
-      slider.setBackground(UIConstants.MAIN_BLUE);
+      slider.setBackground(UIConstants.MAIN_COLOR);
       slider.setForeground(Color.WHITE);
       slider.setFocusable(false);
       slider.addChangeListener(this);
       slider.setUI(new BasicSliderUI(slider) {
         @Override
         public void paintThumb(Graphics g) {
-          g.setColor(UIConstants.HIGHLIGHT_BUTTON_BLUE);
+          g.setColor(UIConstants.BUTTON_HIGHLIGHT_COLOR);
           g.fillOval(thumbRect.x, thumbRect.y, thumbRect.width, thumbRect.height);
         }
         @Override
         public void paintTrack(Graphics g) {
-          g.setColor(UIConstants.LIGHTER_MAIN_BLUE);
+          g.setColor(UIConstants.LIGHTER_MAIN_COLOR);
           g.fillRect(trackRect.x, trackRect.y + trackRect.height / 2 - 3, trackRect.width, 6);
         }
       });

@@ -90,7 +90,7 @@ public class WindowFrame extends JFrame {
     this.setSize(UIConstants.WINDOW_WIDTH, UIConstants.WINDOW_HEIGHT);
     this.setDefaultCloseOperation(EXIT_ON_CLOSE);
     this.setLayout(null);
-    this.getContentPane().setBackground(UIConstants.MAIN_BLUE);
+    this.getContentPane().setBackground(UIConstants.MAIN_COLOR);
     this.setLocationRelativeTo(null);
     ((JComponent) getContentPane()).setBorder(UIConstants.MAIN_BORDER);
     this.add(new FunkyHeader(this, UIConstants.WINDOW_WIDTH, "Funky's Minecraft Computer Simulator"));

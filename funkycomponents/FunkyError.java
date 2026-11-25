@@ -22,7 +22,7 @@ public class FunkyError extends JDialog implements ActionListener {
     this.setUndecorated(true);
     this.setModal(true);
     this.setLayout(null);
-    this.getContentPane().setBackground(UIConstants.MAIN_BLUE);
+    this.getContentPane().setBackground(UIConstants.MAIN_COLOR);
     ((JComponent) this.getContentPane()).setBorder(UIConstants.BUTTON_BORDER);
     this.setSize(ERROR_WINDOW_WIDTH,ERROR_WINDOW_HEIGHT);
     this.setLocationRelativeTo(null);
@@ -38,7 +38,7 @@ public class FunkyError extends JDialog implements ActionListener {
     );
     errorDescription.setForeground(Color.WHITE);
     errorDescription.setFont(UIConstants.PLAIN_10);
-    errorDescription.setBackground(UIConstants.MAIN_BLUE);
+    errorDescription.setBackground(UIConstants.MAIN_COLOR);
     errorDescription.setFocusable(false);
     errorDescription.setCursor((Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR)));
     errorDescription.setCaretColor(Color.WHITE);

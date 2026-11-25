@@ -21,7 +21,7 @@ public class FunkyMenu extends JPanel {
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.BORDER_BLUE);
+    this.setBackground(UIConstants.BORDER_COLOR);
 
     for (int i = 0; i < buttons.length; i++ ) {
     

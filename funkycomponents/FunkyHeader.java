@@ -25,7 +25,7 @@ public class FunkyHeader extends JPanel {
 
     this.setLayout(null);
     this.setBounds(0, 0, width, UIConstants.HEADER_HEIGHT);
-    this.setBackground(UIConstants.HEADER_BLUE);
+    this.setBackground(UIConstants.HEADER_COLOR);
     this.setBorder(UIConstants.MAIN_BORDER);
 
     // ===== Title =====

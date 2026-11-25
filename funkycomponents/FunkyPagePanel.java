@@ -38,7 +38,7 @@ public class FunkyPagePanel extends JPanel {
     menuP.setBounds(0,0, PAGE_PANEL_WIDTH, UIConstants.MENU_PANEL_HEIGHT);
     this.add(menuP);
 
-    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
     this.setBorder(UIConstants.MAIN_BORDER);
     this.setLayout(null);
   }

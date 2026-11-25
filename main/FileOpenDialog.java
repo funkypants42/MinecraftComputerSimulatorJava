@@ -70,7 +70,7 @@ public class FileOpenDialog extends JDialog {
     setSize(WIDTH, HEIGHT);
     setLocationRelativeTo(parent);
     setLayout(null);
-    getContentPane().setBackground(UIConstants.MAIN_BLUE);
+    getContentPane().setBackground(UIConstants.MAIN_COLOR);
     ((JComponent) getContentPane()).setBorder(UIConstants.MAIN_BORDER);
 
 
@@ -94,7 +94,7 @@ public class FileOpenDialog extends JDialog {
     // ===== Path field =====
     pathField = new JTextField();
     pathField.setEditable(false);
-    pathField.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+    pathField.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
     pathField.setForeground(Color.WHITE);
     pathField.setFont(UIConstants.PLAIN_12);
     pathField.setBorder(UIConstants.BUTTON_BORDER);
@@ -150,7 +150,7 @@ public class FileOpenDialog extends JDialog {
     fileNameField = new JTextField();
     fileNameField.setBounds(100, HEIGHT - BOTTOM_H + 10, 300, 25);
     fileNameField.addActionListener(e -> openSelectedFile());
-    fileNameField.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+    fileNameField.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
     fileNameField.setFont(UIConstants.PLAIN_12);
     fileNameField.setForeground(Color.WHITE);
     fileNameField.setBorder(UIConstants.BUTTON_BORDER);

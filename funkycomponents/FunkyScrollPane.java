@@ -5,9 +5,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 
 import javax.swing.*;
-import javax.swing.JButton;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 
 import config.UIConstants;
@@ -28,8 +25,8 @@ public class FunkyScrollPane extends JScrollPane {
       
       JPanel corner = new JPanel();
       JPanel corner2 = new JPanel();
-      corner.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
-      corner2.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+      corner.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+      corner2.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
       this.setCorner(JScrollPane.LOWER_RIGHT_CORNER, corner);
       this.setCorner(JScrollPane.LOWER_LEFT_CORNER, corner2);
 
@@ -38,7 +35,7 @@ public class FunkyScrollPane extends JScrollPane {
         @Override
         protected void configureScrollBarColors() {
           thumbColor = new Color(80, 80, 160);
-          trackColor = UIConstants.DARKER_LIGHTER_MAIN_BLUE;
+          trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
         }
 
         @Override
@@ -64,7 +61,7 @@ public class FunkyScrollPane extends JScrollPane {
         @Override
         protected void configureScrollBarColors() {
           thumbColor = new Color(80, 80, 160);
-          trackColor = UIConstants.DARKER_LIGHTER_MAIN_BLUE;
+          trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
         }
 
         @Override

@@ -17,7 +17,7 @@ public class FunkyDropBox<E> extends JComboBox<E> {
 
     super(options);
     this.setOpaque(false);
-    this.setBackground(UIConstants.BUTTON_BLUE);
+    this.setBackground(UIConstants.BUTTON_COLOR);
     this.setForeground(Color.WHITE);
     this.setBorder(UIConstants.BUTTON_BORDER);
     this.setFocusable(false);
@@ -39,7 +39,7 @@ public class FunkyDropBox<E> extends JComboBox<E> {
       @Override
       protected ComboPopup createPopup() {
         BasicComboPopup popup = (BasicComboPopup) super.createPopup();
-        popup.getList().setBackground(UIConstants.BUTTON_BLUE);
+        popup.getList().setBackground(UIConstants.BUTTON_COLOR);
         popup.getList().setForeground(Color.WHITE);
         popup.setBorder(UIConstants.BUTTON_BORDER);
         return popup;

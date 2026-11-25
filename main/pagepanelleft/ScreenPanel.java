@@ -14,7 +14,7 @@ import main.isa.TextCharacterSet;
 public class ScreenPanel extends JPanel {
 
   private static final int TEXT_DISPLAY_HEIGHT = UIConstants.TEXT_DISPLAY_HEIGHT;
-  private static final int BORDER = UIConstants.MAIN_BORDER_THICKNESS;
+  private static final int BORDER = UIConstants.BORDER_THICKNESS_MAIN;
   private static final int PIXELS = UIConstants.PIXELS;
   private static final int PIXEL_SIZE = UIConstants.PIXEL_SIZE;
   private static final int GRID_SIZE = PIXELS * PIXEL_SIZE; 

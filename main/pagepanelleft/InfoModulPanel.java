@@ -42,10 +42,10 @@ public class InfoModulPanel extends JPanel{
     this.textDisplay = textDisplay;
     this.pixelDisplay = pixelDisplay;
     
-    CONTROLLER_AREA_HEIGHT = 5 * this.getFontMetrics(UIConstants.PLAIN_10).getHeight() + 2 * UIConstants.BUTTON_BORDER_THICKNESS;
-    CONTROLLER_AREA_WIDTH = this.getFontMetrics(UIConstants.PLAIN_10).stringWidth(" Controller 1: 00000000") + 2 * UIConstants.BUTTON_BORDER_THICKNESS;
-    XY_LABEL_HEIGHT = 4 * this.getFontMetrics(UIConstants.PLAIN_10).getHeight() + 2 * UIConstants.BUTTON_BORDER_THICKNESS;
-    XY_LABEL_WIDTH = this.getFontMetrics(UIConstants.PLAIN_10).stringWidth(" X value: 000") + 2 * UIConstants.BUTTON_BORDER_THICKNESS;
+    CONTROLLER_AREA_HEIGHT = 5 * this.getFontMetrics(UIConstants.PLAIN_10).getHeight() + 2 * UIConstants.BORDER_THICKNESS_BUTTON;
+    CONTROLLER_AREA_WIDTH = this.getFontMetrics(UIConstants.PLAIN_10).stringWidth(" Controller 1: 00000000") + 2 * UIConstants.BORDER_THICKNESS_BUTTON;
+    XY_LABEL_HEIGHT = 4 * this.getFontMetrics(UIConstants.PLAIN_10).getHeight() + 2 * UIConstants.BORDER_THICKNESS_BUTTON;
+    XY_LABEL_WIDTH = this.getFontMetrics(UIConstants.PLAIN_10).stringWidth(" X value: 000") + 2 * UIConstants.BORDER_THICKNESS_BUTTON;
 
     ArrayList<JComponent> labelList = new ArrayList<>();
 
@@ -71,7 +71,7 @@ public class InfoModulPanel extends JPanel{
 
     // ========== Text area for the controller ==========
     controller.setForeground(Color.WHITE);
-    controller.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+    controller.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
     controller.setBorder(UIConstants.BUTTON_BORDER);
     controller.setFont(UIConstants.PLAIN_10);
     controller.setFocusable(false);
@@ -86,7 +86,7 @@ public class InfoModulPanel extends JPanel{
 
     // ========== Text area for the X and Y coords ==========
     pixelDisplayXY.setForeground(Color.WHITE);
-    pixelDisplayXY.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+    pixelDisplayXY.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
     pixelDisplayXY.setBorder(UIConstants.BUTTON_BORDER);
     pixelDisplayXY.setFont(UIConstants.PLAIN_10);
     pixelDisplayXY.setFocusable(false);
@@ -127,7 +127,7 @@ public class InfoModulPanel extends JPanel{
     // ========== Panel Configuration ==========
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
   } 
 
   public void update() {

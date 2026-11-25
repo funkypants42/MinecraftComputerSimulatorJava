@@ -9,36 +9,39 @@ import javax.swing.border.MatteBorder;
 public final class UIConstants {
 
     // --- Main Colors ---
-      public static final Color MAIN_BLUE = new Color(36, 29, 99);
-      public static final Color LIGHTER_MAIN_BLUE = new Color(46, 39, 109);
-      public static final Color DARKER_LIGHTER_MAIN_BLUE = new Color(40, 33, 103);
+      public static final Color MAIN_COLOR = new Color(36, 29, 99);
+      public static final Color LIGHTER_MAIN_COLOR = new Color(46, 39, 109);
+      public static final Color DARKER_LIGHTER_MAIN_COLOR = new Color(40, 33, 103);
     
     // --- Button Colors ---
-      public static final Color BUTTON_BLUE = new Color(50, 50, 110);
-      public static final Color HIGHLIGHT_BUTTON_BLUE = new Color(70, 70, 130);
+      public static final Color BUTTON_COLOR = new Color(50, 50, 110);
+      public static final Color BUTTON_HIGHLIGHT_COLOR = new Color(70, 70, 130);
 
     // --- Borders ---
-      public static final Color BORDER_BLUE = new Color(18, 12, 70);
-      public static final int LARGER_BORDER_THICKNESS = 5;
-      public static final MatteBorder LARGER_BORDER = BorderFactory.createMatteBorder(5,5,5,5,BORDER_BLUE);
-      public static final int MAIN_BORDER_THICKNESS = 3;
-      public static final MatteBorder MAIN_BORDER = BorderFactory.createMatteBorder(3,3,3,3,BORDER_BLUE);
-      public static final int BUTTON_BORDER_THICKNESS = 2; 
-      public static final MatteBorder BUTTON_BORDER = BorderFactory.createMatteBorder(2,2,2,2,BORDER_BLUE);
-      public static final int NO_BORDER_THICKNESS = 0;
-      public static final MatteBorder NO_BORDER = BorderFactory.createMatteBorder(0,0,0,0,BORDER_BLUE);
+      public static final Color BORDER_COLOR = new Color(18, 12, 70);
+      public static final int BORDER_THICKNESS_LARGER = 5;
+      public static final MatteBorder LARGER_BORDER = BorderFactory.createMatteBorder(BORDER_THICKNESS_LARGER,BORDER_THICKNESS_LARGER,BORDER_THICKNESS_LARGER,BORDER_THICKNESS_LARGER,BORDER_COLOR);
+      public static final int BORDER_THICKNESS_MAIN = 3;
+      public static final MatteBorder MAIN_BORDER = BorderFactory.createMatteBorder(BORDER_THICKNESS_MAIN,BORDER_THICKNESS_MAIN,BORDER_THICKNESS_MAIN,BORDER_THICKNESS_MAIN,BORDER_COLOR);
+      public static final int BORDER_THICKNESS_BUTTON = 2; 
+      public static final MatteBorder BUTTON_BORDER = BorderFactory.createMatteBorder(BORDER_THICKNESS_BUTTON,BORDER_THICKNESS_BUTTON,BORDER_THICKNESS_BUTTON,BORDER_THICKNESS_BUTTON,BORDER_COLOR);
+      public static final int BORDER_THICKNESS_NO = 0;
+      public static final MatteBorder NO_BORDER = BorderFactory.createMatteBorder(BORDER_THICKNESS_NO,BORDER_THICKNESS_NO,BORDER_THICKNESS_NO,BORDER_THICKNESS_NO,BORDER_COLOR);
 
     // --- Fonts ---
       public static final String FONT = "Monocraft";
       public static final Font PLAIN_7  = new Font(FONT, Font.PLAIN,7);
       public static final Font PLAIN_8  = new Font(FONT, Font.PLAIN,8);
       public static final Font PLAIN_9  = new Font(FONT, Font.PLAIN,9);
-      public static final Font PLAIN_10 = new Font(FONT, Font.PLAIN, 10);
-      public static final Font PLAIN_11 = new Font(FONT, Font.PLAIN, 11);
-      public static final Font PLAIN_12 = new Font(FONT, Font.PLAIN, 12);
-      public static final Font PLAIN_15 = new Font(FONT, Font.PLAIN, 15);
-      public static final Font BOLD_12  = new Font(FONT, Font.BOLD, 12);
-      public static final Font BOLD_14  = new Font(FONT, Font.BOLD, 14);
+      public static final Font PLAIN_10 = new Font(FONT, Font.PLAIN,10);
+      public static final Font PLAIN_11 = new Font(FONT, Font.PLAIN,11);
+      public static final Font PLAIN_12 = new Font(FONT, Font.PLAIN,12);
+      public static final Font PLAIN_13 = new Font(FONT, Font.PLAIN,13);
+      public static final Font PLAIN_14 = new Font(FONT, Font.PLAIN,14);
+      public static final Font PLAIN_15 = new Font(FONT, Font.PLAIN,15);
+      public static final Font BOLD_12  = new Font(FONT, Font.BOLD,12);
+      public static final Font BOLD_13  = new Font(FONT, Font.BOLD,13);
+      public static final Font BOLD_14  = new Font(FONT, Font.BOLD,14);
 
     // --- Offsets ---
       public static final int OFFSET_EDGE = 10;
@@ -46,14 +49,14 @@ public final class UIConstants {
 
     // --- Header ---
       public static final int HEADER_HEIGHT = 30;
-      public static final Color HEADER_BLUE = new Color(28, 22, 80);
+      public static final Color HEADER_COLOR = new Color(28, 22, 80);
       public static final Color HEADER_CLOSE_COLOR = new Color(180, 50, 50);
 
     // --- Screen ---
       public static final int PIXELS = 128;
       public static final int PIXEL_SIZE = 4;
       public static final int TEXT_DISPLAY_HEIGHT = 20;
-      public static final int PIXEL_DISPLAY_SIZE =  PIXELS * PIXEL_SIZE + 1 + MAIN_BORDER_THICKNESS * 2;
+      public static final int PIXEL_DISPLAY_SIZE =  PIXELS * PIXEL_SIZE + 1 + BORDER_THICKNESS_MAIN * 2;
 
     // --- Menu panel ---
       public static final int MENU_PANEL_HEIGHT = 30;

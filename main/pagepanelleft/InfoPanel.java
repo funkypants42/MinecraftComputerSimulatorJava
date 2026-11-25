@@ -34,7 +34,7 @@ public class InfoPanel extends JPanel{
   private static final int MEMORY_AREA_WIDTH = 450;
   private static final int MEMORY_AREA_HEIGHT = 345;
   private static final int STACK_AREA_WIDTH = INFO_PANEL_WIDTH - REGISTER_AREA_WIDTH - 2 * OFFSET_EDGE - OFFSET_SPACE;
-  private static final int STACK_AREA_HEIGHT = REGISTER_AREA_HEIGHT - 3 * LABEL_HEIGHT - 2 * OFFSET_SPACE + UIConstants.BUTTON_BORDER_THICKNESS;
+  private static final int STACK_AREA_HEIGHT = REGISTER_AREA_HEIGHT - 3 * LABEL_HEIGHT - 2 * OFFSET_SPACE + UIConstants.BORDER_THICKNESS_BUTTON;
   private static final int LABEL_SMALL_WIDTH = (INFO_PANEL_WIDTH - REGISTER_AREA_WIDTH) / 3; 
   private static final int LABEL_LARGE_WIDTH = INFO_PANEL_WIDTH - REGISTER_AREA_WIDTH - LABEL_SMALL_WIDTH - 2* OFFSET_EDGE - 2 * OFFSET_SPACE;
   
@@ -45,7 +45,7 @@ public class InfoPanel extends JPanel{
 
     // --- Text area for registers ---
     registers.setForeground(Color.WHITE);
-    registers.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+    registers.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
     registers.setBorder(UIConstants.BUTTON_BORDER);
     registers.setFont(UIConstants.PLAIN_11);
     registers.setFocusable(false);
@@ -60,7 +60,7 @@ public class InfoPanel extends JPanel{
 
     // --- Text area for the memory ---
     memory.setForeground(Color.WHITE);
-    memory.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+    memory.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
     memory.setBorder(UIConstants.BUTTON_BORDER);
     memory.setFont(UIConstants.PLAIN_9);
     memory.setFocusable(false);
@@ -75,14 +75,14 @@ public class InfoPanel extends JPanel{
 
     // --- Text area for the stack ---
     stack.setForeground(Color.WHITE);
-    stack.setBackground(UIConstants.DARKER_LIGHTER_MAIN_BLUE);
+    stack.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
     stack.setBorder(UIConstants.BUTTON_BORDER);
     stack.setFont(UIConstants.PLAIN_7);
     stack.setFocusable(false);
     stack.setCursor((Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR)));
     stack.setBounds(
       REGISTER_AREA_WIDTH + OFFSET_EDGE + OFFSET_SPACE,
-      LABEL_HEIGHT * 3 + OFFSET_EDGE + OFFSET_SPACE * 2 - UIConstants.BUTTON_BORDER_THICKNESS, 
+      LABEL_HEIGHT * 3 + OFFSET_EDGE + OFFSET_SPACE * 2 - UIConstants.BORDER_THICKNESS_BUTTON, 
       STACK_AREA_WIDTH,
       STACK_AREA_HEIGHT
     );
@@ -110,7 +110,7 @@ public class InfoPanel extends JPanel{
     // --- Label for the Z flag ---
     labelZFlag.setBounds(
       REGISTER_AREA_WIDTH + OFFSET_EDGE + OFFSET_SPACE,
-      LABEL_HEIGHT + OFFSET_EDGE + OFFSET_SPACE + LABEL_HEIGHT - UIConstants.BUTTON_BORDER_THICKNESS,
+      LABEL_HEIGHT + OFFSET_EDGE + OFFSET_SPACE + LABEL_HEIGHT - UIConstants.BORDER_THICKNESS_BUTTON,
       LABEL_SMALL_WIDTH,
       LABEL_HEIGHT
     );
@@ -137,7 +137,7 @@ public class InfoPanel extends JPanel{
     // --- Label for if underflow happend on call stack r---
     underFlowHappend.setBounds(
       REGISTER_AREA_WIDTH + OFFSET_EDGE + 2* OFFSET_SPACE + LABEL_SMALL_WIDTH,
-      LABEL_HEIGHT * 2 + OFFSET_EDGE + OFFSET_SPACE - UIConstants.BUTTON_BORDER_THICKNESS,
+      LABEL_HEIGHT * 2 + OFFSET_EDGE + OFFSET_SPACE - UIConstants.BORDER_THICKNESS_BUTTON,
       LABEL_LARGE_WIDTH,
       LABEL_HEIGHT
     );
@@ -147,7 +147,7 @@ public class InfoPanel extends JPanel{
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
+    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
   }
 
   private String intoHex(int value) {
