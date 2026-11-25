@@ -29,12 +29,13 @@ import config.UIConstants;
 import funkycomponents.FunkyButton;
 import funkycomponents.FunkyError;
 import funkycomponents.FunkyHeader;
+import funkycomponents.FunkyList;
 import funkycomponents.FunkyScrollPane;
 import main.pagepanelright.FilePanel;
 
 public class FileOpenDialog extends JDialog {
 
-  private JList<File> fileList;
+  private FunkyList<File> fileList;
   private DefaultListModel<File> model;
 
   private JTextField pathField;
@@ -102,13 +103,7 @@ public class FileOpenDialog extends JDialog {
 
     // ===== File list =====
     model = new DefaultListModel<>();
-    fileList = new JList<>(model);
-    fileList.setBackground(UIConstants.LIGHTER_MAIN_BLUE);
-    fileList.setFont(UIConstants.PLAIN_12);
-    fileList.setForeground(Color.WHITE);
-    fileList.setSelectionBackground(new Color(0, 120, 215));
-    fileList.setSelectionForeground(Color.WHITE);
-    fileList.setOpaque(true);
+    fileList = new FunkyList<>(model);
     fileList.setCellRenderer(new FileRenderer());
     fileList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     fileList.addListSelectionListener((ListSelectionEvent e) -> {
@@ -282,7 +277,6 @@ public class FileOpenDialog extends JDialog {
       else {
         setIcon(fileIcon);
       }
-
       return this;
     }
   } 
