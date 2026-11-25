@@ -467,7 +467,8 @@ public class Assembler {
     }
 
     // ===== PASS 5: Add NOP's to make code length 1024 =====
-    for (int i = 0; i < 1024 - lineListMashine.size(); i++) {
+    int size = 1024 - lineListMashine.size();
+    for (int i = 0; i < size; i++) {
       lineListMashine.add("0000 0000 0000 0000");
     }
   }

@@ -186,10 +186,8 @@ public class InfoPanel extends JPanel{
 
     // -- Update PC --
     if (runner.getPC() <= ComputerMain.machineCode.length()){
-      //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-      System.out.println(ComputerMain.machineCode.length());
-     labelPC.setText("PC: " + runner.getPC());
-  }
+      labelPC.setText("PC: " + runner.getPC());
+    }
     else labelPC.setText("PC: " + (runner.getPC() - ComputerMain.machineCode.length() - 1));
 
     // -- Update Flags --
