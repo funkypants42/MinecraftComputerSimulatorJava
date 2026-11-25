@@ -71,7 +71,7 @@ public class InfoModulPanel extends JPanel{
 
     // ========== Text area for the controller ==========
     controller.setForeground(Color.WHITE);
-    controller.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+    controller.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
     controller.setBorder(UIConstants.BUTTON_BORDER);
     controller.setFont(UIConstants.PLAIN_10);
     controller.setFocusable(false);
@@ -86,7 +86,7 @@ public class InfoModulPanel extends JPanel{
 
     // ========== Text area for the X and Y coords ==========
     pixelDisplayXY.setForeground(Color.WHITE);
-    pixelDisplayXY.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+    pixelDisplayXY.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
     pixelDisplayXY.setBorder(UIConstants.BUTTON_BORDER);
     pixelDisplayXY.setFont(UIConstants.PLAIN_10);
     pixelDisplayXY.setFocusable(false);
@@ -127,7 +127,7 @@ public class InfoModulPanel extends JPanel{
     // ========== Panel Configuration ==========
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    this.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
   } 
 
   public void update() {

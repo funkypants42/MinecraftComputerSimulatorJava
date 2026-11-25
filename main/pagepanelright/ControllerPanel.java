@@ -33,7 +33,7 @@ public class ControllerPanel extends JPanel implements MouseListener{
 
         this.setLayout(null);
         this.setBorder(UIConstants.MAIN_BORDER);
-        this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+        this.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
 
     // ==== Buttosn
         bListControlls.add(new FunkyButton("W"));

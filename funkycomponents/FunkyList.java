@@ -12,10 +12,10 @@ public class FunkyList<E> extends JList<E>{
   public FunkyList(DefaultListModel<E> model) {
 
     super(model);
-    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    this.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
     this.setFont(UIConstants.PLAIN_12);
     this.setForeground(Color.WHITE);
-    this.setSelectionBackground(UIConstants.LIST_HIGHLIGHT_COLOR);
+    this.setSelectionBackground(UIConstants.PRIMARY_COLOR_HIGHLIGHT);
     this.setSelectionForeground(Color.WHITE);
     this.setOpaque(true);
   }
