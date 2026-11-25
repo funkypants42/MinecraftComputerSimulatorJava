@@ -46,7 +46,7 @@ public class DontKnow extends JPanel implements ActionListener{
     crediText.setBounds(0,0,FILE_PANEL_WIDTH, FILE_PANEL_HEIGHT);
     crediText.setVisible(false);
     crediText.setForeground(Color.WHITE);
-    crediText.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    crediText.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
     this.add(crediText);
 
 
@@ -94,7 +94,7 @@ public class DontKnow extends JPanel implements ActionListener{
     // ========== Panel Configuration ==========
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    this.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
   }
 
 

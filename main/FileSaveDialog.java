@@ -48,7 +48,7 @@ public class FileSaveDialog extends JDialog {
     this.setSize(SAVE_WINDOW_WIDTH, SAVE_WINDOW_HEIGHT);
     this.setLayout(null);
     this.setLocationRelativeTo(parent);
-    this.getContentPane().setBackground(UIConstants.MAIN_COLOR);
+    this.getContentPane().setBackground(UIConstants.PRIMARY_COLOR);
     ((JComponent) getContentPane()).setBorder(UIConstants.MAIN_BORDER);
 
 
@@ -79,7 +79,7 @@ public class FileSaveDialog extends JDialog {
     JTextField nameField = new JTextField();
     nameField.setBounds(150, 78, BOX_WIDTH, 24);
     nameField.setForeground(Color.WHITE);
-    nameField.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    nameField.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
     nameField.setBorder(UIConstants.BUTTON_BORDER);
     nameField.setFont(UIConstants.PLAIN_12);
     nameField.setCaretColor(Color.WHITE);

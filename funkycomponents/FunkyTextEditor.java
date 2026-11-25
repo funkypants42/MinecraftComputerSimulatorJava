@@ -37,7 +37,7 @@ public class FunkyTextEditor extends JScrollPane {
     fileTextArea = new JTextArea();
     fileTextArea.setFont(UIConstants.PLAIN_12);
     
-    fileTextArea.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    fileTextArea.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
     fileTextArea.setForeground(Color.WHITE);
     fileTextArea.setCaretColor(Color.WHITE);
     fileTextArea.setBounds(ABORT, HORIZONTAL_SCROLLBAR_ALWAYS, WIDTH, 2);
@@ -56,7 +56,7 @@ public class FunkyTextEditor extends JScrollPane {
     });
     rowList.setFont(UIConstants.PLAIN_12);
     rowList.setOpaque(true);
-    rowList.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+    rowList.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
     rowList.setForeground(Color.WHITE);
     rowList.setFocusable(false);
     FontMetrics fm = fileTextArea.getFontMetrics(UIConstants.PLAIN_12);
@@ -73,10 +73,10 @@ public class FunkyTextEditor extends JScrollPane {
         label.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 6));
         label.setOpaque(true);
         if (index + 1 == runningLine) {
-          label.setBackground(UIConstants.BUTTON_HIGHLIGHT_COLOR);
+          label.setBackground(UIConstants.BUTTON_COLOR_HIGHLIGHT);
           label.setForeground(Color.YELLOW);
         } else {
-          label.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+          label.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
           label.setForeground(Color.WHITE);
         }
 
@@ -91,15 +91,15 @@ public class FunkyTextEditor extends JScrollPane {
     
     JPanel corner = new JPanel();
     JPanel corner2 = new JPanel();
-    corner.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
-    corner2.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+    corner.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
+    corner2.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
     this.setCorner(JScrollPane.LOWER_RIGHT_CORNER, corner);
     this.setCorner(JScrollPane.LOWER_LEFT_CORNER, corner2);
     this.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
       @Override
       protected void configureScrollBarColors() {
-        thumbColor = UIConstants.LIGHTER_LIGHTER_MAIN_COLOR;
-        trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
+        thumbColor = UIConstants.PRIMARY_COLOR_LIGHTEST;
+        trackColor = UIConstants.PRIMARY_COLOR_LIGHT;
       }
 
       @Override
@@ -124,8 +124,8 @@ public class FunkyTextEditor extends JScrollPane {
 
       @Override
       protected void configureScrollBarColors() {
-        thumbColor = UIConstants.LIGHTER_LIGHTER_MAIN_COLOR;
-        trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
+        thumbColor = UIConstants.PRIMARY_COLOR_LIGHTEST;
+        trackColor = UIConstants.PRIMARY_COLOR_LIGHT;
       }
 
       @Override
@@ -195,7 +195,7 @@ public class FunkyTextEditor extends JScrollPane {
       runningLineHighlight = highlighter.addHighlight(
           lineStart,
           lineEnd,
-          new DefaultHighlighter.DefaultHighlightPainter(UIConstants.BUTTON_HIGHLIGHT_COLOR));
+          new DefaultHighlighter.DefaultHighlightPainter(UIConstants.BUTTON_COLOR_HIGHLIGHT));
     } catch (BadLocationException e) {
       throw new IllegalStateException("Could not highlight editor line " + line, e);
     }

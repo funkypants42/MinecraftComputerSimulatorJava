@@ -25,7 +25,7 @@ public class FunkyButton extends JButton{
     // Hover effect
     this.addMouseListener(new java.awt.event.MouseAdapter() {
       public void mouseEntered(java.awt.event.MouseEvent evt) {
-        FunkyButton.this.setBackground(UIConstants.BUTTON_HIGHLIGHT_COLOR);
+        FunkyButton.this.setBackground(UIConstants.BUTTON_COLOR_HIGHLIGHT);
       }
       public void mouseExited(java.awt.event.MouseEvent evt) {
         FunkyButton.this.setBackground(UIConstants.BUTTON_COLOR);

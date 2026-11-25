@@ -27,8 +27,8 @@ public class FunkyScrollPane extends JScrollPane {
       
       JPanel corner = new JPanel();
       JPanel corner2 = new JPanel();
-      corner.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
-      corner2.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+      corner.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
+      corner2.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
       this.setCorner(JScrollPane.LOWER_RIGHT_CORNER, corner);
       this.setCorner(JScrollPane.LOWER_LEFT_CORNER, corner2);
 
@@ -36,8 +36,8 @@ public class FunkyScrollPane extends JScrollPane {
       
         @Override
         protected void configureScrollBarColors() {
-          thumbColor = UIConstants.LIGHTER_LIGHTER_MAIN_COLOR;
-          trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
+          thumbColor = UIConstants.PRIMARY_COLOR_LIGHTEST;
+          trackColor = UIConstants.PRIMARY_COLOR_LIGHT;
         }
 
         @Override
@@ -62,8 +62,8 @@ public class FunkyScrollPane extends JScrollPane {
 
         @Override
         protected void configureScrollBarColors() {
-          thumbColor = UIConstants.LIGHTER_LIGHTER_MAIN_COLOR;
-          trackColor = UIConstants.DARKER_LIGHTER_MAIN_COLOR;
+          thumbColor = UIConstants.PRIMARY_COLOR_LIGHTEST;
+          trackColor = UIConstants.PRIMARY_COLOR_LIGHT;
         }
 
         @Override

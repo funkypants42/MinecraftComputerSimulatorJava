@@ -45,7 +45,7 @@ public class InfoPanel extends JPanel{
 
     // --- Text area for registers ---
     registers.setForeground(Color.WHITE);
-    registers.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+    registers.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
     registers.setBorder(UIConstants.BUTTON_BORDER);
     registers.setFont(UIConstants.PLAIN_11);
     registers.setFocusable(false);
@@ -60,7 +60,7 @@ public class InfoPanel extends JPanel{
 
     // --- Text area for the memory ---
     memory.setForeground(Color.WHITE);
-    memory.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+    memory.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
     memory.setBorder(UIConstants.BUTTON_BORDER);
     memory.setFont(UIConstants.PLAIN_9);
     memory.setFocusable(false);
@@ -75,7 +75,7 @@ public class InfoPanel extends JPanel{
 
     // --- Text area for the stack ---
     stack.setForeground(Color.WHITE);
-    stack.setBackground(UIConstants.DARKER_LIGHTER_MAIN_COLOR);
+    stack.setBackground(UIConstants.PRIMARY_COLOR_LIGHT);
     stack.setBorder(UIConstants.BUTTON_BORDER);
     stack.setFont(UIConstants.PLAIN_7);
     stack.setFocusable(false);
@@ -147,7 +147,7 @@ public class InfoPanel extends JPanel{
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    this.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
   }
 
   private String intoHex(int value) {

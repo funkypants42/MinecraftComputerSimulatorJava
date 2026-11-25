@@ -51,7 +51,7 @@ public class FunkyHeader extends JPanel {
         @Override
         public void mouseEntered(MouseEvent e) {
           closeB.setOpaque(true);
-          closeB.setBackground(UIConstants.HEADER_CLOSE_COLOR);
+          closeB.setBackground(UIConstants.HEADER_COLOR_CLOSE);
           repaint();
         }
 

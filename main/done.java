@@ -22,7 +22,7 @@ public class done extends JDialog implements ActionListener {
     this.setUndecorated(true);
     this.setModal(true);
     this.setLayout(null);
-    this.getContentPane().setBackground(UIConstants.MAIN_COLOR);
+    this.getContentPane().setBackground(UIConstants.PRIMARY_COLOR);
     ((JComponent) this.getContentPane()).setBorder(UIConstants.MAIN_BORDER);
     this.setSize(DONE_WINDOW_WIDTH,DONE_WINDOW_HEIGHT);
     this.setLocationRelativeTo(null);
@@ -32,7 +32,7 @@ public class done extends JDialog implements ActionListener {
     // ===== Description =====
       JTextArea description = new JTextArea();
       description.setFont(UIConstants.PLAIN_12);
-      description.setBackground(UIConstants.MAIN_COLOR);
+      description.setBackground(UIConstants.PRIMARY_COLOR);
       description.setFocusable(false);
       description.setCursor((Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR)));
       description.setForeground(Color.WHITE);

@@ -44,7 +44,7 @@ public class FilePanel extends JPanel implements ActionListener {
 
     this.setLayout(null);
     this.setBorder(UIConstants.MAIN_BORDER);
-    this.setBackground(UIConstants.LIGHTER_MAIN_COLOR);
+    this.setBackground(UIConstants.PRIMARY_COLOR_LIGHTER);
     
     // ===== Text Editor Area =====
       scrollPane.setBounds(
