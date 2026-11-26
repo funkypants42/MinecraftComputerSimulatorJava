@@ -17,7 +17,7 @@ public class Assembler {
   private ArrayList<Integer> sourceLineNumbers;
 
   private boolean errorHappend = false;
-  private String errorList = "Error when assembling file:\n";
+  private String errorList = " Error when assembling file:\n";
 
   private String instr;
   private String[] ops;
@@ -25,11 +25,9 @@ public class Assembler {
   private final ActAddressTable actAddressTable;
 
   public Assembler(String textToBeAssembled, ActAddressTable actAddressTable, TextCharacterSet characterSet) {
-    
     this.actAddressTable = actAddressTable;
+    
     ComputerMain.highLigter.clear();
-
-    final String binaryTag = AssemblerRules.getBinTag();
 
     // Loads the code from code area
     lineList = new ArrayList<>(textToBeAssembled.lines().toList());
@@ -39,7 +37,7 @@ public class Assembler {
       sourceLineNumbers.add(i + 1);
     }
 
-    if (lineList.isEmpty() || lineList.get(0).trim().indexOf(binaryTag) == -1) {
+    if (lineList.isEmpty() || lineList.get(0).trim().indexOf(AssemblerRules.getBinTag()) == -1) {
 
       // Make two hashmaps to hold labels and defintions
       HashMap<String, Integer> labelsMap = new HashMap<>();
@@ -451,7 +449,8 @@ public class Assembler {
 
         lineListMashine.set(i, block3 + " " + block4 + " " + block2 + " " + block1);
       }
-    } else {
+    } 
+    else {
       String binaryText = String.join("\n", lineList.subList(1, lineList.size()));
       BinaryCheacker binC = new BinaryCheacker(binaryText);
       if (binC.getErrorHappend()) {
