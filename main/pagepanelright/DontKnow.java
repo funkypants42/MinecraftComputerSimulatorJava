@@ -74,7 +74,7 @@ public class DontKnow extends JPanel implements ActionListener{
 
 
     // ========== Animation Timer ==========
-    String file = "assets\\frames7.bin";
+    String file = "assets\\frames12.bin";
     boolean[][][] frames = tryLoading(file);
     boolean[][] pixelDisplay = pixeDisplay.getPixelDisplay();
     currentFrame = 0;

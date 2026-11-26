@@ -1,72 +1,67 @@
 import cv2
 import numpy as np
 
-def video_to_boolean_frames(video_path, size=(128, 128), threshold=127):
-  """
-  Converts a black-and-white video into a list of 128x128 boolean frames.
-
-  True  = white pixel
-  False = black pixel
-  """
-
+def video_to_grayscale_frames(video_path, size=(128, 128)):
   cap = cv2.VideoCapture(video_path)
 
   if not cap.isOpened():
     raise ValueError("Could not open video file")
 
-  boolean_frames = []
-
-  while True:
-    ret, frame = cap.read()
-    if not ret:
+  gray_scale_frames = []
+  try:
+    while True:
+      ret, frame = cap.read()
+      if not ret:
         break
 
-    # Convert to grayscale
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+      gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+      resized = cv2.resize(gray, size, interpolation=cv2.INTER_AREA)
+      gray_scale_frames.append(resized.tolist())
+  finally:
+    cap.release()
 
-    # Resize to 128x128
-    resized = cv2.resize(gray, size, interpolation=cv2.INTER_AREA)
-
-    # Convert grayscale to black/white using threshold
-    # Pixels closer to white → True, closer to black → False
-    boolean_frame = (resized > threshold)
-
-    # Convert numpy array to Python list of lists
-    boolean_frames.append(boolean_frame.tolist())
-
-  cap.release()
-  return boolean_frames
+  return gray_scale_frames
 
 
-# Example usage
+def gray_to_bin(gray_scale_frames):
+  binary_frames = []
 
+  for frame_index, frame in enumerate(gray_scale_frames):
+    gray_frame = np.asarray(frame)
+    if gray_frame.ndim != 2 or gray_frame.size == 0:
+      raise ValueError(f"Frame {frame_index} must be a non-empty 2D grayscale image")
 
+    blackest_pixel = int(gray_frame.min())
+    whitest_pixel = int(gray_frame.max())
+    median_pixel = int(np.median(gray_frame))
+    midpoint = (blackest_pixel + whitest_pixel) / 2
+    binary_frames.append((gray_frame > median_pixel).tolist())
 
+  return binary_frames
 
 
 if __name__ == "__main__":
-  video_path = "C:\\Users\\melvi\\OneDrive\\Dokument\\mineFunkComputer\\Minecraft-Computer-Java\\assets\\Bad_Apple.mp4"
-  frames = video_to_boolean_frames(video_path)
+  video_path = "C:\\Users\\melvi\\OneDrive\\Dokument\\DLudeIntro.mp4"
+  gray_scale_frames = video_to_grayscale_frames(video_path)
+  frames = gray_to_bin(gray_scale_frames)
 
   print(f"Total frames processed: {len(frames)}")
-  print(f"Frame shape: {len(frames[0])} x {len(frames[0][0])}")
-  print(f"Sample pixel value: {frames[0][0][0]}")
+  if frames:
+    print(f"Frame shape: {len(frames[0])} x {len(frames[0][0])}")
+    print(f"Sample pixel value: {frames[0][0][0]}")
 
+    with open("frames12.bin", "wb") as f:
 
+      for frame in frames:
+        byte = 0
+        bit_count = 0
 
+        for y in range(128):
+          for x in range(128):
+            byte = (byte << 1) | (1 if frame[y][x] else 0)
+            bit_count += 1
 
-with open("frames7.bin", "wb") as f:
-    
-  for frame in frames:
-    byte = 0
-    bit_count = 0
-
-    for y in range(128):
-      for x in range(128):
-        byte = (byte << 1) | (1 if frame[y][x] else 0)
-        bit_count += 1
-
-        if bit_count == 8:
-          f.write(bytes([byte]))
-          byte = 0
-          bit_count = 0
+            if bit_count == 8:
+              f.write(bytes([byte]))
+              byte = 0
+              bit_count = 0
