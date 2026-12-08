@@ -1,6 +1,7 @@
 package main.cpu.modules;
 
 import java.util.Arrays;
+
 import main.isa.TextCharacterSet;
 
 public final class TextDisplay {
