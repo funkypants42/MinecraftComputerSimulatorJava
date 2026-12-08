@@ -67,8 +67,8 @@ public class ComputerMain {
   public static ArrayList<Integer> highLigter = new ArrayList<>();
 
   public static void main(String[] args) {
-    Path addressPath = Path.of(System.getProperty("funky.actAddresses", "config/ReadWriteAdresses.txt"));
-    Path characterRomPath = Path.of(System.getProperty("funky.characterRom", "config/simulated_character_ROM.txt"));
+    Path addressPath = Path.of(System.getProperty("funky.actAddresses", "src/config/ReadWriteAdresses.txt"));
+    Path characterRomPath = Path.of(System.getProperty("funky.characterRom", "src/config/simulated_character_ROM.txt"));
     try {
       ActAddressTable addresses = ActAddressTable.load(addressPath);
       TextCharacterSet characters = TextCharacterSet.load(characterRomPath);
@@ -79,5 +79,5 @@ public class ComputerMain {
   }
 }
 
-//javac -d bin -cp bin (Get-ChildItem -Path funkyComponents, main, config, util -Include *.java -Recurse | % FullName)
+//javac -d bin -cp bin (Get-ChildItem -Path src/funkyComponents, src/main, src/config, src/util -Include *.java -Recurse | % FullName)
 //java -cp bin main.ComputerMain
