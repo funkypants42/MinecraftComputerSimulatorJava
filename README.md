@@ -36,3 +36,10 @@ Each instruction is 2 bytes where a half byte is used for the type of operation.
 - DEC
 
 
+
+## Usage
+The Computer is a simple shematic that can be pasted in via Lietmatica or Worldedit (maybe other mods but these have worked for me)
+
+To run a programm on the actual computer a .schematic file need to be created and pasted in
+
+...
