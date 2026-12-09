@@ -1,103 +1,64 @@
+package main;
+
 import java.io.IOException;
-import java.util.EmptyStackException;
 
-public class temp {
+import main.isa.ComputerSpec;
 
-  private static final int INSTRUCTION_LENGTH = 16; //!HFKLewhfljkwrhgklujryghkruwyhgerukyhrkuw
-  private static final int ROW_LENGTH = 32; //!HFKLewhfljkwrhgklujryghkruwyhgerukyhrkuw
-  private static final int COLUMN_LENGTH = 32; //!HFKLewhfljkwrhgklujryghkruwyhgerukyhrkuw
+public class SchematicListBuilder {
 
+  private static final int INSTRUCTION_LENGTH = ComputerSpec.INSTRUCTION_LENGTH_IN_BITS;
+  private static final int ROW_LENGTH = ComputerSpec.ROW_LENGTH_IN_INTRUCTIONS;
+  private static final int COLUMN_LENGTH = ComputerSpec.COLUMN_LENGTH_IN_INTRUCTIONS;
+  
   private static final String BLOCKS[] = {"minecraft:glass", "minecraft:stone"};
 
-
-  public temp(String machineCode) //throws IOException
-  {
+  public SchematicListBuilder(String machineCode) throws IOException {
     machineCode = machineCode.replaceAll(" ", "").replaceAll("\n", "").strip();
-    if (machineCode.length() != INSTRUCTION_LENGTH * 1024) {  //!!! yrwuyiruwytriwuyt
-      //throw new IllegalArgumentException("machineCode need to be 1024");
+    if (machineCode.length() != ComputerSpec.TOTAL_AMOUNT_OF_BITS) {
+      throw new IllegalArgumentException("machineCode need to have " + ComputerSpec.TOTAL_AMOUNT_OF_INSTRUCTIONS + " instuctions");
     }
-    int x = 0;
-    int y = 0;
-    int z = 0;
-
-    for (int col_index = 0; col_index < COLUMN_LENGTH; col_index++) {
-      col = machineCode.substring((0 + col_index), 16 + col_index)
-      int what = (col_index % 4 == 0 || col_index % 4 == 0) ? 0 : 1;
-      row_builder(col, what, z)
-      x += 2;
-      if (col_index % 3 == 0) x += 7;
-    }
-
-
-    int t = 0;
-    int oneJump = 0;
-    int side = 0;
-    for (int f_ = 0; f_ < 16; f_++) {
-      int h = 0;
-      int jump = 0;
-      CharSequence mm = machineCode.subSequence(t, t + 64);
-      //System.out.println(mm);
-      /* 
-      for (int j; j < mm.length(); j++) {
-        char line = mm.charAt(j);
-
-        for (int i; i < line.length; i++) {
-          char number = line.charAt(i);
-          int cord[] = {h + side, - (2 * i + 1), -(j * 2 + jump) - oneJump};
-          String block; 
-          if (number == '1')
-            block = BLOCK_SET;
-          else
-            block = BLOCK_CLEAR;
-          //schem.setBlock(cord, block)
-        }
-        if (j % 32 == 15) {
-          jump += 3;
-        }
-        else if (j % 32 == 31) {
-          h += 2;
-          jump -= 67;
-        }
-      }
-      t += 64;
-      if (oneJump == 0)
-        oneJump = 1;
-      else
-        oneJump = 0;
-      side += 9;
-      */
-    }
-      
-
-
+    col_builder(machineCode);
   }
 
-  private static void setBlock(int block, int x, int y, int z) {
-    System.out.println("The block: " +  BLOCKS[block] + " at " + x + ", " + y + ", " + z);
+  private static void col_builder(String collumns) {
+    int z = 0;
+    for (int col_index = 0; col_index < COLUMN_LENGTH; col_index++) {
+      String row = collumns.substring(col_index * INSTRUCTION_LENGTH * ROW_LENGTH, (col_index * INSTRUCTION_LENGTH * ROW_LENGTH) + INSTRUCTION_LENGTH * ROW_LENGTH);
+      boolean rowOffset = col_index % 4 == 0 || col_index % 4 == 1;
+      row_builder(row, rowOffset ? 0 : 1, z);
+      if (rowOffset == ((col_index + 1)  % 4 == 0 || (col_index + 1) % 4 == 1)) z += 2;
+      else z += 7;
+    }
   }
 
   private static void row_builder(String row, int x_base, int z) {
-    int x = x_base;
+    final int SPACE_INSTR_SMALL = ComputerSpec.SPACE_BETWEEN_EACH_INSTRUCTION_IN_A_ROW_SMALL;
+    final int SPACE_INSTR_BIG = ComputerSpec.SPACE_BETWEEN_EACH_INSTRUCTION_IN_A_ROW_BIG;
+    int x = SPACE_INSTR_BIG + (ROW_LENGTH - 1) * SPACE_INSTR_SMALL + x_base;
     for (int row_index = 0; row_index < ROW_LENGTH; row_index++) {
-      String instruction = row.substring(row_index * INSTRUCTION_LENGTH, INSTRUCTION_LENGTH + row_index);
-      instruction_builder(instruction, x, z);
-      x += 2;
-      if (row_index == ROW_LENGTH >> 1) x += 5;
+      String instr = row.substring(row_index * INSTRUCTION_LENGTH, (row_index * INSTRUCTION_LENGTH) + INSTRUCTION_LENGTH);
+      instr_builder(instr, x, z);
+      x -= SPACE_INSTR_SMALL;
+      if (row_index == ROW_LENGTH >> 1) x -= SPACE_INSTR_BIG;
     }
   }
 
-
-  private static void instruction_builder(String instruction, int x, int z) {
+  private static void instr_builder(String instr, int x, int z) {
     int y = 0;
-    for (int instruction_bit = 0; instruction_bit < INSTRUCTION_LENGTH; instruction_bit++) {
-      setBlock((instruction.charAt(instruction_bit) - '0'), x, y, z);
-      y += 2;
+    for (int instr_bit = 0; instr_bit < INSTRUCTION_LENGTH; instr_bit++) {
+      setBlock((instr.charAt(instr_bit) - '0'), x, y, z);
+      y += ComputerSpec.SPACE_BETWEEN_EACH_BIT_IN_AN_INSTRUCTION;
     }
+  }
+
+  private static void setBlock(int block, int x, int y, int z) {
+    System.out.println("The block: " +  BLOCKS[block] + " at\t" + x + ", \t" + y + ",\t" + z);
+    //if (block == 1) System.out.println("\\left("+x+","+z+"\\right)");
   }
 
   public static void main(String[] args) {
-    //try {
-      new temp(
+    try {
+      new SchematicListBuilder(
                "\n0000 0101 0001 1000" + //
                "\n0000 0000 0010 1000" + //
                "\n0000 0101 1111 1000" + //
@@ -1122,9 +1083,9 @@ public class temp {
                "\n0000 0000 0000 0111" + //
                "\n0000 0000 0000 0000" + //
                "\n0000 0000 0000 0000");
-  //}
-  //catch(Exception e) {
-  //  System.out.println("oh no");
-  //}
+  }
+  catch(Exception e) {
+    System.out.println("oh no");
+  }
   }
 }
