@@ -5,15 +5,13 @@ public class temp {
 
   private static final int INSTRUCTION_LENGTH = 16; //!HFKLewhfljkwrhgklujryghkruwyhgerukyhrkuw
   private static final int ROW_LENGTH = 32; //!HFKLewhfljkwrhgklujryghkruwyhgerukyhrkuw
-  private static final String BLOCK_SET = "minecraft:stone";
-  private static final String BLOCK_CLEAR = "minecraft:glass";
+  private static final int COLUMN_LENGTH = 32; //!HFKLewhfljkwrhgklujryghkruwyhgerukyhrkuw
 
-  private static final String BLOCK[] = {"minecraft:glass", "minecraft:stone"};
+  private static final String BLOCKS[] = {"minecraft:glass", "minecraft:stone"};
 
 
   public temp(String machineCode) //throws IOException
   {
-
     machineCode = machineCode.replaceAll(" ", "").replaceAll("\n", "").strip();
     if (machineCode.length() != INSTRUCTION_LENGTH * 1024) {  //!!! yrwuyiruwytriwuyt
       //throw new IllegalArgumentException("machineCode need to be 1024");
@@ -21,14 +19,15 @@ public class temp {
     int x = 0;
     int y = 0;
     int z = 0;
-    // Row setter
-    for (int row_index = 0; row_index < ROW_LENGTH; row_index++) {
-      String row = machineCode.substring(0 + row_index, 16 + row_index);
-      instruction_builder(row, x, z);
-      x += 2;
-      if (row_index == ROW_LENGTH >> 1) x++;
 
+    for (int col_index = 0; col_index < COLUMN_LENGTH; col_index++) {
+      col = machineCode.substring((0 + col_index), 16 + col_index)
+      int what = (col_index % 4 == 0 || col_index % 4 == 0) ? 0 : 1;
+      row_builder(col, what, z)
+      x += 2;
+      if (col_index % 3 == 0) x += 7;
     }
+
 
     int t = 0;
     int oneJump = 0;
@@ -74,15 +73,25 @@ public class temp {
   }
 
   private static void setBlock(int block, int x, int y, int z) {
-    System.out.println("The block: " +  BLOCK[block] + " at " + x + ", " + y + ", " + z);
+    System.out.println("The block: " +  BLOCKS[block] + " at " + x + ", " + y + ", " + z);
   }
+
+  private static void row_builder(String row, int x_base, int z) {
+    int x = x_base;
+    for (int row_index = 0; row_index < ROW_LENGTH; row_index++) {
+      String instruction = row.substring(row_index * INSTRUCTION_LENGTH, INSTRUCTION_LENGTH + row_index);
+      instruction_builder(instruction, x, z);
+      x += 2;
+      if (row_index == ROW_LENGTH >> 1) x += 5;
+    }
+  }
+
 
   private static void instruction_builder(String instruction, int x, int z) {
     int y = 0;
     for (int instruction_bit = 0; instruction_bit < INSTRUCTION_LENGTH; instruction_bit++) {
       setBlock((instruction.charAt(instruction_bit) - '0'), x, y, z);
       y += 2;
-      if (instruction_bit == INSTRUCTION_LENGTH >> 1) y++;
     }
   }
 
