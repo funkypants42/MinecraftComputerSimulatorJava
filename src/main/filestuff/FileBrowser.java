@@ -1,4 +1,4 @@
-package main;
+package main.filestuff;
 
 import java.awt.BorderLayout;
 import java.awt.Component;

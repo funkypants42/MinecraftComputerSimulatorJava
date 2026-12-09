@@ -1,4 +1,4 @@
-package main;
+package main.filestuff;
 
 import java.awt.Color;
 import java.io.File;
@@ -17,6 +17,7 @@ import funkycomponents.FunkyButton;
 import funkycomponents.FunkyDropBox;
 import funkycomponents.FunkyError;
 import funkycomponents.FunkyHeader;
+import main.ComputerMain;
 import main.assembler.Assembler;
 import main.isa.ActAddressTable;
 import main.isa.TextCharacterSet;

@@ -1,4 +1,4 @@
-package main;
+package main.filestuff;
 
 import java.awt.Color;
 import java.awt.Component;
