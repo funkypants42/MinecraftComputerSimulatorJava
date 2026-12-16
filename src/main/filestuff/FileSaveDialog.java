@@ -133,6 +133,7 @@ public class FileSaveDialog extends JDialog {
 
       ComputerMain.textInTextArea = FilePanel.scrollPane.getText();
       Assembler as = new Assembler(ComputerMain.textInTextArea, actAddressTable, characterSet);
+      ComputerMain.machineCode = String.join("\n", as.getMachineCode());
 
       File outputFile = getOutputFile(filename, fileType);
 
@@ -153,6 +154,17 @@ public class FileSaveDialog extends JDialog {
         case "Schematic":
           new FunkyError("Schematic export not finished yet.");
           return;
+          /*
+          try {
+            new SchematicListBuilder(ComputerMain.machineCode);
+            writeFile(outputFile, "");
+          }
+          catch(IOException ee) {
+            new FunkyError("File saving error:\n- Compiled machine code not correct length\n-- " + ee);
+            return;
+          }
+          break;
+          */
         case "Text File (MineFunk)":
           writeFile(outputFile, ComputerMain.textInTextArea);
           break;

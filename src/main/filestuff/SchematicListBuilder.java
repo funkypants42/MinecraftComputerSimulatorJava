@@ -15,7 +15,7 @@ public class SchematicListBuilder {
   public SchematicListBuilder(String machineCode) throws IOException {
     machineCode = machineCode.replaceAll(" ", "").replaceAll("\n", "").strip();
     if (machineCode.length() != ComputerSpec.TOTAL_AMOUNT_OF_BITS) {
-      throw new IllegalArgumentException("machineCode need to have " + ComputerSpec.TOTAL_AMOUNT_OF_INSTRUCTIONS + " instuctions");
+      throw new IllegalArgumentException("Compiled machine code not correct length, " + machineCode.length() + " != " + ComputerSpec.TOTAL_AMOUNT_OF_BITS);
     }
     col_builder(machineCode);
   }
@@ -55,6 +55,39 @@ public class SchematicListBuilder {
     System.out.println("The block: " +  BLOCKS[block] + " at\t" + x + ", \t" + y + ",\t" + z);
     //if (block == 1) System.out.println("\\left("+x+","+z+"\\right)");
   }
+
+  /* 
+
+  import mcschematic
+
+  schem = mcschematic.MCSchematic()
+
+  schem.setBlock(cord, block)
+
+  schem.save("C:\\Users\\melvi\\AppData\\Roaming\\PrismLauncher\\instances\\RedstoneCom\\minecraft\\schematics", "mineFunkSchem", mcschematic.Version.JE_1_20_4)
+  
+  */
+// .schem
+  // MetaData
+    //MCSchematicMetaDeta: 1 entry
+      // Justr credits
+    // WEOffsetX: 0
+    // WEOffsetX: -31
+    // WEOffsetX:-66
+  // pallate 
+    // air 0
+    // glass 1
+    // stone 2
+  // blockEnteties: 0 entries
+  // DataVersion: ????
+  // height
+  // length
+  // Pallette max: 3
+  // Version 2: ??????????
+  // Width
+  // The fucking blockdata
+
+
 
   public static void main(String[] args) {
     try {
